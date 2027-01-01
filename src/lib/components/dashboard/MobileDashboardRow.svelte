@@ -62,7 +62,7 @@
 					<input maxlength="250" hidden name="row_id" value={row.id ? row.id : ''} />
 
 					<button
-						class="cursor-pointer border px-3 py-1.5 uppercase hover:bg-black hover:text-white"
+						class="cursor-pointer bg-black px-4 py-2 text-center font-sans text-base text-white uppercase outline outline-black transition-colors outline-dashed hover:bg-white hover:text-black"
 					>
 						{miscLabels.delete[siteState.language]}
 					</button>
@@ -70,11 +70,14 @@
 						onclick={() => {
 							showDeleteModal = false;
 						}}
-						class="cursor-pointer border px-3 py-1.5 uppercase hover:bg-black hover:text-white"
+						class="cursor-pointer bg-black px-4 py-2 text-center font-sans text-base text-white uppercase outline outline-black transition-colors outline-dashed hover:bg-white hover:text-black"
 					>
 						{miscLabels.cancel[siteState.language]}
 					</div>
 				</form>
+				<div class="absolute top-4 right-4">
+					<CloseButton onclick={() => (showDeleteModal = false)}></CloseButton>
+				</div>
 			</div>
 		</div>
 	</div>

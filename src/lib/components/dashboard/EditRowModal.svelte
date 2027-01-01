@@ -612,12 +612,12 @@
 
 			<div class="flex flex-col items-center justify-center gap-4 pt-8 sm:flex-row sm:gap-8">
 				<button
-					class="cursor-pointer bg-black px-4 py-2 text-center font-sans text-xl text-white uppercase outline outline-black transition-colors outline-dashed hover:bg-white hover:text-black"
+					class="cursor-pointer bg-black px-4 py-2 text-center font-sans text-base text-white uppercase outline outline-black transition-colors outline-dashed hover:bg-white hover:text-black"
 					>{isSubmitting ? 'Submitting...' : miscLabels.submitEdits[siteState.language]}</button
 				>
 				<div
 					onclick={() => (showEditModal = false)}
-					class="cursor-pointer bg-black px-4 py-2 text-center font-sans text-xl text-white uppercase outline outline-black transition-colors outline-dashed hover:bg-white hover:text-black"
+					class="cursor-pointer bg-black px-4 py-2 text-center font-sans text-base text-white uppercase outline outline-black transition-colors outline-dashed hover:bg-white hover:text-black"
 				>
 					{miscLabels.cancel[siteState.language]}
 				</div>

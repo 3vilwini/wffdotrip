@@ -1,6 +1,5 @@
 <script lang="ts">
 	import CloseButton from '../CloseButton.svelte';
-	import X from '../X.svelte';
 
 	import { enhance } from '$app/forms';
 	import { resolve } from '$app/paths';
@@ -58,7 +57,7 @@
 {/if}
 
 {#if showDeleteModal}
-	<div class="fixed top-0 left-0 flex h-dvh w-dvw items-center justify-center py-12 pb-24">
+	<div class="fixed top-0 left-0 z-10 flex h-dvh w-dvw items-center justify-center py-12 pb-24">
 		<div>
 			<div
 				class="relative flex max-w-2xl flex-col justify-center gap-4 overflow-scroll border border-black bg-white px-12 pt-12 pb-4 font-mono text-xs leading-normal"
@@ -79,7 +78,7 @@
 					<input maxlength="250" hidden name="row_id" value={row.id ? row.id : ''} />
 
 					<button
-						class="cursor-pointer border px-3 py-1.5 uppercase hover:bg-black hover:text-white"
+						class="cursor-pointer bg-black px-4 py-2 text-center font-sans text-base text-white uppercase outline outline-black transition-colors outline-dashed hover:bg-white hover:text-black"
 					>
 						{miscLabels.delete[siteState.language]}
 					</button>
@@ -87,18 +86,13 @@
 						onclick={() => {
 							showDeleteModal = false;
 						}}
-						class="cursor-pointer border px-3 py-1.5 uppercase hover:bg-black hover:text-white"
+						class="cursor-pointer bg-black px-4 py-2 text-center font-sans text-base text-white uppercase outline outline-black transition-colors outline-dashed hover:bg-white hover:text-black"
 					>
 						{miscLabels.cancel[siteState.language]}
 					</div>
 				</form>
-				<div
-					class="absolute top-4 right-4"
-					onclick={() => {
-						showDeleteModal = false;
-					}}
-				>
-					<X></X>
+				<div class="absolute top-4 right-4">
+					<CloseButton onclick={() => (showDeleteModal = false)}></CloseButton>
 				</div>
 			</div>
 		</div>
