@@ -74,9 +74,9 @@ export const contractTypeOptions = {
 		id: '5207126'
 	},
 	[ContractType.ZERO_HOURS]: {
-		[Language.EN]: 'Zero Hours',
-		[Language.FR]: 'Zero Hours',
-		[Language.IT]: 'Zero Hours',
+		[Language.EN]: 'Zero-hour',
+		[Language.FR]: 'Zero-hour',
+		[Language.IT]: 'Zero-hour',
 		[Language.NL]: 'Nulurencontract',
 		id: '5768112'
 	}
