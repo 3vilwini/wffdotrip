@@ -3,12 +3,7 @@
 	import Row from '$lib/components/index/Row.svelte';
 	import IndexSidebar from '$lib/components/index/IndexSidebar.svelte';
 	import { onMount, tick } from 'svelte';
-	import { compensationFrequencyOptions } from '$lib/content/compensation';
-	import { contractTypeOptions } from '$lib/content/jobDetails';
 	import { countryOptions } from '$lib/content/country';
-	import { employerTypeOptions } from '$lib/content/employerType';
-	import { fieldLabels, miscLabels } from '$lib/content/misc';
-	import { workerTypeOptions } from '$lib/content/workerType';
 
 	import CurrentResidentBanner from '$lib/components/index/CurrentResidentBanner.svelte';
 	import IndexHeader from '$lib/components/index/IndexHeader.svelte';
@@ -18,6 +13,7 @@
 	import MobileIndexHeader from '$lib/components/index/MobileIndexHeader.svelte';
 	import BlockContent from '$lib/components/blockContent/BlockContent.svelte';
 	import MobileResidentBanner from '$lib/components/index/MobileResidentBanner.svelte';
+	import FilteredResults from '$lib/components/index/FilteredResults.svelte';
 	import MobileCountryButtons from '$lib/components/index/MobileCountryButtons.svelte';
 	import MobileFilterButton from '$lib/components/index/MobileFilterButton.svelte';
 	import MobileFilterPanel from '$lib/components/index/MobileFilterPanel.svelte';
@@ -74,7 +70,12 @@
 
 	let showMobileFilterPanel = $state(false);
 	let countries = $state(
-		Object.fromEntries(Object.keys(countryOptions).map((country) => [country, false]))
+		Object.fromEntries(
+			Object.keys(countryOptions).map((country) => [
+				country,
+				filteredResultsState.filtersApplied.country.includes(country)
+			])
+		)
 	);
 	let filterPanel = $state();
 	let listStart = $state();
@@ -120,41 +121,7 @@
 </div>
 
 <div class="sm:hidden">
-	{#if filteredResultsState.rows}
-		<div class="flex min-h-12 flex-col items-center justify-between gap-4 border-b p-3">
-			<div class="w-full font-mono text-xs">
-				{filteredResultsState?.rows?.results?.length}
-				{miscLabels.filteredResults[siteState.language]}
-			</div>
-
-			<div class="w-full font-mono text-xs">
-				{#each Object.entries(filteredResultsState.filtersApplied) as [key, value] (key)}
-					{#if value.length > 0}
-						<div>
-							<span>{fieldLabels[key][siteState.language]}: </span>
-							{#each value as filterValue, idx (idx)}
-								<span>
-									{#if key === 'country'}
-										{countryOptions[filterValue][siteState.language]}
-									{:else if key === 'workerType'}
-										{workerTypeOptions[filterValue].groupLabel[siteState.language]}
-									{:else if key === 'employerType'}
-										{employerTypeOptions[filterValue].groupLabel[siteState.language]}
-									{:else if key === 'contractType'}
-										{contractTypeOptions[filterValue][siteState.language]}
-									{:else if key === 'compensationFrequency'}
-										{compensationFrequencyOptions[filterValue][siteState.language]}
-									{/if}
-									{#if idx < value.length - 1}{', '}
-									{/if}
-								</span>
-							{/each}
-						</div>
-					{/if}
-				{/each}
-			</div>
-		</div>
-	{/if}
+	<FilteredResults></FilteredResults>
 </div>
 
 <div

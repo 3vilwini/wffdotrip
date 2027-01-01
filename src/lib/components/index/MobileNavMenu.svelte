@@ -8,23 +8,23 @@
 <div class="w-full">
 	<a
 		href={resolve("/faq")}
-		class="flex cursor-pointer items-center justify-center border-b border-dashed border-white bg-black px-4 py-4 text-lg text-white"
+		class="flex cursor-pointer items-center justify-center border-b border-dashed border-white bg-black px-4 py-2.5 text-base text-white"
 	>
 		{navMenuItems.faq[siteState.language]}
 	</a>
 	<a
 		href={resolve("/privacy")}
-		class="flex cursor-pointer items-center justify-center border-b border-dashed border-white bg-black px-4 py-4 text-lg text-white"
+		class="flex cursor-pointer items-center justify-center border-b border-dashed border-white bg-black px-4 py-2.5 text-base text-white"
 	>
 		{navMenuItems.privacy[siteState.language]}
 	</a>
 	<a
 		href={resolve("/cost")}
-		class="flex cursor-pointer items-center justify-center border-b border-dashed border-white bg-black px-4 py-4 text-lg text-white"
+		class="flex cursor-pointer items-center justify-center border-b border-dashed border-white bg-black px-4 py-2.5 text-base text-white"
 	>
 		{navMenuItems.cost[siteState.language]}
 	</a>
 	<ThemeToggle
-		class="flex w-full items-center justify-center border-b border-dashed border-white bg-black px-4 py-4 text-lg text-white"
+		class="flex w-full items-center justify-center border-b border-dashed border-white bg-black px-4 py-2.5 text-base text-white"
 	></ThemeToggle>
 </div>

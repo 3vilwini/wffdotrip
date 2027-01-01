@@ -6,23 +6,15 @@
 	import { fieldLabels, indexHeaderLabels, miscLabels } from '$lib/content/misc';
 	import { workerTypeOptions } from '$lib/content/workerType';
 
-	import { siteState, filteredResultsState } from '$lib/states.svelte';
+	import { clearFilters, filteredResultsState, noFilters, siteState } from '$lib/states.svelte';
 	import FormCheckbox from '../form/FormCheckbox.svelte';
 	import { enhance } from '$app/forms';
-	import { tick } from 'svelte';
+	import { tick, untrack } from 'svelte';
 
 	let isSubmitting = $state(false);
 
 	let { showFilterPanel = $bindable(), countries = $bindable(), onfilter } = $props();
 	let form;
-
-	const noFilters = () => ({
-		country: [],
-		workerType: [],
-		employerType: [],
-		contractType: [],
-		compensationFrequency: []
-	});
 
 	export const toggleCountry = async (country) => {
 		if (isSubmitting) return;
@@ -31,14 +23,14 @@
 		form.requestSubmit();
 	};
 
-	const clearFilters = () => {
+	const untickAll = () => {
 		form.reset();
 		for (const country in countries) countries[country] = false;
-		filteredResultsState.rows = null;
-		filteredResultsState.filtersApplied = noFilters();
-		showFilterPanel = false;
-		onfilter();
 	};
+
+	$effect(() => {
+		if (!filteredResultsState.rows) untrack(untickAll);
+	});
 </script>
 
 <div class="sticky top-3 right-3 z-10 flex justify-end pr-3">
@@ -59,6 +51,8 @@
 			if ([...formData.keys()].length === 0) {
 				cancel();
 				clearFilters();
+				showFilterPanel = false;
+				onfilter();
 				return;
 			}
 			isSubmitting = true;

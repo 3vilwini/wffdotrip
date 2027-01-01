@@ -6,28 +6,34 @@
 	import { workerTypeOptions } from '$lib/content/workerType';
 	import { employerTypeOptions } from '$lib/content/employerType';
 
-	import { siteState, filteredResultsState } from '$lib/states.svelte';
+	import { clearFilters, filteredResultsState, noFilters, siteState } from '$lib/states.svelte';
 	import FormCheckbox from '../form/FormCheckbox.svelte';
 	import { enhance } from '$app/forms';
 
 	let isSubmitting = $state(false);
+	let form;
+
+	$effect(() => {
+		if (!filteredResultsState.rows) form.reset();
+	});
 </script>
 
 <div class=" w-full border-b bg-white p-6">
 	<form
-		use:enhance={({ formElement, formData, action, cancel, submitter }) => {
+		bind:this={form}
+		use:enhance={({ formData, cancel }) => {
+			if ([...formData.keys()].length === 0) {
+				cancel();
+				clearFilters();
+				siteState.showFilterPanel = false;
+				return;
+			}
 			isSubmitting = true;
-			return async ({ result, update }) => {
+			return async ({ result }) => {
 				isSubmitting = false;
 				siteState.showFilterPanel = false;
 				filteredResultsState.rows = result.data.response;
-				filteredResultsState.filtersApplied = {
-					country: [],
-					workerType: [],
-					employerType: [],
-					contractType: [],
-					compensationFrequency: []
-				};
+				filteredResultsState.filtersApplied = noFilters();
 				formData.forEach((value, key) => {
 					if (key.startsWith('country-')) {
 						const country = key.split('-')[1];

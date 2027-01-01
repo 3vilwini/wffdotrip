@@ -40,15 +40,22 @@ export const formState = $state({
 	selectedWorkerType: WorkerType | undefined;
 });
 
+export const noFilters = () => ({
+	country: [],
+	workerType: [],
+	employerType: [],
+	contractType: [],
+	compensationFrequency: []
+});
+
 export const filteredResultsState = $state({
 	rows: null,
-	filtersApplied: {
-		country: [],
-		workerType: [],
-		employerType: [],
-		contractType: [],
-		compensationFrequency: []
-	}
+	filtersApplied: noFilters()
 });
+
+export const clearFilters = () => {
+	filteredResultsState.rows = null;
+	filteredResultsState.filtersApplied = noFilters();
+};
 
 export const yarndingsText = 'abfhXSeIPg';
