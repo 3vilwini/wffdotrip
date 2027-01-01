@@ -40,7 +40,7 @@
 </div>
 
 <div
-	class="relative isolate flex flex-col gap-8 overflow-x-clip p-3 pt-12 sm:p-6 sm:pt-12 sm:pl-20 lg:pr-20"
+	class="relative isolate flex flex-col gap-8 overflow-x-clip p-3 pt-12 sm:p-6 sm:pt-12 sm:pl-20 lg:pr-20 xl:pb-0"
 >
 	<div class="relative flex flex-col gap-8 xl:min-h-[calc(100dvh-6.5rem)] xl:gap-4 xl:pb-3">
 		<div class="relative pb-24 xl:static xl:grow xl:pb-0">
@@ -63,32 +63,34 @@
 			</div>
 		</div>
 		<div
-			class="pointer-events-none relative z-10 grid font-mono text-xs leading-[1.4] *:pointer-events-auto xl:grid-cols-3 xl:gap-6"
+			class="pointer-events-none relative z-10 grid gap-8 font-mono text-xs leading-[1.4] xl:min-h-80 xl:grid-cols-3 xl:gap-6"
 		>
 			<div
-				class="max-w-md xl:col-start-3 [&_a]:font-sans [&_a]:text-sm [&_a]:no-underline [&_a:hover]:underline [&_a:nth-of-type(even)]:font-serif"
+				class="pointer-events-auto max-w-md xl:col-start-3 xl:self-end [&_a]:font-sans [&_a]:text-sm [&_a]:no-underline [&_a:hover]:underline [&_a:nth-of-type(even)]:font-serif"
 			>
 				<BlockContent value={translated(resident.text)}></BlockContent>
 			</div>
+			{#if resident.formQuestions?.length}
+				<div
+					class="grid max-w-md gap-3 xl:col-span-2 xl:col-start-1 xl:row-start-1 xl:max-w-none xl:grid-cols-3 xl:gap-10"
+				>
+					{#each resident.formQuestions as { _key, question, options } (_key)}
+						<div
+							class="pointer-events-auto border border-dashed p-4 xl:max-w-64 xl:self-end xl:nth-[3n]:self-start"
+						>
+							<p class="mb-2">{translated(question)}</p>
+							<ul class="flex gap-x-4 gap-y-1 {options?.length > 2 ? 'flex-col' : ''}">
+								{#each options ?? [] as option (option._key)}
+									<li class="flex items-start gap-2">
+										<span aria-hidden="true" class="mt-0.5 size-2.5 shrink-0 border"></span>
+										{translated(option)}
+									</li>
+								{/each}
+							</ul>
+						</div>
+					{/each}
+				</div>
+			{/if}
 		</div>
 	</div>
-	{#if resident.formQuestions?.length}
-		<div
-			class="relative z-10 grid max-w-md items-start gap-3 font-mono text-xs leading-[1.4] xl:max-w-none xl:grid-cols-3 xl:gap-6 xl:px-16"
-		>
-			{#each resident.formQuestions as { _key, question, options } (_key)}
-				<div class="border border-dashed p-4">
-					<p class="mb-2">{translated(question)}</p>
-					<ul class="flex gap-x-4 gap-y-1 {options?.length > 2 ? 'flex-col' : ''}">
-						{#each options ?? [] as option (option._key)}
-							<li class="flex items-start gap-2">
-								<span aria-hidden="true" class="mt-0.5 size-2.5 shrink-0 border"></span>
-								{translated(option)}
-							</li>
-						{/each}
-					</ul>
-				</div>
-			{/each}
-		</div>
-	{/if}
 </div>
