@@ -42,32 +42,32 @@
 <div
 	class="relative isolate flex flex-col gap-8 overflow-x-clip p-3 pt-6 sm:p-6 sm:pl-20 lg:pr-20 xl:min-h-[calc(100dvh-3.5rem)] xl:gap-4 xl:py-3"
 >
-	<div class="pointer-events-none relative z-10 text-center">
-		<h1 class="sr-only">{resident.name}</h1>
-		<p class="mb-3 font-serif text-xl">{translated(resident.intro)}</p>
-		<h2 class="text-5xl leading-[0.9] text-balance sm:text-7xl sm:leading-[0.9] xl:text-8xl xl:leading-[0.9]">
-			{translated(resident.question)}
-		</h2>
-	</div>
-	<div
-		class="relative -mt-24 ml-auto aspect-square w-3/5 max-w-72 xl:absolute xl:top-48 xl:right-48 xl:mt-0"
-	>
-		{#each images as image, index (image._key)}
-			<DraggableImage
-				{image}
-				position={data.positions[index]}
-				zIndex={lifted.indexOf(index) + 1}
-				onlift={() => (lifted = [...lifted.filter((i) => i !== index), index])}
-			></DraggableImage>
-		{/each}
+	<div class="relative pb-24 xl:pb-0">
+		<div class="pointer-events-none relative z-10 text-center">
+			<h1 class="sr-only">{resident.name}</h1>
+			<p class="mb-3 font-serif text-xl">{translated(resident.intro)}</p>
+			<h2 class="text-[14vw] leading-[0.9] font-bold text-balance sm:text-[11vw] lg:text-[7.8vw]">
+				{translated(resident.question)}
+			</h2>
+		</div>
+		<div class="absolute inset-0">
+			{#each images as image, index (image._key)}
+				<DraggableImage
+					{image}
+					position={data.positions[index]}
+					zIndex={lifted.indexOf(index) + 1}
+					onlift={() => (lifted = [...lifted.filter((i) => i !== index), index])}
+				></DraggableImage>
+			{/each}
+		</div>
 	</div>
 	<div
 		class="pointer-events-none relative z-10 grid gap-8 font-mono text-xs leading-[1.4] *:pointer-events-auto xl:mt-auto xl:grid-cols-2 xl:items-end"
 	>
 		{#if resident.formQuestions?.length}
-			<div class="flex max-w-md flex-col gap-6 border border-dashed p-4">
+			<div class="flex max-w-md flex-col gap-3">
 				{#each resident.formQuestions as { _key, question, options } (_key)}
-					<div>
+					<div class="border border-dashed p-4">
 						<p class="mb-2">{translated(question)}</p>
 						<ul class="flex gap-x-4 gap-y-1 {options?.length > 2 ? 'flex-col' : ''}">
 							{#each options ?? [] as option (option._key)}

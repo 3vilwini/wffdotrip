@@ -36,7 +36,7 @@
 	style:transform="translate(-{position.x}%, -{position.y}%)"
 	style:translate="{x}px {y}px"
 	style:z-index={isLarge ? 20 : zIndex}
-	class="absolute border transition-[width] select-none {isLarge ? 'w-full' : 'w-2/5'} {isDragging
+	class="absolute border transition-[width] select-none {isLarge ? 'w-52 sm:w-72' : 'w-20 sm:w-28'} {isDragging
 		? 'cursor-grabbing'
 		: 'cursor-grab'}"
 	{onpointerdown}
