@@ -747,7 +747,7 @@ export const workerTypeOptions = {
 			},
 			[WorkerType.CULTURAL_MEDIATOR]: {
 				label: {
-					[Language.EN]: 'Cultural outreach / visitor engagement',
+					[Language.EN]: 'Cultural mediator',
 					[Language.FR]: 'Médiateur·ice culturel·le',
 					[Language.IT]: 'Mediatorə culturale',
 					[Language.NL]: 'Culturele zichtbaarheid / publiekscommunicatie'
@@ -1535,7 +1535,7 @@ export const workerTypeOptions = {
 			},
 			[WorkerType.MEMBERSHIP_PATRON_RELATIONS_MANAGER]: {
 				label: {
-					[Language.EN]: 'Membership / Patron relations manager',
+					[Language.EN]: 'Membership & patrons manager',
 					[Language.FR]: 'Responsable du mécénat',
 					[Language.IT]: 'Responsabile relazioni con membri',
 					[Language.NL]: 'Manager klantrelaties'
