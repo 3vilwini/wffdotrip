@@ -1,5 +1,6 @@
 <script lang="ts">
 	import logo2 from '$lib/assets/logo2.png';
+	import DraggableBox from '$lib/components/DraggableBox.svelte';
 	import DraggableImage from '$lib/components/DraggableImage.svelte';
 	import BlockContent from '$lib/components/blockContent/BlockContent.svelte';
 	import CurrentResidentBanner from '$lib/components/index/CurrentResidentBanner.svelte';
@@ -75,7 +76,7 @@
 					class="grid max-w-md gap-3 xl:col-span-2 xl:col-start-1 xl:row-start-1 xl:max-w-none xl:grid-cols-3 xl:gap-10"
 				>
 					{#each resident.formQuestions as { _key, question, options } (_key)}
-						<div
+						<DraggableBox
 							class="pointer-events-auto border border-dashed p-4 hover:bg-purple/50 xl:max-w-64 xl:self-end xl:nth-[3n]:self-start"
 						>
 							<p class="mb-2">{translated(question)}</p>
@@ -87,7 +88,7 @@
 									</li>
 								{/each}
 							</ul>
-						</div>
+						</DraggableBox>
 					{/each}
 				</div>
 			{/if}
