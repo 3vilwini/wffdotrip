@@ -13,7 +13,7 @@
 		{navMenuItems.faq[siteState.language]}
 	</a>
 	<a
-		href="/faq#privacy-policy"
+		href={resolve("/privacy")}
 		class="flex cursor-pointer items-center justify-center border-b border-dashed border-white bg-black px-4 py-4 text-lg text-white"
 	>
 		{navMenuItems.privacy[siteState.language]}

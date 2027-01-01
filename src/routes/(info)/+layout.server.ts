@@ -1,4 +1,4 @@
-import type { PageLoad } from './$types';
+import type { LayoutServerLoad } from './$types';
 import { getAllVerifiedRows } from '$lib/baserow';
 import { countryOptions } from '$lib/content/country';
 import { getFAQPage, getIndexPage } from '$lib/sanity';
@@ -19,4 +19,4 @@ export const load = (async () => {
 	);
 
 	return { faqPage, indexPage, numRowsPerCountry };
-}) satisfies PageLoad;
+}) satisfies LayoutServerLoad;

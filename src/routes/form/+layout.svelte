@@ -92,7 +92,7 @@
 					/>
 				</div>
 				<div class="mt-12">
-					<a href="/faq#privacy-policy" class="font-mono text-xs hover:underline"
+					<a href="/privacy" class="font-mono text-xs hover:underline"
 						>{navMenuItems.privacy[siteState.language]} &rightarrow;&#xFE0E;</a
 					>
 				</div>
