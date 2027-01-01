@@ -67,7 +67,7 @@
 			class="pointer-events-none grid gap-8 font-mono text-xs leading-[1.4] xl:min-h-80 xl:grid-cols-3 xl:gap-6"
 		>
 			<div
-				class="pointer-events-auto max-w-md xl:col-start-3 xl:self-end [&_a]:font-sans [&_a]:text-sm [&_a]:no-underline"
+				class="pointer-events-auto max-w-md xl:col-start-3 xl:mb-8 xl:self-end [&_a]:font-sans [&_a]:text-sm [&_a]:no-underline"
 			>
 				<BlockContent value={translated(resident.text)}></BlockContent>
 			</div>
