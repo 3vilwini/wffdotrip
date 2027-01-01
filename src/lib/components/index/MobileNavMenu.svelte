@@ -10,7 +10,7 @@
 		href={resolve("/faq")}
 		class="flex cursor-pointer items-center justify-center border-b border-dashed border-white bg-black px-4 py-2.5 text-base text-white"
 	>
-		{navMenuItems.faq[siteState.language]}
+		{navMenuItems.aboutTheProject[siteState.language]}
 	</a>
 	<a
 		href="{resolve('/faq')}#submissions-faq"

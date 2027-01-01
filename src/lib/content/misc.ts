@@ -28,11 +28,11 @@ export const indexHeaderLabels = {
 };
 
 export const navMenuItems = {
-	faq: {
-		[Language.EN]: 'FAQ',
-		[Language.FR]: 'FAQ',
-		[Language.IT]: 'FAQ',
-		[Language.NL]: 'FAQ'
+	aboutTheProject: {
+		[Language.EN]: 'About the project',
+		[Language.FR]: 'À propos du projet',
+		[Language.IT]: 'Il progetto',
+		[Language.NL]: 'Over het project'
 	},
 	privacy: {
 		[Language.EN]: 'Privacy & data',
@@ -246,12 +246,6 @@ export const fieldLabels = {
 };
 
 export const miscLabels = {
-	aboutTheProject: {
-		[Language.EN]: 'About the project',
-		[Language.FR]: 'À propos du projet',
-		[Language.IT]: 'Il progetto',
-		[Language.NL]: 'Over het project'
-	},
 	confirmDelete: {
 		[Language.EN]: 'Are you sure you want to delete this entry?',
 		[Language.FR]: 'Êtes-vous sûr·e de vouloir supprimer cette entrée ?',

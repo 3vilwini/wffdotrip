@@ -2,7 +2,7 @@
 	import BlockContent from '$lib/components/blockContent/BlockContent.svelte';
 	import Marquee from '$lib/components/index/Marquee.svelte';
 	import FlowerHeading from '$lib/components/FlowerHeading.svelte';
-	import { miscLabels, navMenuItems } from '$lib/content/misc';
+	import { navMenuItems } from '$lib/content/misc';
 	import { siteState } from '$lib/states.svelte';
 	let { data } = $props();
 
@@ -83,7 +83,7 @@
 
 <div class="grid xl:grid-cols-3">
 	<div class="min-w-0 xl:col-span-2">
-		{@render heading(miscLabels.aboutTheProject[siteState.language])}
+		{@render heading(navMenuItems.aboutTheProject[siteState.language])}
 		<div class="grid gap-x-8 p-3 pt-6 sm:p-6 md:grid-cols-2 lg:pl-10">
 			{@render questions(faqPage.col2Questions, 0)}
 			{@render questions(faqPage.col3Questions, faqPage.col2Questions.length)}
