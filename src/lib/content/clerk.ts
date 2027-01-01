@@ -22,7 +22,7 @@ export const clerkLabels = {
 				subtitle: 'to continue to {{applicationName}}',
 				formTitle: 'Verification link',
 				formSubtitle: 'Use the verification link sent to your email',
-				resendButton: 'Didn’t receive a link? Resend',
+				resendButton: 'No link? Check your spam folder or resend',
 				unusedTab: {
 					title: 'You may close this tab'
 				},
@@ -63,7 +63,7 @@ export const clerkLabels = {
 				subtitle: 'Enter the code sent to your email',
 				formTitle: 'Verification code',
 				formSubtitle: 'Enter the code sent to your email',
-				resendButton: 'Didn’t receive a code? Resend'
+				resendButton: 'No code? Check your spam folder or resend'
 			}
 		},
 		unstable__errors: {
@@ -94,7 +94,7 @@ export const clerkLabels = {
 				subtitle: 'pour continuer vers {{applicationName}}',
 				formTitle: 'Lien de vérification',
 				formSubtitle: 'Utilisez le lien de vérification envoyé par e-mail',
-				resendButton: 'Pas reçu de lien ? Renvoyer',
+				resendButton: 'Pas de lien ? Vérifiez vos spams ou renvoyez-le',
 				unusedTab: {
 					title: 'Vous pouvez fermer cet onglet'
 				},
@@ -135,7 +135,7 @@ export const clerkLabels = {
 				subtitle: 'Saisissez le code envoyé par e-mail',
 				formTitle: 'Code de vérification',
 				formSubtitle: 'Saisissez le code envoyé par e-mail',
-				resendButton: 'Pas reçu de code ? Renvoyer'
+				resendButton: 'Pas de code ? Vérifiez vos spams ou renvoyez-le'
 			}
 		},
 		unstable__errors: {
@@ -166,7 +166,7 @@ export const clerkLabels = {
 				subtitle: 'per continuare su {{applicationName}}',
 				formTitle: 'Link di verifica',
 				formSubtitle: 'Usa il link di verifica inviato alla tua email',
-				resendButton: 'Non hai ricevuto il link? Invia di nuovo',
+				resendButton: 'Nessun link? Controlla lo spam o invia di nuovo',
 				unusedTab: {
 					title: 'Puoi chiudere questa scheda'
 				},
@@ -207,7 +207,7 @@ export const clerkLabels = {
 				subtitle: 'Inserisci il codice inviato alla tua email',
 				formTitle: 'Codice di verifica',
 				formSubtitle: 'Inserisci il codice inviato alla tua email',
-				resendButton: 'Non hai ricevuto il codice? Invia di nuovo'
+				resendButton: 'Nessun codice? Controlla lo spam o invia di nuovo'
 			}
 		},
 		unstable__errors: {
@@ -238,7 +238,7 @@ export const clerkLabels = {
 				subtitle: 'om door te gaan naar {{applicationName}}',
 				formTitle: 'Verificatielink',
 				formSubtitle: 'Gebruik de verificatielink in je e-mail',
-				resendButton: 'Geen link ontvangen? Opnieuw versturen',
+				resendButton: 'Geen link? Check je spammap of verstuur opnieuw',
 				unusedTab: {
 					title: 'Je kunt dit tabblad sluiten'
 				},
@@ -279,7 +279,7 @@ export const clerkLabels = {
 				subtitle: 'Voer de code in die je per e-mail hebt ontvangen',
 				formTitle: 'Verificatiecode',
 				formSubtitle: 'Voer de code in die je per e-mail hebt ontvangen',
-				resendButton: 'Geen code ontvangen? Opnieuw versturen'
+				resendButton: 'Geen code? Check je spammap of verstuur opnieuw'
 			}
 		},
 		unstable__errors: {
