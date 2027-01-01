@@ -42,12 +42,12 @@
 <div
 	class="relative isolate flex flex-col gap-8 overflow-x-clip p-3 pt-12 sm:p-6 sm:pt-12 sm:pl-20 lg:pr-20"
 >
-	<div class="flex flex-col gap-8 xl:min-h-[calc(100dvh-6.5rem)] xl:gap-4 xl:pb-3">
-		<div class="relative pb-24 xl:grow xl:pb-0">
+	<div class="relative flex flex-col gap-8 xl:min-h-[calc(100dvh-6.5rem)] xl:gap-4 xl:pb-3">
+		<div class="relative pb-24 xl:static xl:grow xl:pb-0">
 			<div class="pointer-events-none relative z-10 text-center">
 				<h1 class="sr-only">{resident.name}</h1>
 				<p class="mb-3 font-serif text-xl">{translated(resident.intro)}</p>
-				<h2 lang="en" class="text-[14vw] leading-[0.9] font-bold tracking-tighter text-balance sm:text-[11vw] lg:text-[7.8vw]">
+				<h2 lang="en" class="text-[12.5vw] leading-[0.9] font-bold tracking-tighter text-balance sm:text-[9.5vw] lg:text-[6.8vw]">
 					{resident.question?.EN}
 				</h2>
 			</div>
