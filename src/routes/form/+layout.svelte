@@ -57,11 +57,12 @@
 								header: headerStyle,
 								// formButtonPrimary:
 								// 	'!self-end !text-black !rounded-none !bg-transparent ![appearence:none]  !text-xs  !border-none !shadow-none !rounded-none !w-min !p-0 hover:underline',
-								headerTitle: '!text-xl sm:!text-2xl !font-normal !text-left',
+								headerTitle: '!text-xl sm:!text-2xl !font-normal !text-left !text-black',
 								formHeader: '!text-lg',
-								formHeaderSubtitle: '!text-xs !mt-0 !font-mono !text-left !text-black',
+								formHeaderSubtitle: '!text-xs !mt-4 !font-mono !text-left !text-black',
 								identityPreview: '!border !p-2 !mt-4 !text-xs !font-mono !text-black',
 								identityPreviewText: '!text-xs !text-black',
+								identityPreviewEditButton: '!text-black',
 								formResendCodeLink: '!text-xs !text-black !font-mono !mt-0 !text-left !opacity-100',
 								spinner: '!p-0'
 							}
@@ -69,7 +70,7 @@
 					/>
 				</div>
 				<div class="mt-12">
-					<a href="/privacy" class="font-mono text-xs hover:underline"
+					<a href="/faq#submissions-faq" class="font-mono text-xs hover:underline"
 						>{navMenuItems.privacy[siteState.language]} &rightarrow;&#xFE0E;</a
 					>
 				</div>

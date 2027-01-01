@@ -23,12 +23,13 @@
 				'!self-end !text-white !rounded-none !bg-transparent ![appearence:none]  !text-xs  !border-none !shadow-none !rounded-none !w-min !p-0 hover:underline',
 			footer: '!hidden',
 			header: '!font-mono !text-xs',
-			headerTitle: '!text-xs !font-normal',
+			headerTitle: '!text-xs !font-normal !text-black',
 			formHeader: '!text-xs',
-			formHeaderSubtitle: '!text-xs !mt-4',
-			identityPreview: '!border !p-2 !mt-4 !text-xs',
-			identityPreviewText: '!text-xs',
-			formResendCodeLink: '!text-xs !mt-2'
+			formHeaderSubtitle: '!text-xs !mt-4 !text-black',
+			identityPreview: '!border !p-2 !mt-4 !text-xs !text-black',
+			identityPreviewText: '!text-xs !text-black',
+			identityPreviewEditButton: '!text-black',
+			formResendCodeLink: '!text-xs !mt-2 !text-black'
 		}
 	}}
 />
