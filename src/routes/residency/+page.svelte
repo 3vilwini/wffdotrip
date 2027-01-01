@@ -77,7 +77,7 @@
 				>
 					{#each resident.formQuestions as { _key, question, options } (_key)}
 						<DraggableBox
-							class="pointer-events-auto border border-dashed p-4 hover:bg-purple/50 xl:max-w-64 xl:self-end xl:nth-[3n]:self-start"
+							class="pointer-events-auto border border-dashed bg-purple/50 p-4 hover:bg-transparent xl:max-w-64 xl:self-end xl:nth-[3n]:self-start"
 						>
 							<p class="mb-2">{translated(question)}</p>
 							<ul class="flex gap-x-4 gap-y-1 {options?.length > 2 ? 'flex-col' : ''}">
