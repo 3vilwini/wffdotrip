@@ -220,31 +220,12 @@
 	</div>
 </div>
 
-<div class="pointer-events-none fixed bottom-3 flex w-full items-center justify-between gap-3 px-3 sm:hidden">
-	<button
-		onclick={() => (showMobileFilterPanel = !showMobileFilterPanel)}
-		aria-label={miscLabels.search[siteState.language]}
-		class="pointer-events-auto flex size-10 shrink-0 cursor-pointer items-center justify-center border border-dashed bg-white"
-	>
-		<svg class="size-5" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
-			<circle cx="8.32432" cy="8.32432" r="7.32432" stroke="currentColor" stroke-width="1.6" />
-			<line
-				x1="13.4093"
-				y1="13.455"
-				x2="21.193"
-				y2="21.2388"
-				stroke="currentColor"
-				stroke-width="1.6"
-			/>
-		</svg>
-	</button>
-	<SubmitEntryButton
-		class="pointer-events-auto flex min-h-10 items-center px-3 {siteState.language === Language.EN
-			? 'text-xl'
-			: 'text-sm'}"
-	></SubmitEntryButton>
-	<div class="max-w-10 grow"></div>
-</div>
+<SubmitEntryButton
+	class="fixed bottom-3 left-1/2 w-max max-w-[calc(100%-1.5rem)] -translate-x-1/2 px-3 py-2 sm:hidden {siteState.language ===
+	Language.EN
+		? 'text-xl'
+		: 'text-base'}"
+></SubmitEntryButton>
 
 <div class="sm:hidden">
 	<MobileSelectedRow bind:row={selectedRowMobile}></MobileSelectedRow>
