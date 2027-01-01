@@ -30,7 +30,7 @@
 	};
 </script>
 
-<div class="flex gap-4 {className}">
+<div class="flex gap-6 {className}">
 	{#each Object.entries(themes) as [theme, label]}
 		<button
 			onclick={() => setTheme(theme)}

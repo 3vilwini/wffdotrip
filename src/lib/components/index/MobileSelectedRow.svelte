@@ -85,7 +85,7 @@
 							{#if row.job_obtained_via}
 								<div>
 									{fieldLabels.jobObtainedViaView[siteState.language]}
-									{jobObtainedViaOptions[row.job_obtained_via.value][siteState.language]}
+									{jobObtainedViaOptions[row.job_obtained_via.value][siteState.language].toLowerCase()}
 								</div>
 							{/if}
 						</div>

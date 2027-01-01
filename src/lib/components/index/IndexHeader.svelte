@@ -11,10 +11,10 @@
 	import FilterPanel from './FilterPanel.svelte';
 	import DoubleArrowButton from './DoubleArrowButton.svelte';
 
-	// Sits the English employer and contract headings over the entries below
-	let nudge = $derived(
-		siteState.language === 'EN' && siteState.indexW > 640 ? 'translate-x-12' : ''
-	);
+	// Sits the employer and contract headings over the entries below, where the index is
+	// wide enough (Italian headings are longer, so they need more room)
+	const nudgeFrom = { EN: 640, IT: 900 };
+	let nudge = $derived(siteState.indexW > nudgeFrom[siteState.language] ? 'translate-x-12' : '');
 
 	// Wage sits at the edge, so it moves over to fit the caret
 	let wageShift = $derived(siteState.sortKey === 'wage' ? '-translate-x-3' : '');
