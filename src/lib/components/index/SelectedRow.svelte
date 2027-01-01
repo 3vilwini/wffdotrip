@@ -20,7 +20,10 @@
 	import { getEmployerTypeLabel } from '$lib/content/employerType';
 
 	import { siteState, yarndingsText } from '$lib/states.svelte';
-	let { rows = $bindable() } = $props();
+	let { rows = $bindable(), collapsed = $bindable(false) } = $props();
+
+	let isOpen = $derived(rows.length > 0 && !collapsed);
+	let isMinimised = $derived(rows.length > 0 && collapsed);
 
 	const expandRow = (row) => {
 		rows.forEach((r) => {
@@ -29,6 +32,13 @@
 			}
 		});
 		row.isExpanded = !row.isExpanded;
+	};
+
+	const reopenAt = (row) => {
+		rows.forEach((r) => {
+			r.isExpanded = r.id === row.id;
+		});
+		collapsed = false;
 	};
 
 	const removeRow = (row) => {
@@ -61,16 +71,26 @@ verified: true
 <div
 	bind:clientWidth={outerContainerW}
 	class="relative transition-[width,min-width] {rows.length > 0
-		? 'z-2  w-[25dvw] max-w-sm min-w-xs'
-		: ' z-1 w-14 min-w-14 '}  h-[calc(100dvh-55px)]"
+		? 'z-2'
+		: 'z-1'} {isOpen ? 'w-[25dvw] max-w-sm min-w-xs' : 'w-14 min-w-14'} h-[calc(100dvh-55px)]"
 >
 	<div
 		style="width: {outerContainerW}px"
-		class=" {rows.length > 0
-			? 'z-2  w-[25dvw] max-w-sm min-w-xs'
-			: ' z-1 w-14 min-w-14 '} fixed top-0 right-0 h-[calc(100dvh-55px)] border-l bg-lightgrey"
+		class="{isOpen ? 'z-2  w-[25dvw] max-w-sm min-w-xs' : 'z-1 w-14 min-w-14'} {isMinimised
+			? 'max-h-[calc(100dvh-55px)] overflow-y-auto'
+			: 'h-[calc(100dvh-55px)]'} fixed top-0 right-0 border-l bg-lightgrey"
 	>
-		{#if rows && rows.length > 0}
+		{#if isMinimised}
+			{#each rows as row, idx (row.id)}
+				<button
+					onclick={() => reopenAt(row)}
+					aria-label={row.worker_type ? getWorkerTypeLabel(row.worker_type.value) : undefined}
+					class="flex h-14 w-full cursor-pointer items-center justify-center border-b font-yarndings text-3xl leading-none"
+				>
+					{yarndingsText[idx % yarndingsText.length]}
+				</button>
+			{/each}
+		{:else if isOpen}
 			<div class="flex h-[calc(100dvh-55px)] flex-col">
 				{#each rows as row, idx}
 					<div
@@ -304,7 +324,7 @@ verified: true
 			</div>
 
 			<button
-				onclick={() => (rows = [])}
+				onclick={() => (collapsed = true)}
 				class="absolute top-[calc(50dvh-2.5rem)] left-0 -translate-x-6.5 cursor-pointer border border-dashed"
 			>
 				<DoubleArrowButton flip={true}></DoubleArrowButton>

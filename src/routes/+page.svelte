@@ -25,6 +25,7 @@
 	let { data } = $props();
 	let numRowsPerCountry = $state({});
 	let selectedRows = $state([]);
+	let entriesCollapsed = $state(false);
 	let selectedRowMobile = $state(null);
 	let rows = $derived(
 		filteredResultsState.rows ? filteredResultsState.rows.results : data.rows.results
@@ -53,6 +54,7 @@
 			row.isSelected = true;
 
 			selectedRows = [...selectedRows, row];
+			entriesCollapsed = false;
 		}
 	};
 
@@ -189,7 +191,7 @@
 		</div>
 	</div>
 	<div class="hidden sm:block">
-		<SelectedRow bind:rows={selectedRows}></SelectedRow>
+		<SelectedRow bind:rows={selectedRows} bind:collapsed={entriesCollapsed}></SelectedRow>
 	</div>
 	<div class="hidden sm:block">
 		<CurrentResidentBanner></CurrentResidentBanner>
