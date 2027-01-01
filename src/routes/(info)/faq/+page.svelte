@@ -68,7 +68,7 @@
 			{@render questions(faqPage.col3Questions, faqPage.col2Questions.length)}
 		</div>
 	</div>
-	<div id="submissions-faq" class="p-3 pt-6 max-xl:border-t sm:p-6 lg:max-xl:pl-10 xl:border-l">
+	<div id="submissions-faq" class="max-lg:scroll-mt-16 p-3 pt-6 max-xl:border-t sm:p-6 lg:max-xl:pl-10 xl:border-l">
 		{@render heading(navMenuItems.privacy[siteState.language])}
 		<div class="grid gap-x-8 md:max-xl:grid-cols-2">
 			{@render questions(faqPage.submissionsCol2Questions, numFaqQuestions)}
