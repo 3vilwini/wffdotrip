@@ -1,5 +1,6 @@
 <script lang="ts">
 	import BlockContent from '$lib/components/blockContent/BlockContent.svelte';
+	import Marquee from '$lib/components/index/Marquee.svelte';
 	import FlowerHeading from '$lib/components/FlowerHeading.svelte';
 	import { navMenuItems } from '$lib/content/misc';
 	import { siteState } from '$lib/states.svelte';
@@ -27,7 +28,9 @@
 </script>
 
 {#snippet heading(text: string)}
-	<h2 class="mb-8 font-serif text-4xl tracking-tight">{text}</h2>
+	<h2 class="flex h-10 items-center overflow-hidden border-b whitespace-nowrap">
+		<Marquee title={text}></Marquee>
+	</h2>
 {/snippet}
 
 {#snippet questions(list, firstIcon)}
@@ -61,27 +64,29 @@
 </div>
 
 <div class="grid xl:grid-cols-3">
-	<div class="p-3 pt-6 sm:p-6 lg:pl-10 xl:col-span-2">
+	<div class="min-w-0 xl:col-span-2">
 		{@render heading(navMenuItems.faq[siteState.language])}
-		<div class="grid gap-x-8 md:grid-cols-2">
+		<div class="grid gap-x-8 p-3 pt-6 sm:p-6 md:grid-cols-2 lg:pl-10">
 			{@render questions(faqPage.col2Questions, 0)}
 			{@render questions(faqPage.col3Questions, faqPage.col2Questions.length)}
 		</div>
 	</div>
-	<div id="submissions-faq" class="max-sm:scroll-mt-16 p-3 pt-6 max-xl:border-t sm:p-6 lg:max-xl:pl-10 xl:border-l">
+	<div id="submissions-faq" class="min-w-0 max-xl:border-t max-sm:scroll-mt-16 xl:border-l">
 		{@render heading(navMenuItems.privacy[siteState.language])}
-		<div class="grid gap-x-8 md:max-xl:grid-cols-2">
-			{@render questions(faqPage.submissionsCol2Questions, numFaqQuestions)}
-			{@render questions(
-				faqPage.submissionsCol3Questions,
-				numFaqQuestions + faqPage.submissionsCol2Questions.length
-			)}
+		<div class="p-3 pt-6 sm:p-6 lg:max-xl:pl-10">
+			<div class="grid gap-x-8 md:max-xl:grid-cols-2">
+				{@render questions(faqPage.submissionsCol2Questions, numFaqQuestions)}
+				{@render questions(
+					faqPage.submissionsCol3Questions,
+					numFaqQuestions + faqPage.submissionsCol2Questions.length
+				)}
+			</div>
+			<a
+				id="privacy-policy"
+				href="/privacy"
+				class="font-sans text-xl leading-[1.2] underline hover:no-underline"
+				>{faqPage.privacyPolicyHeader[siteState.language]} &rightarrow;&#xFE0E;</a
+			>
 		</div>
-		<a
-			id="privacy-policy"
-			href="/privacy"
-			class="font-sans text-xl leading-[1.2] underline hover:no-underline"
-			>{faqPage.privacyPolicyHeader[siteState.language]} &rightarrow;&#xFE0E;</a
-		>
 	</div>
 </div>
