@@ -14,6 +14,7 @@
 	import IndexHeader from '$lib/components/index/IndexHeader.svelte';
 	import SelectedRow from '$lib/components/index/SelectedRow.svelte';
 	import { filteredResultsState, siteState } from '$lib/states.svelte';
+	import { sortRows } from '$lib/sortRows';
 	import MobileIndexHeader from '$lib/components/index/MobileIndexHeader.svelte';
 	import BlockContent from '$lib/components/blockContent/BlockContent.svelte';
 	import MobileResidentBanner from '$lib/components/index/MobileResidentBanner.svelte';
@@ -28,7 +29,11 @@
 	let entriesCollapsed = $state(false);
 	let selectedRowMobile = $state(null);
 	let rows = $derived(
-		filteredResultsState.rows ? filteredResultsState.rows.results : data.rows.results
+		sortRows(
+			filteredResultsState.rows ? filteredResultsState.rows.results : data.rows.results,
+			siteState.sortKey,
+			siteState.sortDescending
+		)
 	);
 
 	let rowContainerW = $state(0);

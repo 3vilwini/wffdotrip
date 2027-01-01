@@ -1,6 +1,7 @@
 import { Country } from "$lib/content/country";
 import { ContractType } from "$lib/content/jobDetails";
 import { WorkerType } from "$lib/content/workerType";
+import type { SortKey } from "$lib/sortRows";
 export const enum Language {
 	EN = 'EN',
 	FR = 'FR',
@@ -15,7 +16,9 @@ export const siteState = $state({
 	formSubmitted: false,
 	currFormSection: '',
 	showFilterPanel: false,
-	indexW: 0
+	indexW: 0,
+	sortKey: null as SortKey | null,
+	sortDescending: false
 });
 
 export const formState = $state({

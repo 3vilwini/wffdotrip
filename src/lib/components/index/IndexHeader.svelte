@@ -15,7 +15,22 @@
 	let nudge = $derived(
 		siteState.language === 'EN' && siteState.indexW > 640 ? 'translate-x-12' : ''
 	);
+
+	// First click sorts A to Z, the next one reverses it
+	const sortBy = (key) => {
+		siteState.sortDescending = siteState.sortKey === key && !siteState.sortDescending;
+		siteState.sortKey = key;
+	};
 </script>
+
+{#snippet heading(key, className)}
+	<button onclick={() => sortBy(key)} class="relative cursor-pointer {className}">
+		{#if siteState.sortKey === key}
+			<span class="absolute right-full pr-1">{siteState.sortDescending ? '↑' : '↓'}</span>
+		{/if}
+		{indexHeaderLabels[key][siteState.language]}
+	</button>
+{/snippet}
 
 <div class="sticky top-0 flex h-14 items-center border-b pr-2 pl-3 text-lg xl:text-2xl">
 	<div class="flex {siteState.indexW > 768 ? 'w-33' : 'w-28'} shrink-0 grow-0 items-center gap-3">
@@ -32,18 +47,10 @@
 		</div> -->
 	</div>
 	<div class="flex w-full items-baseline justify-between">
-		<div class="text-[17px] xl:text-[23px]">
-			{indexHeaderLabels.worker[siteState.language]}
-		</div>
-		<div class="font-serif tracking-tight {nudge}">
-			{indexHeaderLabels.employer[siteState.language]}
-		</div>
-		<div class="text-[17px] xl:text-[23px] {nudge}">
-			{indexHeaderLabels.contract[siteState.language]}
-		</div>
-		<div class="font-serif tracking-tight">
-			{indexHeaderLabels.wage[siteState.language]}
-		</div>
+		{@render heading('worker', 'text-[17px] xl:text-[23px]')}
+		{@render heading('employer', `font-serif tracking-tight ${nudge}`)}
+		{@render heading('contract', `text-[17px] xl:text-[23px] ${nudge}`)}
+		{@render heading('wage', 'font-serif tracking-tight')}
 	</div>
 	<div
 		class="absolute top-0 {siteState.showFilterPanel
