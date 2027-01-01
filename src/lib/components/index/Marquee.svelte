@@ -11,7 +11,7 @@
 </script>
 
 <span class="sr-only">{label}</span>
-<div class="marquee flex h-full w-max shrink-0 items-center" aria-hidden="true">
+<div class="marquee flex h-full w-max shrink-0 items-center" class:still={title} aria-hidden="true">
 	{#each { length: repeats * 2 } as _, i (i)}
 		{#if title}
 			<span class="pr-2 font-mono text-xs">{title} ♡</span>
@@ -30,8 +30,13 @@
 		animation: marquee 160s linear infinite;
 	}
 
-	.marquee:hover {
+	.marquee:hover,
+	.still {
 		animation-play-state: paused;
+	}
+
+	:global(h2:has(+ :hover)) .still {
+		animation-play-state: running;
 	}
 
 	@keyframes marquee {
