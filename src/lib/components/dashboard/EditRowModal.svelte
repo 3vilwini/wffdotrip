@@ -12,7 +12,6 @@
 	import { fieldLabels, miscLabels, yearOption2010OrBefore } from '$lib/content/misc';
 	import {
 		jobExperienceOptions,
-		JOB_DETAILS_MAX_LENGTH,
 		jobObtainedViaOptions,
 		contractLengthUnitOptions,
 		contractTypeOptions,
@@ -356,7 +355,7 @@
 						name="job_details"
 						placeholder="{fieldLabels.jobDetails[siteState.language]} {selectedWorkerTypeHelpText}"
 						class="field-sizing-content basis-full border-0 border-b text-xs"
-						maxlength={JOB_DETAILS_MAX_LENGTH}
+						maxlength="250"
 						value={row.job_details}
 					></textarea>
 
