@@ -117,6 +117,28 @@ export const deleteRow = async (row_id: string) => {
 	}
 };
 
+// Gives entries to a person, or to no one with ''. Baserow changes all rows of one request or none
+export const setRowsUserID = async (row_ids: number[], userID: string) => {
+	try {
+		for (let i = 0; i < row_ids.length; i += PAGE_SIZE) {
+			const items = row_ids.slice(i, i + PAGE_SIZE).map((id) => ({ id, user_id: userID }));
+			const response = await fetch(`${ROWS_URL}batch/?user_field_names=true`, {
+				method: 'PATCH',
+				headers: {
+					Authorization: `Token ${env.BASEROW_SECRET_KEY}`,
+					'Content-Type': 'application/json'
+				},
+				body: JSON.stringify({ items })
+			});
+			if (!response.ok) throw new Error(`Baserow returned ${response.status}`);
+		}
+		return true;
+	} catch (error) {
+		console.error(error);
+		return false;
+	}
+};
+
 export const submitForm = async (data) => {
 	const options = {
 		method: 'POST',

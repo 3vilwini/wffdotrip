@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { SignedIn, SignOutButton } from 'svelte-clerk';
 	import logo from '$lib/assets/logo.png';
+	import DeleteAccount from '$lib/components/dashboard/DeleteAccount.svelte';
 	import MobileIndexHeader from '$lib/components/index/MobileIndexHeader.svelte';
 	import { miscLabels } from '$lib/content/misc';
 	import { siteState } from '$lib/states.svelte.js';
@@ -18,7 +19,7 @@
 				<div class="font-serif text-xl tracking-tight">
 					{data.user ? data.user.emailAddresses[0].emailAddress : ''}
 				</div>
-				<!-- <div class="font-mono text-xs">Deactivate account</div> -->
+				<DeleteAccount></DeleteAccount>
 				<div class="cursor-pointer font-mono text-xs hover:underline">
 					<SignOutButton class="cursor-pointer hover:underline"
 						>{miscLabels.signOut[siteState.language]}</SignOutButton
@@ -33,12 +34,12 @@
 	</div>
 
 	<SignedIn>
-		<div class="mb-8 flex w-full items-center justify-between gap-8 p-3 sm:hidden">
+		<div class="mb-8 flex w-full flex-col gap-2 p-3 sm:hidden">
 			<div class="font-serif text-xl tracking-tight">
 				{data.user ? data.user.emailAddresses[0].emailAddress : ''}
 			</div>
 			<div class="flex gap-8">
-				<!-- <div class="font-mono text-xs">Deactivate account</div> -->
+				<DeleteAccount></DeleteAccount>
 				<div class="cursor-pointer font-mono text-xs hover:underline">
 					<SignOutButton class="cursor-pointer hover:underline"
 						>{miscLabels.signOut[siteState.language]}</SignOutButton

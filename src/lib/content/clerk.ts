@@ -67,6 +67,7 @@ export const clerkLabels = {
 			}
 		},
 		unstable__errors: {
+			signed_out: 'You are signed out. Refresh the page and try again.',
 			form_code_incorrect: 'Incorrect code',
 			form_param_format_invalid__email_address: 'Please enter a valid email address',
 			form_param_nil: 'This field is required',
@@ -138,6 +139,7 @@ export const clerkLabels = {
 			}
 		},
 		unstable__errors: {
+			signed_out: 'Vous êtes déconnecté·e. Actualisez la page et réessayez.',
 			form_code_incorrect: 'Code incorrect',
 			form_param_format_invalid__email_address: 'Veuillez saisir une adresse e-mail valide',
 			form_param_nil: 'Ce champ est obligatoire',
@@ -209,6 +211,7 @@ export const clerkLabels = {
 			}
 		},
 		unstable__errors: {
+			signed_out: 'La sessione è terminata. Ricarica la pagina e riprova.',
 			form_code_incorrect: 'Codice errato',
 			form_param_format_invalid__email_address: 'Inserisci un indirizzo email valido',
 			form_param_nil: 'Questo campo è obbligatorio',
@@ -280,6 +283,7 @@ export const clerkLabels = {
 			}
 		},
 		unstable__errors: {
+			signed_out: 'Je bent uitgelogd. Vernieuw de pagina en probeer het opnieuw.',
 			form_code_incorrect: 'Onjuiste code',
 			form_param_format_invalid__email_address: 'Voer een geldig e-mailadres in',
 			form_param_nil: 'Dit veld is verplicht',

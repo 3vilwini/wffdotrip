@@ -3,6 +3,7 @@ import { readEntryEdit } from '$lib/entryFields';
 import type { Actions } from './$types';
 import { fail } from '@sveltejs/kit';
 import { getFormPage } from '$lib/sanity';
+import { deleteUserKeepEntries } from '$lib/user';
 import type { PageLoad } from './$types';
 export const load = (async () => {
 	const formPage = await getFormPage();
@@ -34,6 +35,13 @@ export const actions = {
 
 		const response = await deleteRow(row_id);
 		if (!response.ok) return fail(422, { error: 'error occurred when deleting entry' });
+		return { success: true };
+	},
+	deleteAccount: async ({ locals }) => {
+		const { userId } = locals.auth();
+		if (!userId) return fail(401, { error: 'not logged in' });
+		if (!(await deleteUserKeepEntries(userId)))
+			return fail(422, { error: 'error occurred when deleting account' });
 		return { success: true };
 	}
 } satisfies Actions;

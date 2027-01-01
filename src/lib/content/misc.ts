@@ -272,6 +272,22 @@ export const miscLabels = {
 		[Language.NL]: 'ANNULEREN'
 	},
 	//TODO: FILL OUT TRANSLATIONS
+	deleteAccount: {
+		[Language.EN]: 'Delete account',
+		[Language.FR]: 'Supprimer le compte',
+		[Language.IT]: 'Elimina account',
+		[Language.NL]: 'Account verwijderen'
+	},
+	deleteAccountKeepsEntries: {
+		[Language.EN]:
+			'Your entries will stay on the index, with no link to you. If you want them removed, delete them first.',
+		[Language.FR]:
+			'Vos entrées resteront dans l’index, sans aucun lien avec vous. Si vous souhaitez les retirer, supprimez-les d’abord.',
+		[Language.IT]:
+			'Le tue segnalazioni resteranno nell’indice, senza alcun collegamento con te. Se vuoi rimuoverle, eliminale prima.',
+		[Language.NL]:
+			'Je inzendingen blijven in de index staan, zonder koppeling met jou. Wil je ze laten verwijderen, doe dat dan eerst.'
+	},
 	signOut: {
 		[Language.EN]: 'Sign out',
 		[Language.FR]: 'Se déconnecter',
