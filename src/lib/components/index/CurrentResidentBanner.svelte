@@ -5,7 +5,10 @@
 </script>
 
 <div
-	class="fixed top-0 right-0 z-1 h-[calc(100dvh-55px)] w-14 shrink-0 overflow-hidden border-b border-l bg-white"
+	class="fixed top-0 right-0 z-1 h-[calc(100dvh-55px)] w-14 shrink-0 overflow-hidden border-b border-l {page.url
+		.pathname === '/residency'
+		? 'bg-lightgrey'
+		: 'bg-white'}"
 >
 	<svelte:element
 		this={page.data.resident ? 'a' : 'div'}
