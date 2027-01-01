@@ -61,7 +61,7 @@
 	};
 
 	onMount(() => {
-		logoCollapse = Math.min(Math.max(0, window.scrollY) / 64, 1);
+		onscroll();
 		for (let country of Object.keys(countryOptions)) {
 			numRowsPerCountry[country] = data.rows.results.filter((row) => {
 				return row.country.value === country;
@@ -81,16 +81,10 @@
 	let filterPanel = $state();
 	let listStart = $state();
 
-	let isScrollingUp = $state(true);
-	let lastScrollY = 0;
 	let logoCollapse = $state(0);
 	let headerHeight = $derived(128 - 64 * logoCollapse);
 	const onscroll = () => {
-		const scrollY = Math.max(0, window.scrollY);
-		logoCollapse = Math.min(scrollY / 64, 1);
-		if (Math.abs(scrollY - lastScrollY) < 5) return;
-		isScrollingUp = scrollY < lastScrollY;
-		lastScrollY = scrollY;
+		logoCollapse = Math.min(Math.max(0, window.scrollY) / 64, 1);
 	};
 
 	const backToListStart = async () => {
@@ -112,9 +106,7 @@
 </div>
 
 <div bind:this={listStart} class="scroll-mt-16 sm:hidden"></div>
-<div
-	class="sticky z-4 bg-white transition-[top] sm:hidden {isScrollingUp ? 'top-16' : '-top-40'}"
->
+<div class="sticky top-16 z-4 bg-white sm:hidden">
 	<MobileResidentBanner></MobileResidentBanner>
 	<MobileCountryButtons {countries} onclick={(country) => filterPanel.toggleCountry(country)}
 	></MobileCountryButtons>
