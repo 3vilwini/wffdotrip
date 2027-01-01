@@ -66,7 +66,7 @@
 			class="pointer-events-none relative z-10 grid gap-8 font-mono text-xs leading-[1.4] xl:min-h-80 xl:grid-cols-3 xl:gap-6"
 		>
 			<div
-				class="pointer-events-auto max-w-md xl:col-start-3 xl:self-end [&_a]:font-sans [&_a]:text-sm [&_a]:no-underline [&_a:hover]:underline [&_a:nth-of-type(even)]:font-serif"
+				class="pointer-events-auto max-w-md xl:col-start-3 xl:self-end [&_a]:font-sans [&_a]:text-sm [&_a]:no-underline"
 			>
 				<BlockContent value={translated(resident.text)}></BlockContent>
 			</div>
@@ -76,7 +76,7 @@
 				>
 					{#each resident.formQuestions as { _key, question, options } (_key)}
 						<div
-							class="pointer-events-auto border border-dashed p-4 transition-colors hover:bg-purple/50 xl:max-w-64 xl:self-end xl:nth-[3n]:self-start"
+							class="pointer-events-auto border border-dashed p-4 hover:bg-purple/50 xl:max-w-64 xl:self-end xl:nth-[3n]:self-start"
 						>
 							<p class="mb-2">{translated(question)}</p>
 							<ul class="flex gap-x-4 gap-y-1 {options?.length > 2 ? 'flex-col' : ''}">
