@@ -1,17 +1,13 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
-import { fieldLabels } from '$lib/content/misc.js';
-
+	import { fieldLabels } from '$lib/content/misc.js';
 	import { siteState } from '$lib/states.svelte';
+	let { class: className = '' } = $props();
 </script>
 
-
-
 <a
-  href={resolve("/form")}
-  class="fixed bottom-3 left-[calc(50dvw)] translate-x-[-50%] cursor-pointer px-3 py-2 sm:px-6 sm:py-3 uppercase sm:bottom-13.5
-  bg-black text-white text-xl outline outline-dashed outline-black
-  hover:bg-white hover:text-black text-center"
+	href={resolve('/form')}
+	class="cursor-pointer bg-black text-center font-sans text-white uppercase outline outline-black transition-colors outline-dashed hover:bg-white hover:text-black {className}"
 >
-  {fieldLabels.submitAnEntry[siteState.language]}
+	{fieldLabels.submitAnEntry[siteState.language]}
 </a>
