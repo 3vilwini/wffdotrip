@@ -31,7 +31,7 @@
 		/>
 	</a>
 	<SubmitEntryButton
-		class="mb-6 self-center px-4 py-2 text-sm leading-none whitespace-nowrap [writing-mode:vertical-rl]"
+		class="mb-6 self-center px-4 py-2 text-xl leading-none whitespace-nowrap [writing-mode:vertical-rl]"
 	></SubmitEntryButton>
 </div>
 
@@ -39,7 +39,7 @@
 	<CurrentResidentBanner></CurrentResidentBanner>
 </div>
 
-<div class="grid gap-8 overflow-x-clip p-3 pt-6 sm:p-6 sm:pl-20 lg:grid-cols-2 lg:pr-20">
+<div class="grid gap-8 overflow-x-clip p-3 pt-6 sm:p-6 sm:pl-20 lg:h-[calc(100dvh-3.5rem)] lg:grid-cols-2 lg:grid-rows-[auto_minmax(0,1fr)] lg:pr-20">
 	<div class="lg:col-span-2">
 		<h1 class="sr-only">{resident.name}</h1>
 		<p class="mb-3 font-serif text-xl">{translated(resident.intro)}</p>
@@ -47,7 +47,7 @@
 			{translated(resident.question)}
 		</h2>
 	</div>
-	<div>
+	<div class="order-last lg:order-none lg:self-start lg:pb-20">
 		<div class="max-w-md font-mono text-xs leading-[1.4]">
 			{#if resident.formQuestions?.length}
 				<div class="mb-8 flex flex-col gap-6 border border-dashed p-4">
@@ -69,10 +69,11 @@
 			<BlockContent value={translated(resident.text)}></BlockContent>
 		</div>
 	</div>
-	<div class="isolate grid grid-cols-2 content-start items-start gap-3 sm:gap-6">
+	<div class="relative isolate aspect-square [container-type:size] lg:aspect-auto">
 		{#each images as image, index (image._key)}
 			<DraggableImage
 				{image}
+				position={data.positions[index]}
 				zIndex={lifted.indexOf(index) + 1}
 				onlift={() => (lifted = [...lifted.filter((i) => i !== index), index])}
 			></DraggableImage>

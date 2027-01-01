@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { getThumbnailImg } from '$lib/sanity';
 
-	let { image, zIndex, onlift } = $props();
+	let { image, position, zIndex, onlift } = $props();
 	let x = $state(0);
 	let y = $state(0);
 	let isDragging = $state(false);
@@ -26,13 +26,19 @@
 	src={getThumbnailImg(image)}
 	alt={image.alt ?? ''}
 	draggable="false"
+	style:left="{position.x}%"
+	style:top="{position.y}%"
+	style:transform="translate(-{position.x}%, -{position.y}%)"
 	style:translate="{x}px {y}px"
 	style:z-index={zIndex}
-	class="relative w-full border select-none {isDragging
+	class="absolute w-[min(46cqw,60cqh)] border select-none {isDragging
 		? 'cursor-grabbing'
 		: 'cursor-grab'}"
 	{onpointerdown}
 	{onpointermove}
-	onpointerup={stop}
+	onpointerup={() => {
+		stop();
+		onlift();
+	}}
 	onpointercancel={stop}
 />
