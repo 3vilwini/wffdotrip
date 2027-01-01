@@ -122,19 +122,9 @@
 <div class="sm:hidden">
 	{#if filteredResultsState.rows}
 		<div class="flex min-h-12 flex-col items-center justify-between gap-4 border-b p-3">
-			<div class="flex w-full flex-row items-center justify-between">
-				<div class="font-mono text-xs">
-					{filteredResultsState?.rows?.results?.length}
-					{miscLabels.filteredResults[siteState.language]}
-				</div>
-				<div>
-					<button
-						onclick={() => filterPanel.clearFilters()}
-						class="cursor-pointer border border-dashed bg-black px-3 py-1 text-white"
-					>
-						{miscLabels.showAllRows[siteState.language]}
-					</button>
-				</div>
+			<div class="w-full font-mono text-xs">
+				{filteredResultsState?.rows?.results?.length}
+				{miscLabels.filteredResults[siteState.language]}
 			</div>
 
 			<div class="w-full font-mono text-xs">

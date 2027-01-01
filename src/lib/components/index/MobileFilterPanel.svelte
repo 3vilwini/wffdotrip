@@ -31,7 +31,7 @@
 		form.requestSubmit();
 	};
 
-	export const clearFilters = () => {
+	const clearFilters = () => {
 		form.reset();
 		for (const country in countries) countries[country] = false;
 		filteredResultsState.rows = null;
