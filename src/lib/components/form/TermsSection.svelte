@@ -64,23 +64,23 @@
 						name="contract_num_hours"
 						type="number"
 						placeholder={fieldLabels.contractNumHours[siteState.language]}
-						class="grow"
+						class="min-w-0 grow"
 					></FormSimpleInput>
-					<span class="flex h-full items-center justify-center border-b px-2">
+					<span class="flex h-full items-center justify-center border-b px-2 whitespace-nowrap">
 						{fieldLabels.perWeek[siteState.language]}
 					</span>
 				</label>
 
 				{#if formState.selectedContractType !== ContractType.FULLTIME && formState.selectedContractType !== ContractType.PARTTIME}
-					<div class="flex w-full sm:basis-[calc(50%-0.5rem)]">
+					<div class="flex w-full sm:min-w-64 sm:basis-[calc(50%-0.5rem)]">
 						<FormSimpleInput
 							name="contract_length"
 							type="number"
 							placeholder={fieldLabels.contractLength[siteState.language]}
-							class="grow border-r-0"
+							class="min-w-0 grow border-r-0"
 						></FormSimpleInput>
 
-						<FormSelect name="contract_length_unit" class="w-20">
+						<FormSelect name="contract_length_unit" class="w-20 shrink-0">
 							{#each Object.entries(contractLengthUnitOptions) as [key, value] (key)}
 								<FormOption value={key} isDefault={false}>{value[siteState.language]}</FormOption>
 							{/each}

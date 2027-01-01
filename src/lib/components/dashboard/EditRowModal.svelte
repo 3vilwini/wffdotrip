@@ -234,28 +234,28 @@
 								name="contract_num_hours"
 								type="number"
 								placeholder={fieldLabels.contractNumHours[siteState.language]}
-								class="grow"
+								class="min-w-0 grow"
 								value={row.contract_num_hours}
 							></FormSimpleInput>
-							<span class="flex h-full items-center justify-center border-b px-2">
+							<span class="flex h-full items-center justify-center border-b px-2 whitespace-nowrap">
 								{fieldLabels.perWeek[siteState.language]}
 							</span>
 						</label>
 
 						{#if selectedContractType !== ContractType.FULLTIME && selectedContractType !== ContractType.PARTTIME}
-							<div class="flex basis-[calc(50%-0.5rem)]">
+							<div class="flex min-w-64 basis-[calc(50%-0.5rem)]">
 								<FormSimpleInput
 									value={row.contract_length}
 									name="contract_length"
 									type="number"
 									placeholder={fieldLabels.contractLength[siteState.language]}
-									class="flex-grow border-r-0"
+									class="min-w-0 flex-grow border-r-0"
 								></FormSimpleInput>
 
 								<FormSelect
 									boundValue={row.contract_length_unit?.value}
 									name="contract_length_unit"
-									class="w-20"
+									class="w-20 shrink-0"
 								>
 									{#each Object.entries(contractLengthUnitOptions) as [key, value] (key)}
 										<FormOption value={key}>{value[siteState.language]}</FormOption>
@@ -398,12 +398,12 @@
 					{formPage.compensationSectionTitle[siteState.language]}
 				</FormSectionHeader>
 				<div class="flex flex-wrap gap-4">
-					<div class="relative flex w-0 basis-[calc(50%-0.5rem)]">
+					<div class="relative flex w-0 min-w-64 basis-[calc(50%-0.5rem)]">
 						<FormSimpleInput
 							name="compensation_amount"
 							type="number"
 							placeholder={fieldLabels.compensationAmount[siteState.language]}
-							class="grow"
+							class="min-w-0 grow"
 							value={row.compensation_amount}
 						/>
 						{#if selectedCountry}
@@ -414,7 +414,7 @@
 						<FormSelect
 							boundValue={row.compensation_frequency.value}
 							name="compensation_frequency"
-							class="w-30"
+							class="w-30 shrink-0"
 						>
 							<FormOption value=""
 								>{fieldLabels.compensationFrequency[siteState.language]}</FormOption

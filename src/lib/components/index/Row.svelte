@@ -84,7 +84,7 @@
 		{/if}
 
 		{#if row.compensation_amount && row.compensation_frequency && row.country}
-			<div class="{siteState.indexW > 768 ? 'pt-1.75' : 'pt-1.5 '} ">
+			<div class="{siteState.indexW > 768 ? 'pt-1.25' : 'pt-1.5 '} ">
 				<div
 					class="flex w-min flex-row gap-1 rounded-full border px-2 py-1 font-mono text-[9px] whitespace-nowrap"
 				>

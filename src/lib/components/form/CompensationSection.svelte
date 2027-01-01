@@ -61,12 +61,12 @@
 			{formPage.compensationSectionTitle[siteState.language]}
 		</FormSectionHeader>
 		<div class="flex flex-wrap gap-4">
-			<div class="relative flex w-full sm:w-0 sm:basis-[calc(50%-0.5rem)]">
+			<div class="relative flex w-full sm:w-0 sm:min-w-64 sm:basis-[calc(50%-0.5rem)]">
 				<FormSimpleInput
 					name="compensation_amount"
 					type="number"
 					placeholder={fieldLabels.compensationAmount[siteState.language]}
-					class="grow"
+					class="min-w-0 grow"
 					required
 				/>
 				{#if formState.selectedCountry}
@@ -74,7 +74,7 @@
 						{currency[formState.selectedCountry]}
 					</div>
 				{/if}
-				<FormSelect name="compensation_frequency" class="w-30" required>
+				<FormSelect name="compensation_frequency" class="w-30 shrink-0" required>
 					{#each Object.entries(compensationFrequencyOptions) as [key, value] (key)}
 						<FormOption value={key}>{value[siteState.language]}</FormOption>
 					{/each}
