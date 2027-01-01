@@ -6,7 +6,7 @@
 	let { formPage, disclaimerIsChecked = $bindable(false) } = $props();
 </script>
 
-<div class="font-mono text-xs leading-normal">
+<div class="pt-4 font-mono text-xs leading-normal">
 	<div
 		class="grid {disclaimerIsChecked
 			? 'grid-rows-[0fr]'
@@ -25,6 +25,7 @@
 			required
 			form="submission-form"
 			name="disclaimer"
+			class="-mt-0.5 font-sans text-base leading-tight"
 			label={formPage.disclaimer[siteState.language]}
 		></FormCheckbox>
 	</div>
