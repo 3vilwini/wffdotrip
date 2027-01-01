@@ -39,37 +39,19 @@
 	<CurrentResidentBanner></CurrentResidentBanner>
 </div>
 
-<div class="grid gap-8 overflow-x-clip p-3 pt-6 sm:p-6 sm:pl-20 lg:h-[calc(100dvh-3.5rem)] lg:grid-cols-2 lg:grid-rows-[auto_minmax(0,1fr)] lg:pr-20">
-	<div class="lg:col-span-2">
+<div
+	class="relative flex flex-col gap-8 overflow-x-clip p-3 pt-6 sm:p-6 sm:pl-20 lg:pr-20 xl:min-h-[calc(100dvh-3.5rem)] xl:gap-4 xl:py-3"
+>
+	<div class="text-center">
 		<h1 class="sr-only">{resident.name}</h1>
 		<p class="mb-3 font-serif text-xl">{translated(resident.intro)}</p>
-		<h2 class="text-3xl leading-none text-balance sm:text-4xl sm:leading-none xl:text-6xl xl:leading-none">
+		<h2 class="text-5xl leading-none text-balance sm:text-7xl sm:leading-none xl:text-8xl xl:leading-none">
 			{translated(resident.question)}
 		</h2>
 	</div>
-	<div class="order-last lg:order-none lg:self-start lg:pb-20">
-		<div class="max-w-md font-mono text-xs leading-[1.4]">
-			{#if resident.formQuestions?.length}
-				<div class="mb-8 flex flex-col gap-6 border border-dashed p-4">
-					{#each resident.formQuestions as { _key, question, options } (_key)}
-						<div>
-							<p class="mb-2">{translated(question)}</p>
-							<ul class="flex gap-x-4 gap-y-1 {options?.length > 2 ? 'flex-col' : ''}">
-								{#each options ?? [] as option (option._key)}
-									<li class="flex items-start gap-2">
-										<span aria-hidden="true" class="mt-0.5 size-2.5 shrink-0 border"></span>
-										{translated(option)}
-									</li>
-								{/each}
-							</ul>
-						</div>
-					{/each}
-				</div>
-			{/if}
-			<BlockContent value={translated(resident.text)}></BlockContent>
-		</div>
-	</div>
-	<div class="relative isolate aspect-square [container-type:size] lg:aspect-auto">
+	<div
+		class="relative isolate -mt-16 ml-auto aspect-square w-3/5 max-w-96 xl:absolute xl:top-60 xl:right-48 xl:mt-0"
+	>
 		{#each images as image, index (image._key)}
 			<DraggableImage
 				{image}
@@ -78,5 +60,27 @@
 				onlift={() => (lifted = [...lifted.filter((i) => i !== index), index])}
 			></DraggableImage>
 		{/each}
+	</div>
+	<div class="grid gap-8 font-mono text-xs leading-[1.4] xl:mt-auto xl:grid-cols-2 xl:items-end">
+		{#if resident.formQuestions?.length}
+			<div class="flex max-w-md flex-col gap-6 border border-dashed p-4">
+				{#each resident.formQuestions as { _key, question, options } (_key)}
+					<div>
+						<p class="mb-2">{translated(question)}</p>
+						<ul class="flex gap-x-4 gap-y-1 {options?.length > 2 ? 'flex-col' : ''}">
+							{#each options ?? [] as option (option._key)}
+								<li class="flex items-start gap-2">
+									<span aria-hidden="true" class="mt-0.5 size-2.5 shrink-0 border"></span>
+									{translated(option)}
+								</li>
+							{/each}
+						</ul>
+					</div>
+				{/each}
+			</div>
+		{/if}
+		<div class="max-w-md xl:col-start-2 xl:justify-self-end">
+			<BlockContent value={translated(resident.text)}></BlockContent>
+		</div>
 	</div>
 </div>

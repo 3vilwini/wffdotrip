@@ -31,7 +31,7 @@
 	style:transform="translate(-{position.x}%, -{position.y}%)"
 	style:translate="{x}px {y}px"
 	style:z-index={zIndex}
-	class="absolute w-[min(46cqw,60cqh)] border select-none {isDragging
+	class="absolute w-[46%] border select-none {isDragging
 		? 'cursor-grabbing'
 		: 'cursor-grab'}"
 	{onpointerdown}
