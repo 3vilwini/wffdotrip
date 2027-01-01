@@ -1,6 +1,7 @@
 <script lang="ts">
 	import BlockContent from '$lib/components/blockContent/BlockContent.svelte';
-	import { siteState, yarndingsText } from '$lib/states.svelte';
+	import FlowerHeading from '$lib/components/FlowerHeading.svelte';
+	import { siteState } from '$lib/states.svelte';
 	let { data } = $props();
 
 	const textOf = (block) => block.children?.map((child) => child.text).join('') ?? '';
@@ -21,11 +22,8 @@
 	<div class="flex flex-col gap-4">
 		{#each toSections(blocks) as section}
 			{#if section.title}
-				<h2 class="mt-4 flex items-start gap-3 font-sans text-xl leading-[1.2] first:mt-0">
-					<span class="flex w-6 shrink-0 justify-center font-yarndings text-3xl leading-none">
-						{yarndingsText[parseInt(section.title) % yarndingsText.length]}
-					</span>
-					{section.title}
+				<h2 class="mt-4 first:mt-0">
+					<FlowerHeading icon={parseInt(section.title)}>{section.title}</FlowerHeading>
 				</h2>
 			{/if}
 			{#if section.blocks.length}
