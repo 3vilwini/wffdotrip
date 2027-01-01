@@ -348,7 +348,7 @@
 						{/if}
 					{/if}
 				</div>
-				<div class="flex w-4 flex-col gap-3 self-start pt-2">
+				<div class="flex w-4 flex-col gap-4 self-start">
 					<button
 						onclick={(e) => {
 							e.stopImmediatePropagation();
