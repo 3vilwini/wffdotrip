@@ -21,7 +21,7 @@
 	>
 		<span class="sr-only">{label}</span>
 		<!-- Two identical halves: moving by exactly one half loops without a jump -->
-		<div class="marquee flex w-max shrink-0" aria-hidden="true">
+		<div class="marquee flex h-full w-max shrink-0 items-center" aria-hidden="true">
 			{#each { length: REPEATS * 2 } as _, i (i)}
 				<span class="pr-1 text-[17.25px] leading-tight tracking-[-0.01em]"
 					>{phrase.slice(0, split)}<span class="font-serif text-lg leading-tight tracking-[-0.01em]"

@@ -49,16 +49,17 @@
 	let outerContainerW = $state(0);
 </script>
 
+<!-- When minimised this column is empty below the icons: let the mouse reach the marquee under it -->
 <div
 	bind:clientWidth={outerContainerW}
-	class="relative transition-[width,min-width] {rows.length > 0
+	class="{isMinimised ? 'pointer-events-none' : ''} relative transition-[width,min-width] {rows.length > 0
 		? 'z-2'
 		: 'z-1'} {isOpen ? 'w-[25dvw] max-w-sm min-w-xs' : 'w-14 min-w-14'} h-[calc(100dvh-55px)]"
 >
 	<div
 		style="width: {outerContainerW}px"
 		class="{isOpen ? 'z-2  w-[25dvw] max-w-sm min-w-xs' : 'z-1 w-14 min-w-14'} {isMinimised
-			? 'max-h-[calc(100dvh-55px)] overflow-y-auto'
+			? 'pointer-events-auto max-h-[calc(100dvh-55px)] overflow-y-auto'
 			: 'h-[calc(100dvh-55px)]'} fixed top-0 right-0 border-l bg-lightgrey"
 	>
 		{#if isMinimised}
