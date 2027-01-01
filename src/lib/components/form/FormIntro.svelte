@@ -7,16 +7,8 @@
 </script>
 
 <div class="pt-4 font-mono text-xs leading-normal">
-	<div
-		class="grid {disclaimerIsChecked
-			? 'grid-rows-[0fr]'
-			: 'grid-rows-[1fr]'} transition-[grid-template-rows]"
-	>
-		<div class="overflow-hidden">
-			<div class="flex flex-col gap-4 pb-4 lg:pb-0">
-				<BlockContent value={formPage.formIntro[siteState.language]}></BlockContent>
-			</div>
-		</div>
+	<div class="flex flex-col gap-4 pb-4 lg:pb-0">
+		<BlockContent value={formPage.formIntro[siteState.language]}></BlockContent>
 	</div>
 	<!-- Stays in view when the text is longer than the screen -->
 	<div class="bg-white pt-2 lg:sticky lg:-bottom-6 lg:pt-6 lg:pb-4">
