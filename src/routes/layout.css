@@ -33,7 +33,8 @@
 	--color-white: #f8f8f8;
 }
 
-.pink {
+.pink,
+.question {
 	--color-black: #d13732;
 	--color-white: #eed0da;
 	--color-lightgrey: #a4e8d5;
@@ -41,7 +42,8 @@
 	color: var(--color-black);
 }
 
-.pink img[src*='logo'] {
+.pink img[src*='logo'],
+.question img[src*='logo'] {
 	filter: url(#pink-logo);
 }
 

@@ -180,7 +180,7 @@
 
 {#if data.resident?.question?.EN}
 	<div
-		class="pink pointer-events-none fixed inset-x-3 top-84 z-10 hidden text-center mix-blend-multiply in-[.question]:block sm:top-22 sm:right-6 sm:left-20 lg:right-20"
+		class="pointer-events-none fixed inset-x-3 top-84 z-10 hidden text-center mix-blend-darken in-[.question]:block sm:top-22 sm:right-6 sm:left-20 lg:right-20"
 	>
 		<p
 			lang="en"
