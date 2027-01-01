@@ -76,10 +76,10 @@
 	</div>
 	{#if resident.formQuestions?.length}
 		<div
-			class="relative z-10 grid max-w-md items-start gap-3 font-mono text-xs leading-[1.4] xl:max-w-none xl:grid-cols-3"
+			class="relative z-10 grid max-w-md items-start gap-3 font-mono text-xs leading-[1.4] xl:max-w-none xl:grid-cols-3 xl:gap-6"
 		>
 			{#each resident.formQuestions as { _key, question, options } (_key)}
-				<div class="border border-dashed p-4">
+				<div class="border border-dashed p-4 xl:w-11/12">
 					<p class="mb-2">{translated(question)}</p>
 					<ul class="flex gap-x-4 gap-y-1 {options?.length > 2 ? 'flex-col' : ''}">
 						{#each options ?? [] as option (option._key)}
