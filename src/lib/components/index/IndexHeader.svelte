@@ -16,6 +16,9 @@
 		siteState.language === 'EN' && siteState.indexW > 640 ? 'translate-x-12' : ''
 	);
 
+	// Wage sits at the edge, so it moves over to fit the caret
+	let wageShift = $derived(siteState.sortKey === 'wage' ? '-translate-x-3' : '');
+
 	// First click sorts A to Z, the next one reverses it
 	const sortBy = (key) => {
 		siteState.sortDescending = siteState.sortKey === key && !siteState.sortDescending;
@@ -26,7 +29,16 @@
 {#snippet heading(key, className)}
 	<button onclick={() => sortBy(key)} class="relative cursor-pointer {className}">
 		{#if siteState.sortKey === key}
-			<span class="absolute right-full pr-1">{siteState.sortDescending ? '↑' : '↓'}</span>
+			<svg
+				viewBox="0 0 10 10"
+				fill="none"
+				stroke="currentColor"
+				class="absolute top-1/2 left-full ml-1 size-2.5 -translate-y-1/2 {siteState.sortDescending
+					? 'rotate-180'
+					: ''}"
+			>
+				<path d="M1 3L5 7L9 3" />
+			</svg>
 		{/if}
 		{indexHeaderLabels[key][siteState.language]}
 	</button>
@@ -50,7 +62,7 @@
 		{@render heading('worker', 'text-[17px] xl:text-[23px]')}
 		{@render heading('employer', `font-serif tracking-tight ${nudge}`)}
 		{@render heading('contract', `text-[17px] xl:text-[23px] ${nudge}`)}
-		{@render heading('wage', 'font-serif tracking-tight')}
+		{@render heading('wage', `font-serif tracking-tight ${wageShift}`)}
 	</div>
 	<div
 		class="absolute top-0 {siteState.showFilterPanel
