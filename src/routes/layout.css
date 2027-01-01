@@ -80,7 +80,7 @@ body {
 }
 
 .cl-formButtonPrimary span {
-		background-color: black !important;
+		background-color: var(--color-black) !important;
 		padding: 0.25rem 1rem !important;
 	
 }
