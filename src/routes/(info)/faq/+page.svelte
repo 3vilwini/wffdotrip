@@ -45,12 +45,12 @@
 	</div>
 {/snippet}
 
-<div class="px-3 pb-3 sm:px-6 sm:pb-6 lg:hidden">
+<div class="p-3 pt-4 sm:px-6 sm:pt-0 sm:pb-6 lg:hidden">
 	<BlockContent value={intro.opening}></BlockContent>
 </div>
 
 <div
-	class="grid gap-8 border-b p-3 text-xl sm:p-6 md:grid-cols-2 lg:pl-10 [&_p]:leading-tight [&_strong]:font-normal"
+	class="grid gap-8 border-b p-3 text-base sm:p-6 sm:text-xl md:grid-cols-2 lg:pl-10 [&_p]:leading-tight [&_strong]:font-normal"
 >
 	<div class="font-sans">
 		<BlockContent value={intro.index}></BlockContent>
@@ -68,7 +68,7 @@
 			{@render questions(faqPage.col3Questions, faqPage.col2Questions.length)}
 		</div>
 	</div>
-	<div id="submissions-faq" class="max-lg:scroll-mt-16 p-3 pt-6 max-xl:border-t sm:p-6 lg:max-xl:pl-10 xl:border-l">
+	<div id="submissions-faq" class="max-sm:scroll-mt-16 p-3 pt-6 max-xl:border-t sm:p-6 lg:max-xl:pl-10 xl:border-l">
 		{@render heading(navMenuItems.privacy[siteState.language])}
 		<div class="grid gap-x-8 md:max-xl:grid-cols-2">
 			{@render questions(faqPage.submissionsCol2Questions, numFaqQuestions)}

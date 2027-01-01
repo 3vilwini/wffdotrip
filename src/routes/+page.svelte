@@ -61,6 +61,7 @@
 	};
 
 	onMount(() => {
+		logoCollapse = Math.min(Math.max(0, window.scrollY) / 64, 1);
 		for (let country of Object.keys(countryOptions)) {
 			numRowsPerCountry[country] = data.rows.results.filter((row) => {
 				return row.country.value === country;
@@ -82,8 +83,11 @@
 
 	let isScrollingUp = $state(true);
 	let lastScrollY = 0;
+	let logoCollapse = $state(0);
+	let headerHeight = $derived(128 - 64 * logoCollapse);
 	const onscroll = () => {
 		const scrollY = Math.max(0, window.scrollY);
+		logoCollapse = Math.min(scrollY / 64, 1);
 		if (Math.abs(scrollY - lastScrollY) < 5) return;
 		isScrollingUp = scrollY < lastScrollY;
 		lastScrollY = scrollY;
@@ -97,8 +101,8 @@
 
 <svelte:window {onscroll} />
 
-<div class="sticky top-0 z-10 bg-white sm:hidden">
-	<MobileIndexHeader indexPage={data.indexPage}></MobileIndexHeader>
+<div class="sticky -top-16 z-10 bg-white sm:hidden">
+	<MobileIndexHeader {logoCollapse}></MobileIndexHeader>
 </div>
 
 <div class="border-b p-4 font-mono text-xs leading-[1.3] sm:hidden">
@@ -125,12 +129,13 @@
 </div>
 
 <div
-	class="fixed top-16 z-5 grid w-full bg-white {showMobileFilterPanel
+	style:top="{headerHeight}px"
+	class="fixed z-5 grid w-full bg-white {showMobileFilterPanel
 		? 'grid-rows-[1fr]'
 		: 'grid-rows-[0fr]'} transition-[grid-template-rows] sm:hidden"
 >
 	<div class="overflow-hidden">
-		<div class=" max-h-[calc(100dvh-56px)] w-full overflow-auto">
+		<div style:max-height="calc(100dvh - {headerHeight}px)" class="w-full overflow-auto">
 			<MobileFilterPanel
 				bind:this={filterPanel}
 				bind:showFilterPanel={showMobileFilterPanel}

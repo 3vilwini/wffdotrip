@@ -1,6 +1,7 @@
 <script lang="ts">
 	import logo from '$lib/assets/logo.png';
 	import CurrentResidentBanner from '$lib/components/index/CurrentResidentBanner.svelte';
+	import MobileIndexHeader from '$lib/components/index/MobileIndexHeader.svelte';
 	import IndexSidebar from '$lib/components/index/IndexSidebar.svelte';
 	let { data, children } = $props();
 </script>
@@ -12,7 +13,10 @@
 	</div>
 
 	<div class="w-0 grow font-mono text-xs lg:pr-14">
-		<a href="/" class="flex p-3 sm:p-6 sm:pt-4 lg:hidden">
+		<div class="sticky top-0 z-10 bg-white font-sans sm:hidden">
+			<MobileIndexHeader></MobileIndexHeader>
+		</div>
+		<a href="/" class="hidden p-6 pt-4 sm:flex lg:hidden">
 			<img src={logo} class="w-60" />
 		</a>
 		{@render children()}

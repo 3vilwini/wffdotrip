@@ -29,7 +29,7 @@
 		</SignedIn>
 	</div>
 
-	<div class="sticky top-0 bg-white sm:hidden">
+	<div class="sticky top-0 z-10 bg-white sm:hidden">
 		<MobileIndexHeader></MobileIndexHeader>
 	</div>
 

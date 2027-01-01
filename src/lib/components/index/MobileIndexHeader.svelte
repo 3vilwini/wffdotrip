@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { siteState } from '$lib/states.svelte';
+	import logo from '$lib/assets/logo.png';
 	import logo2 from '$lib/assets/logo2.png';
 	import MobileLanguageSelector from './MobileLanguageSelector.svelte';
 	import MobileLanguageMenu from './MobileLanguageMenu.svelte';
@@ -8,7 +9,9 @@
 	import { navMenuItems } from '$lib/content/misc';
 	import { page } from '$app/state';
 	import { resolve } from '$app/paths';
-	
+
+	let { logoCollapse = null } = $props();
+	let logoScale = $derived(1 - 0.29 * (logoCollapse ?? 1));
 
 	let showMobileLanguageMenu = $state(false);
 	let showMobileNavMenu = $state(false);
@@ -24,10 +27,23 @@
 	};
 </script>
 
-<div class="flex h-16 flex-col gap-6 border-b p-3">
-	<div class="flex items-center justify-between">
-		<a href={resolve('/')}>
-			<img src={logo2} class="w-38" />
+<div class="overflow-clip border-b {logoCollapse === null ? 'h-16' : 'h-32'}">
+	<div class="sticky top-0 flex items-center justify-between p-3">
+		<a href={resolve('/')} class="relative">
+			<img
+				src={logo2}
+				class="w-38 origin-top-left"
+				style:scale={logoScale / 0.71}
+				style:opacity={logoCollapse ?? 1}
+			/>
+			{#if logoCollapse !== null && logoCollapse < 1}
+				<img
+					src={logo}
+					class="absolute top-0 left-0 w-60 max-w-none origin-top-left"
+					style:scale={logoScale}
+					style:clip-path="inset(0 0 {logoCollapse * 40}% 0)"
+				/>
+			{/if}
 		</a>
 		<div
 			class="font-mono text-xs leading-[1.4] {page.url.pathname === '/cost'
