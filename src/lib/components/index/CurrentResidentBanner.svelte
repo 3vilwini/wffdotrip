@@ -8,6 +8,9 @@
 	let label = $derived(miscLabels.currentlyInBeta[siteState.language]);
 	// Drop the closing heart so repeats don't show two hearts in a row
 	let phrase = $derived(label.replace(/\s*♡\s*$/, ''));
+	// The words after the last heart ("by workers for workers") use the serif font.
+	// Both text styles are the ones Row.svelte uses for worker and employer
+	let split = $derived(phrase.lastIndexOf('♡') + 1);
 </script>
 
 <div
@@ -20,7 +23,11 @@
 		<!-- Two identical halves: moving by exactly one half loops without a jump -->
 		<div class="marquee flex w-max shrink-0" aria-hidden="true">
 			{#each { length: REPEATS * 2 } as _, i (i)}
-				<span class="pr-1">{phrase}</span>
+				<span class="pr-1 text-[17.25px] leading-tight tracking-[-0.01em]"
+					>{phrase.slice(0, split)}<span class="font-serif text-lg leading-tight tracking-[-0.01em]"
+						>{phrase.slice(split)}</span
+					></span
+				>
 			{/each}
 		</div>
 	</div>
@@ -28,7 +35,7 @@
 
 <style>
 	.marquee {
-		animation: marquee 80s linear infinite;
+		animation: marquee 160s linear infinite;
 	}
 
 	.marquee:hover {
