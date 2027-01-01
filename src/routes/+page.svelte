@@ -147,22 +147,10 @@
 		<IndexSidebar indexPage={data.indexPage} {numRowsPerCountry}></IndexSidebar>
 	</div>
 
-	<div class="relative isolate grow">
+	<div class="relative grow">
 		<div class="sticky top-0 z-1 hidden bg-white sm:block">
 			<IndexHeader></IndexHeader>
 		</div>
-		{#if data.resident?.question?.EN}
-			<div
-				class="pink pointer-events-none sticky top-60 -z-1 -mb-[calc(100dvh-15rem)] hidden h-[calc(100dvh-15rem)] items-center overflow-hidden text-center [container-type:size] in-[.question]:flex sm:top-14 sm:-mb-[calc(100dvh-7rem)] sm:h-[calc(100dvh-7rem)]"
-			>
-				<p
-					lang="en"
-					class="w-full text-[min(14cqw,13cqh)] leading-[0.9] font-bold tracking-tighter text-balance text-lightgrey sm:text-[min(7.8vw,13cqw,16cqh)]"
-				>
-					{data.resident.question.EN}
-				</p>
-			</div>
-		{/if}
 		<div bind:clientWidth={rowContainerW} class="flex flex-col">
 			{#each rows as row}
 				<div class="hidden sm:block">
@@ -189,6 +177,19 @@
 		<CurrentResidentBanner></CurrentResidentBanner>
 	</div>
 </div>
+
+{#if data.resident?.question?.EN}
+	<div
+		class="pink pointer-events-none fixed inset-x-3 top-84 z-10 hidden text-center mix-blend-multiply in-[.question]:block sm:top-22 sm:right-6 sm:left-20 lg:right-20"
+	>
+		<p
+			lang="en"
+			class="text-[14vw] leading-[0.9] font-bold tracking-tighter text-balance text-lightgrey sm:text-[11vw] lg:text-[7.8vw]"
+		>
+			{data.resident.question.EN}
+		</p>
+	</div>
+{/if}
 
 <SubmitEntryButton
 	class="fixed bottom-3 left-1/2 w-max max-w-[calc(100%-1.5rem)] -translate-x-1/2 px-3 py-2 sm:hidden {siteState.language ===
