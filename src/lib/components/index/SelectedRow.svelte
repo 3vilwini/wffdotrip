@@ -49,26 +49,6 @@
 	let outerContainerW = $state(0);
 </script>
 
-<!-- 
-Created on: "2026-02-01T00:09:30.603243Z"
-
-addl_notes: ""
-
-artist_residency_q_1: "asdfasdfasdf"
-
-artist_residency_q_2: "asdfasdfasdf"
-
-artist_residency_q_3: null
-
-id: 466
-
-order: "2.00000000000000000000"
-
-user_id: "user_38DwbOwozKaMYrb50IznRmw9t7R"
-
-verified: true
--->
-
 <div
 	bind:clientWidth={outerContainerW}
 	class="relative transition-[width,min-width] {rows.length > 0

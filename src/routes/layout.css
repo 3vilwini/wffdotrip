@@ -35,10 +35,15 @@
 }
 
 .pink {
-	--color-black: #1a1a1a;
-	--color-white: #ffd1e0;
-	--color-lightgrey: #f5b5ca;
-	--color-grey: #a87386;
+	--color-black: #d13732;
+	--color-white: #eed0da;
+	--color-lightgrey: #a4e8d5;
+	--color-grey: #dd7d82;
+	color: var(--color-black);
+}
+
+html.pink img[src*='logo'] {
+	filter: url(#pink-logo);
 }
 
 .gradient {

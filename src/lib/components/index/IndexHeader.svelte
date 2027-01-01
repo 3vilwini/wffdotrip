@@ -1,5 +1,4 @@
 <script lang="ts">
-	import searchIcon from '$lib/assets/search.svg';
 	import { fieldLabels, indexHeaderLabels, miscLabels } from '$lib/content/misc';
 	import { countryOptions } from '$lib/content/country';
 	import { contractTypeOptions } from '$lib/content/jobDetails';
@@ -46,9 +45,19 @@
 		<div class="flex h-8 w-8 cursor-pointer border border-dashed">
 			<button
 				onclick={() => (siteState.showFilterPanel = !siteState.showFilterPanel)}
-				class="group cursor-pointer bg-black p-1.5 hover:bg-transparent"
+				class="cursor-pointer bg-black p-1.5 text-white hover:bg-transparent hover:text-black"
 			>
-				<img src={searchIcon} class="group-hover:invert" />
+				<svg class="size-4.5" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+					<circle cx="8.32432" cy="8.32432" r="7.32432" stroke="currentColor" stroke-width="1.6" />
+					<line
+						x1="13.4093"
+						y1="13.455"
+						x2="21.193"
+						y2="21.2388"
+						stroke="currentColor"
+						stroke-width="1.6"
+					/>
+				</svg>
 			</button>
 		</div>
 		<!-- <div>

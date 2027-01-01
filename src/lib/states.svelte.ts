@@ -44,4 +44,4 @@ export const filteredResultsState = $state({
 	}
 });
 
-export const yarndingsText = 'abcdefgijmnEFGHIPSTU';
+export const yarndingsText = 'abfhXSeIPg';
