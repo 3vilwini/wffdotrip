@@ -34,7 +34,7 @@
 				<div>
 					<BlockContent value={indexPage.siteDescription[siteState.language]}></BlockContent>
 				</div>
-				<div class="mt-4 flex items-center gap-2 font-sans text-xl">
+				<div class="mt-4 flex items-center gap-3 font-sans text-xl">
 					<div class="flex w-6 justify-center text-center font-yarndings text-3xl leading-none">
 						{yarndingsText[0]}
 					</div>
@@ -48,14 +48,14 @@
 					{#each Object.entries(countryOptions) as [key, labels]}
 						<div class="flex items-center justify-between">
 							<div class="flex gap-2 my-1">
-								<span class="text-4xl leading-0">{countryIcons[key]}</span>
+								<span class="text-3xl leading-0">{countryIcons[key]}</span>
 								{labels[siteState.language]}
 							</div>
 							<div>{numRowsPerCountry[key]}</div>
 						</div>
 					{/each}
 				</div>
-				<div class="mt-4 flex items-center gap-2 font-sans text-xl">
+				<div class="mt-4 flex items-center gap-3 font-sans text-xl">
 					<div class="flex w-6 justify-center text-center font-yarndings text-3xl leading-none">
 						{yarndingsText[1]}
 					</div>

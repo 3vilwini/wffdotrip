@@ -27,7 +27,7 @@
 	<div class="flex flex-col">
 		<div class="flex items-start justify-between p-3">
 			<div class="flex items-center gap-2">
-				<div class="flex w-6 justify-center text-center font-yarndings text-3xl leading-none">
+				<div class="flex w-6 justify-center text-center font-yarndings text-2xl leading-7.5">
 					{countryIcons[row.country.value]}
 				</div>
 				{#if row.worker_type}

@@ -86,7 +86,7 @@
 		{#each Object.entries(countryOptions) as [key, labels]}
 			<div class="flex items-center justify-between">
 				<div class="my-1 flex gap-2">
-					<span class="text-4xl leading-0">{countryIcons[key]}</span>
+					<span class="text-3xl leading-0">{countryIcons[key]}</span>
 					{labels[siteState.language]}
 				</div>
 				<div>{numRowsPerCountry[key]}</div>

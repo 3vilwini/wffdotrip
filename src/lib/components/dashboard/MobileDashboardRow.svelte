@@ -94,7 +94,7 @@
 		<div class="flex items-center gap-4 pb-3">
 			{#if row.country}
 				<div class="flex basis-1/2 items-center gap-2">
-					<div class="flex w-6 justify-center text-center font-yarndings text-3xl leading-none">
+					<div class="flex w-6 justify-center text-center font-yarndings text-2xl leading-7.5">
 						{countryIcons[row.country.value]}
 					</div>
 					<div>

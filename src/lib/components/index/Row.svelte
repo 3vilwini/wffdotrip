@@ -21,7 +21,7 @@
 >
 	{#if row.country}
 		<div class="flex shrink-0 gap-x-2">
-			<div class="flex h-8.5 w-6 text-center font-yarndings text-3xl leading-[1]">
+			<div class="flex h-8.5 w-6 justify-center text-center font-yarndings text-2xl leading-7.5">
 				{countryIcons[row.country.value]}
 			</div>
 			<div

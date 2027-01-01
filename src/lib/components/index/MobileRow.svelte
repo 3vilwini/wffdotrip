@@ -14,7 +14,7 @@
 	<div class="items-top flex grow flex-col flex-wrap justify-between gap-0.25">
 		{#if row.country}
 			<div class="mb-1.75 flex shrink-0 items-center gap-x-2">
-				<div class="flex w-6 justify-center text-center font-yarndings text-3xl">
+				<div class="flex w-6 justify-center text-center font-yarndings text-2xl">
 					{countryIcons[row.country.value]}
 				</div>
 
