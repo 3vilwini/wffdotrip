@@ -42,7 +42,6 @@
 
 	import FormSectionHeader from '../form/FormSectionHeader.svelte';
 	import { siteState } from '$lib/states.svelte';
-	import BlockContent from '../blockContent/BlockContent.svelte';
 	import FormCheckbox from '../form/FormCheckbox.svelte';
 	import FormSimpleInput from '../form/FormSimpleInput.svelte';
 	import FormOption from '../form/FormOption.svelte';
@@ -90,12 +89,7 @@
 </script>
 
 <div class={isSubmitting ? 'opacity-20' : ''}>
-	<div class="flex flex-col gap-4 py-4">
-		<h1 class="text-center font-sans text-3xl">{formPage.editFormTitle[siteState.language]}</h1>
-		<div class="flex flex-col gap-4">
-			<BlockContent value={formPage.formIntro[siteState.language]}></BlockContent>
-		</div>
-	</div>
+	<h1 class="pt-4 pb-8 text-center font-sans text-2xl">{formPage.editFormTitle[siteState.language]}</h1>
 	<form
 		use:enhance={({ formElement, formData, action, cancel, submitter }) => {
 			isSubmitting = true;
@@ -114,9 +108,6 @@
 	>
 		<div class="flex flex-col gap-8">
 			<input maxlength="250" hidden name="row_id" value={row.id} />
-
-			<FormCheckbox required name="disclaimer" label={formPage.disclaimer[siteState.language]}
-			></FormCheckbox>
 
 			<div role="presentation" onmouseenter={() => (siteState.currFormSection = 'whereWhen')}>
 				<FormSectionHeader>
@@ -611,6 +602,9 @@
 					></textarea>
 				</div>
 			</div>
+
+			<FormCheckbox required name="disclaimer" label={formPage.disclaimer[siteState.language]}
+			></FormCheckbox>
 
 			<div class="flex flex-col items-center justify-center gap-4 pt-8 sm:sticky sm:bottom-0 sm:flex-row sm:gap-8 sm:border-t sm:bg-white sm:py-4">
 				<button

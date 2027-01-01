@@ -54,7 +54,7 @@
 		transition:fly={{ x: '100%', duration: 150, opacity: 1 }}
 		class="fixed top-0 right-0 z-10 h-[calc(100dvh-55px)] w-full max-w-2xl border-l bg-white font-mono text-xs leading-normal"
 	>
-		<div class="h-full overflow-auto px-12">
+		<div class="h-full scroll-pb-32 overflow-auto px-12">
 			<EditRowModal bind:showEditModal {row} {formPage}></EditRowModal>
 		</div>
 		<div class="absolute top-4 right-4">
