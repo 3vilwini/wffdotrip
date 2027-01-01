@@ -12,6 +12,7 @@
 	import { fieldLabels, miscLabels, yearOption2010OrBefore } from '$lib/content/misc';
 	import {
 		jobExperienceOptions,
+		JOB_TITLE_MAX_LENGTH,
 		jobObtainedViaOptions,
 		contractLengthUnitOptions,
 		contractTypeOptions,
@@ -345,6 +346,7 @@
 							<FormSimpleInput
 								name="job_title"
 								placeholder={fieldLabels.jobTitle[siteState.language]}
+								maxlength={JOB_TITLE_MAX_LENGTH}
 								class="basis-[calc(50%-0.5rem)]"
 								value={row.job_title}
 							/>

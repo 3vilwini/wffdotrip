@@ -5,7 +5,8 @@
 	import {
 		ContractType,
 		jobObtainedViaOptions,
-		jobExperienceOptions
+		jobExperienceOptions,
+		JOB_TITLE_MAX_LENGTH
 	} from '$lib/content/jobDetails';
 	import {
 		workerTypeOptions,
@@ -111,6 +112,7 @@
 					<FormSimpleInput
 						name="job_title"
 						placeholder={fieldLabels.jobTitle[siteState.language]}
+						maxlength={JOB_TITLE_MAX_LENGTH}
 						class="w-full sm:basis-[calc(50%-0.5rem)]"
 					/>
 				{/if}
