@@ -184,7 +184,7 @@
 	>
 		<p
 			lang="en"
-			class="text-[14vw] leading-[0.9] font-bold tracking-tighter text-balance text-[#da89e7] sm:text-[11vw] lg:text-[7.8vw]"
+			class="text-[14vw] leading-[0.9] font-bold tracking-tighter text-balance text-purple sm:text-[11vw] lg:text-[7.8vw]"
 		>
 			{data.resident.question.EN}
 		</p>
