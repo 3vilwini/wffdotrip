@@ -17,7 +17,7 @@
 	import BlockContent from '../blockContent/BlockContent.svelte';
 	import FormCheckbox from './FormCheckbox.svelte';
 
-	let { formPage, userID } = $props();
+	let { formPage } = $props();
 	let isSubmitting = $state(false);
 	let disclaimerIsChecked = $state(false);
 </script>
@@ -55,7 +55,6 @@
 		action="/form"
 	>
 		<div class="flex flex-col">
-			<input maxlength="250" hidden name="user_id" value={userID} />
 			<FormCheckbox
 				bind:checked={disclaimerIsChecked}
 				required

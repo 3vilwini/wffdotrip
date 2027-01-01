@@ -25,7 +25,7 @@
 				{countryIcons[row.country.value]}
 			</div>
 			<div
-				class="{siteState.indexW > 768 ? 'w-23' : 'w-18'} my-1.5 flex min-h-5.5 shrink-0 grow-0 items-end font-mono text-xs"
+				class="{siteState.indexW > 768 ? 'w-23' : 'w-18'} my-1.5 shrink-0 grow-0 font-mono text-xs"
 			>
 				{#if row.city}
 					{row.city}

@@ -12,7 +12,6 @@ export const enum Language {
 export const siteState = $state({
 	language: Language.EN,
 	userEmail: '',
-	user: {},
 	formSubmitted: false,
 	currFormSection: '',
 	showFilterPanel: false,

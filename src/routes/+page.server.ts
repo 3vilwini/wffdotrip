@@ -1,5 +1,7 @@
 import type { Actions, PageLoad } from './$types';
 import { getAllVerifiedRows, getRowsByFilter } from '$lib/baserow';
+import { toPublicRows } from '$lib/entryFields';
+import { fail } from '@sveltejs/kit';
 import { getIndexPage } from '$lib/sanity';
 
 import { compensationFrequencyOptions } from '$lib/content/compensation';
@@ -9,9 +11,9 @@ import { workerTypeOptions } from '$lib/content/workerType';
 import { employerTypeOptions } from '$lib/content/employerType';
 
 import { shuffle } from '$lib/utils';
-export const load = (async ({ locals }) => {
+export const load = (async () => {
 	const indexPage = await getIndexPage();
-	const rows = await getAllVerifiedRows();
+	const rows = toPublicRows(await getAllVerifiedRows());
 	shuffle(rows.results);
 	return { rows, indexPage };
 }) satisfies PageLoad;
@@ -19,7 +21,6 @@ export const load = (async ({ locals }) => {
 export const actions = {
 	default: async ({ request }) => {
 		const formData = await request.formData();
-		console.log(formData);
 		const filterObj: {
 			filter_type: string;
 			filters: { type: string; field: string; value: boolean | string }[];
@@ -91,12 +92,11 @@ export const actions = {
 		});
 
 		if (request.method === 'POST') {
-			console.log(filterObj);
 			try {
 				const response = await getRowsByFilter(filterObj);
 
 				if (response) {
-					return { success: true, response };
+					return { success: true, response: toPublicRows(response) };
 				}
 			} catch (error: any) {
 				console.error(error);

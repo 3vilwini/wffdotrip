@@ -118,12 +118,12 @@
 		<div class="w-full max-w-2xl">
 			<SignedOut>
 				<div class="pointer-events-none max-h-[calc(100dvh-3.5rem)] overflow-hidden opacity-30">
-					<SubmissionForm userID={data.user ? data.user.id : ''} formPage={data.formPage}
+					<SubmissionForm formPage={data.formPage}
 					></SubmissionForm>
 				</div>
 			</SignedOut>
 			<SignedIn>
-				<SubmissionForm userID={data.user ? data.user.id : ''} formPage={data.formPage}
+				<SubmissionForm formPage={data.formPage}
 				></SubmissionForm>
 			</SignedIn>
 		</div>

@@ -68,6 +68,8 @@
 						return async ({ result, update }) => {
 							if (result.type === 'success') {
 								goto(resolve('/dashboard'));
+							} else {
+								goto(resolve('/error'));
 							}
 						};
 					}}

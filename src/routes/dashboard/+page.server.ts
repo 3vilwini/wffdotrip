@@ -1,66 +1,39 @@
-import { deleteRow, editRow, submitForm } from '$lib/baserow';
+import { deleteRow, editRow, getRow } from '$lib/baserow';
+import { readEntryForm } from '$lib/entryFields';
 import type { Actions } from './$types';
 import { fail } from '@sveltejs/kit';
-import { clerkClient } from 'svelte-clerk/server';
 import { getFormPage } from '$lib/sanity';
 import type { PageLoad } from './$types';
-import { siteState } from '$lib/states.svelte';
-export const load = (async ({ locals }) => {
+export const load = (async () => {
 	const formPage = await getFormPage();
-	const { userId } = locals.auth();
-	if (userId) {
-		let user = await clerkClient.users.getUser(userId);
-		user = JSON.parse(JSON.stringify(user));
-		siteState.user = user;
-		return { user, formPage };
-	} else {
-		return { formPage };
-	}
+	return { formPage };
 }) satisfies PageLoad;
 
+// The entry's id, but only if it belongs to the person who is logged in
+const getOwnRowId = async (formData: FormData, userId: string | null) => {
+	const row_id = formData.get('row_id')?.toString() ?? '';
+	if (!userId || !/^\d+$/.test(row_id)) return;
+	const row = await getRow(row_id);
+	return row?.user_id === userId ? row_id : undefined;
+};
+
 export const actions = {
-	edit: async ({ request }) => {
+	edit: async ({ request, locals }) => {
 		const formData = await request.formData();
-		const reqBody = {} as { [key: string]: any };
-		const row_id = formData.get('row_id')?.toString();
-		formData.forEach((value, key) => {
-			if (key !== row_id) {
-				if (value === '') {
-					reqBody[key] = null;
-				} else {
-					reqBody[key] = value.toString();
-				}
-			}
-		});
+		const row_id = await getOwnRowId(formData, locals.auth().userId);
+		if (!row_id) return fail(403, { error: 'not your entry' });
 
-		if (request.method === 'POST' && row_id) {
-			try {
-				const response = await editRow(row_id, reqBody);
-				if (response.status === 200) {
-					return { success: true };
-				}
-			} catch (error: any) {
-				console.error(error);
-				const errorMessage = error?.message ? error.message : 'error occurred when submitting form';
-				return fail(422, { error: errorMessage });
-			}
-		}
+		const response = await editRow(row_id, readEntryForm(formData));
+		if (!response.ok) return fail(422, { error: 'error occurred when editing entry' });
+		return { success: true };
 	},
-	delete: async ({ request }) => {
+	delete: async ({ request, locals }) => {
 		const formData = await request.formData();
-		const row_id = formData.get('row_id')?.toString();
+		const row_id = await getOwnRowId(formData, locals.auth().userId);
+		if (!row_id) return fail(403, { error: 'not your entry' });
 
-		if (request.method === 'POST' && row_id) {
-			try {
-				const response = await deleteRow(row_id);
-				if (response.status === 200) {
-					return { success: true };
-				}
-			} catch (error: any) {
-				console.error(error);
-				const errorMessage = error?.message ? error.message : 'error occurred when submitting form';
-				return fail(422, { error: errorMessage });
-			}
-		}
+		const response = await deleteRow(row_id);
+		if (!response.ok) return fail(422, { error: 'error occurred when deleting entry' });
+		return { success: true };
 	}
 } satisfies Actions;

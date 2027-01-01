@@ -104,6 +104,8 @@
 				if (result.type === 'success') {
 					siteState.formSubmitted = true;
 					goto(resolve('/dashboard'));
+				} else {
+					goto(resolve('/error'));
 				}
 			};
 		}}

@@ -66,6 +66,18 @@ export const getRowsByUserID = (userID: string) =>
 		})
 	});
 
+export const getRow = async (row_id: string) => {
+	try {
+		const response = await fetch(`${ROWS_URL}${row_id}/?user_field_names=true`, {
+			headers: { Authorization: `Token ${env.BASEROW_SECRET_KEY}` }
+		});
+		return response.ok ? await response.json() : undefined;
+	} catch (error) {
+		console.error(error);
+		return;
+	}
+};
+
 export const editRow = async (row_id: string, data) => {
 	const options = {
 		method: 'PATCH',
