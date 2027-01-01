@@ -3,8 +3,6 @@
 	import { enhance } from '$app/forms';
 	import { goto } from '$app/navigation';
 
-	import { SignedIn } from 'svelte-clerk';
-	import { miscLabels } from '$lib/content/misc';
 	import { siteState } from '$lib/states.svelte';
 
 	import AddlSection from './AddlSection.svelte';
@@ -21,15 +19,9 @@
 </script>
 
 <div class="px-4 pb-12 font-mono text-xs leading-normal {isSubmitting ? 'opacity-20' : ''}">
-	<div class="flex flex-col gap-4 pt-8 pb-4 lg:pt-12">
-		<h1 class="text-center font-sans text-3xl">{formPage.formTitle[siteState.language]}</h1>
-		<SignedIn>
-			<div class="text-center {disclaimerIsChecked ? 'invisible' : ''}">
-				<span class="lg:hidden">{miscLabels.tickBoxAbove[siteState.language]}</span>
-				<span class="max-lg:hidden">{miscLabels.tickBoxOnLeft[siteState.language]}</span>
-			</div>
-		</SignedIn>
-	</div>
+	<h1 class="pt-8 text-center font-sans text-3xl lg:pt-12">
+		{formPage.formTitle[siteState.language]}
+	</h1>
 	<form
 		id="submission-form"
 		use:enhance={({ formElement, formData, action, cancel, submitter }) => {

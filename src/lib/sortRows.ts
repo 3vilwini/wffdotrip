@@ -12,6 +12,7 @@ const wageOrder: string[] = [
 	CompensationFrequency.DAILY,
 	CompensationFrequency.WEEKLY,
 	CompensationFrequency.MONTHLY,
+	CompensationFrequency.YEARLY,
 	CompensationFrequency.FLAT_FEE
 ];
 

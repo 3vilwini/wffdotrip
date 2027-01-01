@@ -5,6 +5,7 @@ export const enum CompensationFrequency {
 	DAILY = 'DAILY',
 	WEEKLY = 'WEEKLY',
 	MONTHLY = 'MONTHLY',
+	YEARLY = 'YEARLY',
 	FLAT_FEE = 'FLAT_FEE'
 }
 
@@ -36,6 +37,13 @@ export const compensationFrequencyOptions = {
 		[Language.IT]: '/ mese',
 		[Language.NL]: '/ maand',
 		id: '5207254'
+	},
+	[CompensationFrequency.YEARLY]: {
+		[Language.EN]: '/ year',
+		[Language.FR]: '/ an',
+		[Language.IT]: '/ anno',
+		[Language.NL]: '/ jaar',
+		id: '10278603'
 	},
 	[CompensationFrequency.FLAT_FEE]: {
 		[Language.EN]: 'flat fee',
