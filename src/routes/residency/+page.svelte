@@ -63,15 +63,13 @@
 			</div>
 		</div>
 		<div
-			class="pointer-events-none relative z-10 grid gap-4 font-mono text-xs leading-[1.4] *:pointer-events-auto xl:grid-cols-3 xl:gap-6"
+			class="pointer-events-none relative z-10 grid font-mono text-xs leading-[1.4] *:pointer-events-auto xl:grid-cols-3 xl:gap-6"
 		>
-			{#each translated(resident.text) ?? [] as block (block._key)}
-				<div
-					class="max-w-md [&_a]:font-sans [&_a]:text-sm [&_a]:no-underline [&_a:hover]:underline [&_a:nth-of-type(even)]:font-serif"
-				>
-					<BlockContent value={[block]}></BlockContent>
-				</div>
-			{/each}
+			<div
+				class="max-w-md xl:col-start-3 [&_a]:font-sans [&_a]:text-sm [&_a]:no-underline [&_a:hover]:underline [&_a:nth-of-type(even)]:font-serif"
+			>
+				<BlockContent value={translated(resident.text)}></BlockContent>
+			</div>
 		</div>
 	</div>
 	{#if resident.formQuestions?.length}
