@@ -9,20 +9,36 @@
 	let faqPage = $derived(data.faqPage);
 	let numFaqQuestions = $derived(faqPage.col2Questions.length + faqPage.col3Questions.length);
 
+	const textOf = (block) => block.children?.map((child) => child.text).join('') ?? '';
+
+	const withName = ([first, ...rest]) => {
+		const name = first && textOf(first).match(/^\s*\[\d\]\s*WORKFORFREE\.RIP/)?.[0];
+		if (!name) return first ? [first, ...rest] : [];
+		let skip = name.length;
+		const children = first.children.map((child) => {
+			const text = child.text.slice(skip);
+			skip = Math.max(0, skip - child.text.length);
+			return { ...child, text };
+		});
+		const nameSpan = { _type: 'span', _key: 'name', marks: ['em'], text: name };
+		return [
+			{ ...first, children: [nameSpan, ...children.filter((child) => child.text)] },
+			...rest
+		];
+	};
+
 	let intro = $derived.by(() => {
 		const blocks = faqPage.intro[siteState.language];
 		const startOf = (marker: string) => {
-			const i = blocks.findIndex((block) =>
-				block.children?.map((child) => child.text).join('').trim().startsWith(marker)
-			);
+			const i = blocks.findIndex((block) => textOf(block).trim().startsWith(marker));
 			return i === -1 ? blocks.length : i;
 		};
 		const index = startOf('[1]');
 		const residency = startOf('[2]');
 		return {
 			opening: blocks.slice(0, Math.min(index, residency)),
-			index: blocks.slice(index, residency),
-			residency: blocks.slice(residency)
+			index: withName(blocks.slice(index, residency)),
+			residency: withName(blocks.slice(residency))
 		};
 	});
 </script>
@@ -33,12 +49,14 @@
 	</h2>
 {/snippet}
 
-{#snippet questions(list, firstIcon)}
+{#snippet questions(list, firstIcon, serif = false)}
 	<div>
 		{#each list as qa, idx}
 			<div class="mb-8">
 				<h3 class="mb-4">
-					<FlowerHeading icon={firstIcon + idx}>{qa.question[siteState.language]}</FlowerHeading>
+					<FlowerHeading icon={firstIcon + idx} {serif}
+						>{qa.question[siteState.language]}</FlowerHeading
+					>
 				</h3>
 				<div>
 					<BlockContent value={qa.answer[siteState.language]}></BlockContent>
@@ -48,17 +66,17 @@
 	</div>
 {/snippet}
 
-<div class="p-3 pt-4 sm:px-6 sm:pt-0 sm:pb-6 lg:hidden">
+<div class="hidden px-6 pb-6 sm:block lg:hidden">
 	<BlockContent value={intro.opening}></BlockContent>
 </div>
 
 <div
-	class="grid gap-8 border-b p-3 text-base sm:p-6 sm:text-lg md:grid-cols-2 lg:pl-10 [&_p]:leading-tight [&_strong]:font-normal"
+	class="grid gap-8 border-b p-3 pb-8 text-base sm:p-6 sm:text-lg md:grid-cols-2 lg:pl-10 [&_em]:not-italic [&_p]:leading-tight [&_strong]:font-normal"
 >
-	<div class="font-sans">
+	<div class="font-sans [&_em]:font-serif">
 		<BlockContent value={intro.index}></BlockContent>
 	</div>
-	<div class="font-serif">
+	<div class="font-serif [&_em]:font-sans">
 		<BlockContent value={intro.residency}></BlockContent>
 	</div>
 </div>
@@ -75,10 +93,11 @@
 		{@render heading(navMenuItems.privacy[siteState.language])}
 		<div class="p-3 pt-6 sm:p-6 lg:max-xl:pl-10">
 			<div class="grid gap-x-8 md:max-xl:grid-cols-2">
-				{@render questions(faqPage.submissionsCol2Questions, numFaqQuestions)}
+				{@render questions(faqPage.submissionsCol2Questions, numFaqQuestions, true)}
 				{@render questions(
 					faqPage.submissionsCol3Questions,
-					numFaqQuestions + faqPage.submissionsCol2Questions.length
+					numFaqQuestions + faqPage.submissionsCol2Questions.length,
+					true
 				)}
 			</div>
 			<a
