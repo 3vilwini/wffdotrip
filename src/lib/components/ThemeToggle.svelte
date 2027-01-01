@@ -8,8 +8,8 @@
 
 	const options = {
 		question: { label: miscLabels.questionMode, swatch: 'pink bg-lightgrey' },
-		light: { label: miscLabels.lightMode, swatch: 'light bg-white' },
-		pink: { label: miscLabels.pinkMode, swatch: 'pink bg-white' }
+		pink: { label: miscLabels.pinkMode, swatch: 'pink bg-white' },
+		light: { label: miscLabels.lightMode, swatch: 'pink bg-[#f8f8f8]' }
 	};
 
 	onMount(() => {
