@@ -19,7 +19,7 @@ export const siteState = $state({
 	indexW: 0,
 	sortKey: null as SortKey | null,
 	sortDescending: false,
-	isDark: false
+	theme: 'light'
 });
 
 export const formState = $state({

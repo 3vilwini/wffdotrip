@@ -21,6 +21,6 @@
 		</div>
 	{/if}
 	<div class="flex basis-1/3 items-center justify-end">
-		<ThemeToggle class="font-mono text-xs"></ThemeToggle>
+		<ThemeToggle></ThemeToggle>
 	</div>
 </div>

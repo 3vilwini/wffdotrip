@@ -428,6 +428,12 @@ export const miscLabels = {
 		[Language.IT]: 'Modalità chiara',
 		[Language.NL]: 'Lichte modus'
 	},
+	pinkMode: {
+		[Language.EN]: 'Pink mode',
+		[Language.FR]: 'Mode rose',
+		[Language.IT]: 'Modalità rosa',
+		[Language.NL]: 'Roze modus'
+	},
 	currentlyInBeta: {
 		[Language.EN]: '♡ currently in private beta ♡ by workers for workers ♡',
 		[Language.FR]: '♡ currently in private beta ♡ by workers for workers ♡',

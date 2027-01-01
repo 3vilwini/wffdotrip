@@ -4,9 +4,9 @@
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<script>
-			// Light unless the visitor has switched to dark, set before the page is drawn
+			// White unless the visitor has picked another colour, set before the page is drawn
 			try {
-				if (localStorage.getItem('theme') === 'dark') document.documentElement.classList.add('dark');
+				document.documentElement.classList.add(localStorage.getItem('theme') || 'light');
 			} catch {}
 		</script>
 		%sveltekit.head%

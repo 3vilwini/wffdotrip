@@ -30,7 +30,19 @@
 	--text-xs: 10px;
 }
 
-/* Dark mode swaps black and white, so every existing colour class follows */
+/* Colourways: each one changes the site's own colours, so every existing colour class follows */
+.light {
+	--color-black: #1a1a1a;
+	--color-white: #f8f8f8;
+}
+
+.pink {
+	--color-black: #1a1a1a;
+	--color-white: #ffd1e0;
+	--color-lightgrey: #f5b5ca;
+	--color-grey: #a87386;
+}
+
 .dark {
 	--color-black: #f8f8f8;
 	--color-white: #1a1a1a;

@@ -5,22 +5,38 @@
 
 	let { class: className = '' } = $props();
 
+	// The colours for each are in layout.css
+	const themes = { light: miscLabels.lightMode, dark: miscLabels.darkMode, pink: miscLabels.pinkMode };
+
 	// app.html sets the starting theme before the page is drawn
 	onMount(() => {
-		siteState.isDark = document.documentElement.classList.contains('dark');
+		const { classList } = document.documentElement;
+		siteState.theme = Object.keys(themes).find((theme) => classList.contains(theme)) ?? 'light';
 	});
 
-	const toggle = () => {
-		siteState.isDark = !siteState.isDark;
-		document.documentElement.classList.toggle('dark', siteState.isDark);
+	const setTheme = (theme) => {
+		siteState.theme = theme;
+		document.documentElement.classList.remove(...Object.keys(themes));
+		document.documentElement.classList.add(theme);
 		try {
-			localStorage.setItem('theme', siteState.isDark ? 'dark' : 'light');
+			localStorage.setItem('theme', theme);
 		} catch {
 			// Storage can be blocked: the choice then lasts until the page is reloaded
 		}
 	};
 </script>
 
-<button onclick={toggle} class="cursor-pointer {className}">
-	{(siteState.isDark ? miscLabels.lightMode : miscLabels.darkMode)[siteState.language]}
-</button>
+<div class="flex gap-2 {className}">
+	{#each Object.entries(themes) as [theme, label]}
+		<button
+			onclick={() => setTheme(theme)}
+			aria-label={label[siteState.language]}
+			aria-pressed={siteState.theme === theme}
+			class="cursor-pointer rounded-full border p-1 transition {siteState.theme === theme
+				? 'border-current'
+				: 'border-transparent'} hover:border-dashed hover:border-current"
+		>
+			<span class="{theme} block size-4 rounded-full border border-black bg-white"></span>
+		</button>
+	{/each}
+</div>
