@@ -62,10 +62,10 @@ export const fieldLabels = {
 		[Language.NL]: 'Stad (optioneel)'
 	},
 	year: {
-		[Language.EN]: 'Year',
-		[Language.FR]: 'Année',
-		[Language.IT]: 'Anno',
-		[Language.NL]: 'Jaar'
+		[Language.EN]: 'Last year worked',
+		[Language.FR]: 'Dernière année',
+		[Language.IT]: 'Ultimo anno',
+		[Language.NL]: 'Laatste werkjaar'
 	},
 	employerType: {
 		[Language.EN]: 'Employer category',

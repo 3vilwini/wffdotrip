@@ -27,16 +27,16 @@
 	<div
 		role="presentation"
 		onmouseenter={() => (siteState.currFormSection = 'whereWhen')}
-		class="w-full"
+		class="@container w-full"
 	>
 		<FormSectionHeader>
 			{formPage.whereWhenSectionTitle[siteState.language]}
 		</FormSectionHeader>
-		<div class="flex gap-4 max-sm:flex-wrap">
+		<div class="flex gap-4 @max-lg:flex-wrap">
 			<FormSelect
 				bind:boundValue={formState.selectedCountry}
 				name="country"
-				class="basis-full sm:basis-1/4"
+				class="basis-full @lg:basis-1/4"
 				required
 			>
 				<FormOption value="" isDefault>{fieldLabels.country[siteState.language]}</FormOption>
@@ -47,7 +47,7 @@
 			</FormSelect>
 
 			<FormSimpleInput
-				class="basis-full sm:basis-1/2"
+				class="basis-full @lg:basis-5/12"
 				name="city"
 				placeholder={fieldLabels.city[siteState.language]}
 			></FormSimpleInput>
@@ -55,7 +55,7 @@
 			<FormSelect
 				bind:boundValue={formState.selectedYear}
 				name="year"
-				class="basis-full sm:basis-1/4"
+				class="basis-full @lg:basis-1/3"
 				required
 			>
 				<FormOption value="" isDefault>{fieldLabels.year[siteState.language]}</FormOption>

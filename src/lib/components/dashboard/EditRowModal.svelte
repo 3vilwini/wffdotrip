@@ -123,13 +123,13 @@
 					</FormSelect>
 
 					<FormSimpleInput
-						class="basis-1/2"
+						class="basis-5/12"
 						name="city"
 						placeholder={fieldLabels.city[siteState.language]}
 						value={row.city}
 					></FormSimpleInput>
 
-					<FormSelect bind:boundValue={selectedYear} name="year" class="basis-1/4">
+					<FormSelect bind:boundValue={selectedYear} name="year" class="basis-1/3">
 						<FormOption value="" isDefault>{fieldLabels.year[siteState.language]}</FormOption>
 						{#each yearOptions as year (year)}
 							<FormOption value={year}>{year}</FormOption>
