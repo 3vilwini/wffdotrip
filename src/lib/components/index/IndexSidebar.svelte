@@ -34,8 +34,10 @@
 				<div>
 					<BlockContent value={indexPage.siteDescription[siteState.language]}></BlockContent>
 				</div>
-				<div class="mt-4 flex justify-between font-sans text-xl">
-					<span class="font-yarndings">{yarndingsText[0]}</span>
+				<div class="mt-4 flex items-center gap-2 font-sans text-xl">
+					<div class="flex w-6 justify-center text-center font-yarndings text-3xl leading-none">
+						{yarndingsText[0]}
+					</div>
 					{indexPage.representedCountriesHeader[siteState.language]}
 				</div>
 				<div>
@@ -53,8 +55,10 @@
 						</div>
 					{/each}
 				</div>
-				<div class="mt-4 flex justify-between font-sans text-xl">
-					<span class="font-yarndings">{yarndingsText[1]}</span>
+				<div class="mt-4 flex items-center gap-2 font-sans text-xl">
+					<div class="flex w-6 justify-center text-center font-yarndings text-3xl leading-none">
+						{yarndingsText[1]}
+					</div>
 					{indexPage.getInvolvedHeader[siteState.language]}
 				</div>
 				<div>
