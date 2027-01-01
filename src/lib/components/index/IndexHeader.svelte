@@ -39,7 +39,7 @@
 				onclick={() => (siteState.showFilterPanel = !siteState.showFilterPanel)}
 				class="cursor-pointer bg-black p-1.5"
 			>
-				<img src={searchIcon} />
+				<img src={searchIcon} class="dark:invert" />
 			</button>
 		</div>
 		<!-- <div>

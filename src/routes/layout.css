@@ -2,6 +2,8 @@
 @plugin '@tailwindcss/forms';
 @plugin '@tailwindcss/typography';
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @font-face {
 	font-family: 'MartianMono';
 	src: url('/fonts/MartianMono-Light.ttf');
@@ -26,6 +28,23 @@
 	--font-serif: 'Times New Roman', serif;
 	--font-yarndings: 'Yarndings';
 	--text-xs: 10px;
+}
+
+/* Dark mode swaps black and white, so every existing colour class follows */
+.dark {
+	--color-black: #f8f8f8;
+	--color-white: #1a1a1a;
+	--color-lightgrey: #333;
+	color: var(--color-black);
+	color-scheme: dark;
+}
+
+/* The sign-in form brings its own light colours, so it is inverted as a whole */
+.dark .cl-rootBox {
+	--color-black: #1a1a1a;
+	--color-white: #f8f8f8;
+	color-scheme: light;
+	filter: invert(1);
 }
 
 html,
@@ -86,6 +105,11 @@ textarea::placeholder {
 
 input:checked {
 	background-color: var(--color-black);
+}
+
+/* The tick is always white, so its box stays dark */
+.dark input:checked {
+	background-color: var(--color-white);
 }
 
 a {

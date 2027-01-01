@@ -416,6 +416,18 @@ export const miscLabels = {
 		[Language.IT]: 'Accedi o registrati per visualizzare il pannello di controllo',
 		[Language.NL]: 'Log in of registreer om het dashboard te bekijken'
 	},
+	darkMode: {
+		[Language.EN]: 'Dark mode',
+		[Language.FR]: 'Mode sombre',
+		[Language.IT]: 'Modalità scura',
+		[Language.NL]: 'Donkere modus'
+	},
+	lightMode: {
+		[Language.EN]: 'Light mode',
+		[Language.FR]: 'Mode clair',
+		[Language.IT]: 'Modalità chiara',
+		[Language.NL]: 'Lichte modus'
+	},
 	currentlyInBeta: {
 		[Language.EN]: '♡ currently in private beta ♡ by workers for workers ♡',
 		[Language.FR]: '♡ currently in private beta ♡ by workers for workers ♡',

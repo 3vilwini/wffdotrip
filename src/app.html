@@ -3,6 +3,12 @@
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<script>
+			// Light unless the visitor has switched to dark, set before the page is drawn
+			try {
+				if (localStorage.getItem('theme') === 'dark') document.documentElement.classList.add('dark');
+			} catch {}
+		</script>
 		%sveltekit.head%
 	</head>
 	<body data-sveltekit-preload-data="hover">

@@ -1,5 +1,6 @@
 <script lang="ts">
 	import LanguageToggle from './LanguageToggle.svelte';
+	import ThemeToggle from './ThemeToggle.svelte';
 	import { navMenuItems } from '$lib/content/misc';
 	import { siteState } from '$lib/states.svelte';
 	import { page } from '$app/state';
@@ -19,5 +20,7 @@
 			>
 		</div>
 	{/if}
-	<div class="basis-1/3"></div>
+	<div class="flex basis-1/3 items-center justify-end">
+		<ThemeToggle class="font-mono text-xs"></ThemeToggle>
+	</div>
 </div>

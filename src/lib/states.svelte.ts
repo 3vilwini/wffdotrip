@@ -18,7 +18,8 @@ export const siteState = $state({
 	showFilterPanel: false,
 	indexW: 0,
 	sortKey: null as SortKey | null,
-	sortDescending: false
+	sortDescending: false,
+	isDark: false
 });
 
 export const formState = $state({

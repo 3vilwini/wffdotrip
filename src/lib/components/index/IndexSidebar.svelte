@@ -27,10 +27,10 @@
 			{#if collapsed}
 				<img
 					src={logo2}
-					class="absolute top-3 left-12.25 w-40 min-w-40 shrink-0 grow-0 origin-top-left rotate-90"
+					class="dark:invert absolute top-3 left-12.25 w-40 min-w-40 shrink-0 grow-0 origin-top-left rotate-90"
 				/>
 			{:else}
-				<img src={logo} class="w-60" />
+				<img src={logo} class="dark:invert w-60" />
 				<div>
 					<BlockContent value={indexPage.siteDescription[siteState.language]}></BlockContent>
 				</div>

@@ -44,7 +44,7 @@
 	<div class=" max-sm:w-full lg:w-[25dvw] lg:max-w-sm lg:min-w-xs lg:shrink-0 lg:grow-0">
 		<div class="sticky top-0 p-2 max-lg:w-full sm:p-6 sm:pt-4">
 			<a href="/" class="mb-8 flex hidden w-[80%] max-w-80 lg:block">
-				<img src={logo} class="w-full max-w-60" />
+				<img src={logo} class="dark:invert w-full max-w-60" />
 			</a>
 
 			{@render children()}
