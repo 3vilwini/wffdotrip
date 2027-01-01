@@ -54,6 +54,8 @@ export default defineConfig({
               .id('costPage')
               .icon(DocumentIcon)
               .child(S.document().schemaType('costPage').documentId('costPage').title('Cost Page')),
+            S.divider(),
+            S.documentTypeListItem('resident').title('Residents'),
           ]),
     }),
     visionTool(),

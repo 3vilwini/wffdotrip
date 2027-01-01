@@ -1,9 +1,13 @@
 <script lang="ts">
+	import { page } from '$app/state';
+	import { resolve } from '$app/paths';
 	import Marquee from './Marquee.svelte';
 </script>
 
-<div
+<svelte:element
+	this={page.data.resident ? 'a' : 'div'}
+	href={page.data.resident ? resolve('/residency') : undefined}
 	class="flex h-10 items-center overflow-hidden bg-black whitespace-nowrap text-white"
 >
 	<Marquee></Marquee>
-</div>
+</svelte:element>

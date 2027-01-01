@@ -12,6 +12,7 @@ import blockContent from './blockContent'
 import indexPage from './indexPage'
 import faqPage from './faqPage'
 import costPage from './costPage'
+import resident from './resident'
 export const schemaTypes = [
   blockContent,
   formPage,
@@ -27,4 +28,5 @@ export const schemaTypes = [
   indexPage,
   faqPage,
   costPage,
+  resident,
 ]

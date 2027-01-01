@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import { page } from '$app/state';
 	import { miscLabels } from '$lib/content/misc';
 	import { siteState } from '$lib/states.svelte';
 
@@ -26,7 +27,7 @@
 	};
 </script>
 
-<div class="flex gap-6 {className}">
+<div class="{page.url.pathname === '/residency' ? 'hidden' : 'flex'} gap-6 {className}">
 	{#each Object.entries(themes) as [theme, label]}
 		<button
 			onclick={() => setTheme(theme)}

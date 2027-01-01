@@ -1,11 +1,17 @@
 <script lang="ts">
 	import { miscLabels } from '$lib/content/misc';
 	import { siteState } from '$lib/states.svelte';
+	import { page } from '$app/state';
 
 	let { title = '' } = $props();
 
 	let repeats = $derived(title ? Math.ceil(480 / (title.length + 3)) : 8);
-	let label = $derived(title || miscLabels.currentlyInBeta[siteState.language]);
+	let beta = $derived(miscLabels.currentlyInBeta[siteState.language]);
+	let resident = $derived(
+		page.data.resident &&
+			`♡ ${miscLabels.currentResident[siteState.language]} ♡ ${page.data.resident.name}`
+	);
+	let label = $derived(title || resident || beta);
 	let phrase = $derived(label.replace(/\s*♡\s*$/, ''));
 	let split = $derived(phrase.lastIndexOf('♡') + 1);
 </script>

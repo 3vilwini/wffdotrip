@@ -41,7 +41,7 @@
 	color: var(--color-black);
 }
 
-html.pink img[src*='logo'] {
+.pink img[src*='logo'] {
 	filter: url(#pink-logo);
 }
 

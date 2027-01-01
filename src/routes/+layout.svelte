@@ -6,6 +6,7 @@
 	import { siteState, type Language } from '$lib/states.svelte';
 	import { languageOptions } from '$lib/content/country';
 	import { onMount } from 'svelte';
+	import { page } from '$app/state';
 
 	let { data, children } = $props();
 	let defaultTitle = 'Mobile Agencies — Pedagogies';
@@ -69,10 +70,12 @@
 	/>
 </svelte:head>
 
-<ClerkProvider localization={clerkLabels[siteState.language]}>
-	<div class="pb-16 sm:pb-13.75">
-		{@render children()}
-	</div>
-</ClerkProvider>
+<div class={page.url.pathname === '/residency' ? 'pink min-h-dvh bg-white' : ''}>
+	<ClerkProvider localization={clerkLabels[siteState.language]}>
+		<div class="pb-16 sm:pb-13.75">
+			{@render children()}
+		</div>
+	</ClerkProvider>
 
-<SiteFooter></SiteFooter>
+	<SiteFooter></SiteFooter>
+</div>

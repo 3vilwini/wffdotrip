@@ -487,6 +487,12 @@ export const miscLabels = {
 		[Language.IT]: 'Modalità rosa',
 		[Language.NL]: 'Roze modus'
 	},
+	currentResident: {
+		[Language.EN]: 'Current resident',
+		[Language.FR]: 'En résidence',
+		[Language.IT]: 'In residenza',
+		[Language.NL]: 'Huidige resident'
+	},
 	currentlyInBeta: {
 		[Language.EN]: '♡ currently in private beta ♡ by workers for workers ♡',
 		[Language.FR]: '♡ currently in private beta ♡ by workers for workers ♡',
