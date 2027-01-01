@@ -5,7 +5,7 @@
 	import { countryOptions, countryIcons } from '$lib/content/country';
 	import BlockContent from '../blockContent/BlockContent.svelte';
 	import DoubleArrowButton from './DoubleArrowButton.svelte';
-	let { indexPage, numRowsPerCountry } = $props();
+	let { indexPage, numRowsPerCountry, children = undefined } = $props();
 
 	let collapsed = $state(false);
 	let innerContainerW = $state(0);
@@ -30,7 +30,7 @@
 					class="absolute top-3 left-12.25 w-40 min-w-40 shrink-0 grow-0 origin-top-left rotate-90"
 				/>
 			{:else}
-				<img src={logo} class="w-60" />
+				<a href="/"><img src={logo} class="w-60" /></a>
 				<div>
 					<BlockContent value={indexPage.siteDescription[siteState.language]}></BlockContent>
 				</div>
@@ -64,6 +64,7 @@
 				<div>
 					<BlockContent value={indexPage.getInvolvedDescription[siteState.language]}></BlockContent>
 				</div>
+				{@render children?.()}
 			{/if}
 		</div>
 		<button
