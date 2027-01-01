@@ -23,7 +23,7 @@
 </script>
 
 <div class="px-4 pb-12 font-mono text-xs leading-normal {isSubmitting ? 'opacity-20' : ''}">
-	<div class="flex flex-col gap-4 py-4">
+	<div class="flex flex-col gap-4 pt-8 pb-4 lg:pt-12">
 		<h1 class="text-center font-sans text-3xl">{formPage.formTitle[siteState.language]}</h1>
 		<div
 			class="grid {disclaimerIsChecked
