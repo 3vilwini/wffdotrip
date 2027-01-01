@@ -16,20 +16,33 @@
 	let nudge = $derived(siteState.indexW > nudgeFrom[siteState.language] ? 'translate-x-12' : '');
 
 	// First click sorts A to Z, the next one reverses it
+	const isNextDescending = (key) => siteState.sortKey === key && !siteState.sortDescending;
 	const sortBy = (key) => {
-		siteState.sortDescending = siteState.sortKey === key && !siteState.sortDescending;
+		siteState.sortDescending = isNextDescending(key);
 		siteState.sortKey = key;
+		hoveredKey = null;
 	};
+
+	// Hovering a heading shows the arrow its next click would give
+	let hoveredKey = $state(null);
 </script>
 
 {#snippet heading(key, className)}
-	<button onclick={() => sortBy(key)} class="relative cursor-pointer {className}">
-		{#if siteState.sortKey === key}
+	{@const isHovered = hoveredKey === key}
+	<button
+		onclick={() => sortBy(key)}
+		onmouseenter={() => (hoveredKey = key)}
+		onmouseleave={() => (hoveredKey = null)}
+		class="relative cursor-pointer {className}"
+	>
+		{#if siteState.sortKey === key || isHovered}
 			<svg
 				viewBox="0 0 10 10"
 				fill="none"
 				stroke="currentColor"
-				class="absolute top-1/2 left-full ml-2 size-2.5 -translate-y-1/2 {siteState.sortDescending
+				class="absolute top-1/2 left-full ml-2 size-2.5 -translate-y-1/2 {(
+					isHovered ? isNextDescending(key) : siteState.sortDescending
+				)
 					? 'rotate-180'
 					: ''}"
 			>
