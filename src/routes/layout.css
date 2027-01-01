@@ -2,8 +2,6 @@
 @plugin '@tailwindcss/forms';
 @plugin '@tailwindcss/typography';
 
-@custom-variant dark (&:where(.dark, .dark *));
-
 @font-face {
 	font-family: 'MartianMono';
 	src: url('/fonts/MartianMono-Light.ttf');
@@ -43,20 +41,26 @@
 	--color-grey: #a87386;
 }
 
-.dark {
-	--color-black: #f8f8f8;
-	--color-white: #1a1a1a;
-	--color-lightgrey: #333;
-	color: var(--color-black);
-	color-scheme: dark;
+.gradient {
+	--color-black: #1a1a1a;
+	--color-white: #ffe45c;
+	--color-lightgrey: #f59432;
+	--color-grey: #96641e;
 }
 
-/* The sign-in form brings its own light colours, so it is inverted as a whole */
-.dark .cl-rootBox {
-	--color-black: #1a1a1a;
-	--color-white: #f8f8f8;
-	color-scheme: light;
-	filter: invert(1);
+/* Fixed to the window, so the page and every white panel share one gradient */
+html.gradient,
+html.gradient .bg-white:not(.light, .gradient, .pink) {
+	background: linear-gradient(#ffe45c, #ff9d3c) fixed;
+}
+
+html.gradient body {
+	background: none;
+}
+
+/* Its circle in the footer */
+.gradient.bg-white {
+	background: linear-gradient(#ffe45c, #ff9d3c);
 }
 
 html,
@@ -117,11 +121,6 @@ textarea::placeholder {
 
 input:checked {
 	background-color: var(--color-black);
-}
-
-/* The tick is always white, so its box stays dark */
-.dark input:checked {
-	background-color: var(--color-white);
 }
 
 a {

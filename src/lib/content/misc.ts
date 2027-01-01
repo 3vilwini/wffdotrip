@@ -416,11 +416,11 @@ export const miscLabels = {
 		[Language.IT]: 'Accedi o registrati per visualizzare il pannello di controllo',
 		[Language.NL]: 'Log in of registreer om het dashboard te bekijken'
 	},
-	darkMode: {
-		[Language.EN]: 'Dark mode',
-		[Language.FR]: 'Mode sombre',
-		[Language.IT]: 'Modalità scura',
-		[Language.NL]: 'Donkere modus'
+	gradientMode: {
+		[Language.EN]: 'Yellow to orange',
+		[Language.FR]: 'Jaune à orange',
+		[Language.IT]: 'Da giallo ad arancione',
+		[Language.NL]: 'Geel naar oranje'
 	},
 	lightMode: {
 		[Language.EN]: 'Light mode',

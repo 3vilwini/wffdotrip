@@ -27,7 +27,7 @@
 <div class="flex h-16 flex-col gap-6 border-b p-3">
 	<div class="flex items-center justify-between">
 		<a href={resolve('/')}>
-			<img src={logo2} class="dark:invert w-38" />
+			<img src={logo2} class="w-38" />
 		</a>
 		<div
 			class="font-mono text-xs leading-[1.4] {page.url.pathname === '/cost'

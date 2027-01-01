@@ -11,7 +11,7 @@
 <div class="flex flex-col sm:gap-12">
 	<div class="hidden items-start justify-between p-6 pt-4 sm:flex">
 		<a href={resolve('/')} class="cursor-pointer">
-			<img src={logo} alt="workforfree.rip" class="dark:invert w-60" />
+			<img src={logo} alt="workforfree.rip" class="w-60" />
 		</a>
 	</div>
 

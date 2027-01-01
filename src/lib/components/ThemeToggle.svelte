@@ -6,7 +6,11 @@
 	let { class: className = '' } = $props();
 
 	// The colours for each are in layout.css
-	const themes = { light: miscLabels.lightMode, dark: miscLabels.darkMode, pink: miscLabels.pinkMode };
+	const themes = {
+		light: miscLabels.lightMode,
+		gradient: miscLabels.gradientMode,
+		pink: miscLabels.pinkMode
+	};
 
 	// app.html sets the starting theme before the page is drawn
 	onMount(() => {
@@ -32,7 +36,7 @@
 			onclick={() => setTheme(theme)}
 			aria-label={label[siteState.language]}
 			aria-pressed={siteState.theme === theme}
-			class="cursor-pointer rounded-full border p-1 transition {siteState.theme === theme
+			class="cursor-pointer rounded-full border p-0.5 transition {siteState.theme === theme
 				? 'border-current'
 				: 'border-transparent'} hover:border-dashed hover:border-current"
 		>
