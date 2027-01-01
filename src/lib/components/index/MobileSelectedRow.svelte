@@ -19,16 +19,16 @@
 	import { getEmployerTypeLabel } from '$lib/content/employerType';
 
 	import { siteState, yarndingsText } from '$lib/states.svelte';
+	import { slide } from 'svelte/transition';
 
 	let { row = $bindable() } = $props();
 </script>
 
-<div
-	class="z-20 {row
-		? 'max-h-[calc(100dvh-55px)] border-t'
-		: 'max-h-0'} fixed bottom-0 w-full overflow-auto bg-lightgrey transition-[height,max-height]"
->
-	{#if row}
+{#if row}
+	<div
+		in:slide={{ duration: 150 }}
+		class="fixed bottom-0 z-20 max-h-[calc(100dvh-55px)] w-full overflow-auto border-t bg-lightgrey"
+	>
 		<div class="flex flex-col pb-12">
 			<div class="flex min-h-14 flex-col">
 				<div class="flex cursor-pointer items-center justify-between px-4 py-2">
@@ -223,5 +223,5 @@
 				</div>
 			</div>
 		</div>
-	{/if}
-</div>
+	</div>
+{/if}

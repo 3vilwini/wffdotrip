@@ -88,7 +88,7 @@
 	};
 
 	const leaveQuestion = () => {
-		if (data.resident?.question && siteState.theme === 'question') showTheme('pink');
+		if (data.resident?.question?.EN && siteState.theme === 'question') showTheme('pink');
 	};
 
 	const backToListStart = async () => {
@@ -151,14 +151,15 @@
 		<div class="sticky top-0 z-1 hidden bg-white sm:block">
 			<IndexHeader></IndexHeader>
 		</div>
-		{#if data.resident?.question}
+		{#if data.resident?.question?.EN}
 			<div
 				class="pink pointer-events-none sticky top-60 -z-1 -mb-[calc(100dvh-15rem)] hidden h-[calc(100dvh-15rem)] items-center overflow-hidden text-center [container-type:size] in-[.question]:flex sm:top-14 sm:-mb-[calc(100dvh-7rem)] sm:h-[calc(100dvh-7rem)]"
 			>
 				<p
+					lang="en"
 					class="w-full text-[min(14cqw,13cqh)] leading-[0.9] font-bold tracking-tighter text-balance text-lightgrey sm:text-[min(7.8vw,13cqw,16cqh)]"
 				>
-					{data.resident.question[siteState.language] ?? data.resident.question.EN}
+					{data.resident.question.EN}
 				</p>
 			</div>
 		{/if}

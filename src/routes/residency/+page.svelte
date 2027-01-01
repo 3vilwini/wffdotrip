@@ -46,8 +46,8 @@
 		<div class="pointer-events-none relative z-10 text-center">
 			<h1 class="sr-only">{resident.name}</h1>
 			<p class="mb-3 font-serif text-xl">{translated(resident.intro)}</p>
-			<h2 class="text-[14vw] leading-[0.9] font-bold tracking-tighter text-balance sm:text-[11vw] lg:text-[7.8vw]">
-				{translated(resident.question)}
+			<h2 lang="en" class="text-[14vw] leading-[0.9] font-bold tracking-tighter text-balance sm:text-[11vw] lg:text-[7.8vw]">
+				{resident.question?.EN}
 			</h2>
 		</div>
 		<div class="absolute inset-x-0 top-10 bottom-0">
