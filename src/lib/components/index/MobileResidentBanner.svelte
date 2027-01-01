@@ -7,7 +7,7 @@
 <svelte:element
 	this={page.data.resident ? 'a' : 'div'}
 	href={page.data.resident ? resolve('/residency') : undefined}
-	class="flex h-10 items-center overflow-hidden bg-black whitespace-nowrap text-white in-[.pink,.question]:bg-purple in-[.pink,.question]:text-black"
+	class="flex h-10 items-center overflow-hidden bg-black whitespace-nowrap text-white in-[.pink,.question]:bg-purple/50 in-[.pink,.question]:text-black"
 >
 	<Marquee></Marquee>
 </svelte:element>
