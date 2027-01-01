@@ -70,7 +70,7 @@
 	/>
 </svelte:head>
 
-<div class={page.url.pathname === '/residency' ? 'pink min-h-dvh bg-white' : 'isolate'}>
+<div class={page.url.pathname === '/residency' ? 'pink min-h-dvh bg-white' : ''}>
 	<ClerkProvider localization={clerkLabels[siteState.language]}>
 		<div class="pb-16 sm:pb-13.75">
 			{@render children()}

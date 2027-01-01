@@ -16,12 +16,12 @@
 	bind:clientWidth={innerContainerW}
 	class="{collapsed
 		? 'w-14 min-w-14 shrink-0 grow-0'
-		: 'w-[25dvw] max-w-sm min-w-xs'} relative flex h-[calc(100dvh-3.5rem)] transition-[width,min-width] bg-white in-[.question]:bg-transparent"
+		: 'w-[25dvw] max-w-sm min-w-xs'} relative flex h-[calc(100dvh-3.5rem)] transition-[width,min-width] bg-white"
 >
-	<div style="width: {innerContainerW}px;" class="fixed bg-white in-[.question]:bg-transparent">
+	<div style="width: {innerContainerW}px;" class="fixed bg-white">
 		<div
 			style="width: {innerContainerW}px;"
-			class="fixed top-0 flex h-[calc(100dvh-3.5rem)] flex-col border-r bg-white in-[.question]:bg-transparent font-mono text-xs"
+			class="fixed top-0 flex h-[calc(100dvh-3.5rem)] flex-col border-r bg-white font-mono text-xs"
 		>
 			<div class="flex min-h-0 grow flex-col gap-4 overflow-auto {collapsed ? '' : 'p-6 pt-4'}">
 				{#if collapsed}
