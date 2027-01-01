@@ -45,26 +45,6 @@ html.pink img[src*='logo'] {
 	filter: url(#pink-logo);
 }
 
-.gradient {
-	--color-black: #1a1a1a;
-	--color-white: #ffe45c;
-	--color-lightgrey: #f59432;
-	--color-grey: #96641e;
-}
-
-html.gradient,
-html.gradient .bg-white:not(.light, .gradient, .pink) {
-	background: linear-gradient(#ffe45c, #ff9d3c) fixed;
-}
-
-html.gradient body {
-	background: none;
-}
-
-.gradient.bg-white {
-	background: linear-gradient(#ffe45c, #ff9d3c);
-}
-
 html,
 body {
 	font-family: Arial, Helvetica, sans-serif;

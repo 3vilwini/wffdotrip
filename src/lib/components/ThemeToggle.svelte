@@ -7,7 +7,6 @@
 
 	const themes = {
 		light: miscLabels.lightMode,
-		gradient: miscLabels.gradientMode,
 		pink: miscLabels.pinkMode
 	};
 
