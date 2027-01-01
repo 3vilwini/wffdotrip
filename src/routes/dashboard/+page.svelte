@@ -5,6 +5,7 @@
 	import MobileDashboardRow from '$lib/components/dashboard/MobileDashboardRow.svelte';
 	import { miscLabels } from '$lib/content/misc.js';
 	let { data } = $props();
+	let numValidated = $derived(data.rows?.results?.filter((row) => row.verified).length ?? 0);
 </script>
 
 <SignedOut>
@@ -71,7 +72,11 @@
 	<div>
 		<div class="flex items-baseline gap-4 px-3 py-4 max-sm:pt-12 sm:px-8">
 			<div class="text-2xl">{miscLabels.yourSubmissions[siteState.language]}</div>
-			<div class="font-mono text-xs">{data.rows.results.length} {miscLabels.entries[siteState.language]}</div>
+			<div class="font-mono text-xs">
+				{numValidated} {miscLabels.validated[siteState.language]}, {data.rows.results.length -
+					numValidated}
+				{miscLabels.pending[siteState.language]}
+			</div>
 		</div>
 
 		<div class="border-t sm:hidden">

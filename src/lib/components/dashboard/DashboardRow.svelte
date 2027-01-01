@@ -201,28 +201,7 @@
 	>
 		<div class="overflow-hidden">
 			<div class="flex items-end justify-between gap-4 pb-4">
-				<div class="basis-1/4">
-					<div class="flex gap-2">
-						<button
-							onclick={(e) => {
-								e.stopImmediatePropagation();
-								showEditModal = true;
-							}}
-							class="cursor-pointer border px-3 py-1.5 uppercase hover:bg-black hover:text-white"
-						>
-							{miscLabels.edit[siteState.language]}
-						</button>
-						<button
-							onclick={(e) => {
-								e.stopImmediatePropagation();
-								showDeleteModal = true;
-							}}
-							class="cursor-pointer border px-3 py-1.5 uppercase hover:bg-black hover:text-white"
-						>
-							{miscLabels.delete[siteState.language]}
-						</button>
-					</div>
-				</div>
+				<div class="basis-1/4"></div>
 
 				<div class="basis-1/4">
 					{#if row.job_details}
@@ -375,7 +354,34 @@
 						{/if}
 					{/if}
 				</div>
-				<div class="h-4 w-4"></div>
+				<div class="flex w-4 flex-col gap-3 self-start pt-2">
+					<button
+						onclick={(e) => {
+							e.stopImmediatePropagation();
+							showEditModal = true;
+						}}
+						aria-label={miscLabels.edit[siteState.language]}
+						title={miscLabels.edit[siteState.language]}
+						class="cursor-pointer"
+					>
+						<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" class="size-4">
+							<path d="M2 14L3 10L11 2L14 5L6 13L2 14ZM9 4L12 7" />
+						</svg>
+					</button>
+					<button
+						onclick={(e) => {
+							e.stopImmediatePropagation();
+							showDeleteModal = true;
+						}}
+						aria-label={miscLabels.delete[siteState.language]}
+						title={miscLabels.delete[siteState.language]}
+						class="cursor-pointer"
+					>
+						<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" class="size-4">
+							<path d="M2 4H14M6 4V2H10V4M4 4V14H12V4M7 7V11M9 7V11" />
+						</svg>
+					</button>
+				</div>
 			</div>
 		</div>
 	</div>

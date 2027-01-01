@@ -390,11 +390,17 @@ export const miscLabels = {
 		[Language.NL]: 'EEN NIEUW BERICHT PLAATSEN'
 	},
 	//TODO: FILL OUT TRANSLATIONS dashboard number of entries
-	entries: {
-		[Language.EN]: 'entries',
-		[Language.FR]: 'entrées',
-		[Language.IT]: 'partecipazioni',
-		[Language.NL]: 'berichten'
+	validated: {
+		[Language.EN]: 'validated',
+		[Language.FR]: 'validées',
+		[Language.IT]: 'approvate',
+		[Language.NL]: 'goedgekeurd'
+	},
+	pending: {
+		[Language.EN]: 'pending',
+		[Language.FR]: 'en attente',
+		[Language.IT]: 'in attesa',
+		[Language.NL]: 'in behandeling'
 	},
 	//TODO: FILL OUT TRANSLATIONS
 	backToAllEntries: {
