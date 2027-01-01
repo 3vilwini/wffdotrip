@@ -1,6 +1,4 @@
 <script lang="ts">
-	import CloseButton from '../CloseButton.svelte';
-
 	import { fly } from 'svelte/transition';
 	import { enhance } from '$app/forms';
 	import { resolve } from '$app/paths';
@@ -56,9 +54,6 @@
 	>
 		<div class="h-full scroll-pb-32 overflow-auto px-12">
 			<EditRowModal bind:showEditModal {row} {formPage}></EditRowModal>
-		</div>
-		<div class="absolute top-4 right-4">
-			<CloseButton onclick={() => (showEditModal = false)}></CloseButton>
 		</div>
 	</div>
 {/if}
