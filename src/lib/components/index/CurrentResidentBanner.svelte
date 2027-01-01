@@ -2,14 +2,10 @@
 	import { page } from '$app/state';
 	import { resolve } from '$app/paths';
 	import Marquee from './Marquee.svelte';
-
-	let { left = false } = $props();
 </script>
 
 <div
-	class="fixed top-0 {left
-		? 'left-0 border-r'
-		: 'right-0 border-l'} z-1 h-[calc(100dvh-55px)] w-14 shrink-0 overflow-hidden border-b bg-white"
+	class="fixed top-0 right-0 z-1 h-[calc(100dvh-55px)] w-14 shrink-0 overflow-hidden border-b border-l bg-white"
 >
 	<svelte:element
 		this={page.data.resident ? 'a' : 'div'}

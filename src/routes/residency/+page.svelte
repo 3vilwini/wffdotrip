@@ -1,9 +1,10 @@
 <script lang="ts">
-	import logo from '$lib/assets/logo.png';
+	import logo2 from '$lib/assets/logo2.png';
 	import DraggableImage from '$lib/components/DraggableImage.svelte';
 	import BlockContent from '$lib/components/blockContent/BlockContent.svelte';
 	import CurrentResidentBanner from '$lib/components/index/CurrentResidentBanner.svelte';
 	import MobileIndexHeader from '$lib/components/index/MobileIndexHeader.svelte';
+	import SubmitEntryButton from '$lib/components/index/SubmitEntryButton.svelte';
 	import { resolve } from '$app/paths';
 	import { siteState } from '$lib/states.svelte';
 
@@ -19,23 +20,32 @@
 	<MobileIndexHeader></MobileIndexHeader>
 </div>
 
+<div
+	class="fixed top-0 left-0 z-1 hidden h-[calc(100dvh-3.5rem)] w-14 flex-col justify-end border-r bg-white font-mono sm:flex"
+>
+	<a href={resolve('/')}>
+		<img
+			src={logo2}
+			alt="WORKFORFREE.RIP"
+			class="absolute top-3 left-12.25 w-40 min-w-40 origin-top-left rotate-90"
+		/>
+	</a>
+	<SubmitEntryButton
+		class="mb-6 self-center px-4 py-2 text-sm leading-none whitespace-nowrap [writing-mode:vertical-rl]"
+	></SubmitEntryButton>
+</div>
+
 <div class="hidden lg:block">
-	<CurrentResidentBanner left></CurrentResidentBanner>
 	<CurrentResidentBanner></CurrentResidentBanner>
 </div>
 
-<div class="grid gap-8 overflow-x-clip p-3 pt-6 sm:p-6 lg:grid-cols-2 lg:px-20">
-	<div class="gap-16 lg:col-span-2 lg:flex">
-		<a href={resolve('/')} class="mb-10 hidden shrink-0 self-start sm:block">
-			<img src={logo} alt="WORKFORFREE.RIP" class="w-60" />
-		</a>
-		<div>
-			<h1 class="sr-only">{resident.name}</h1>
-			<p class="mb-3 font-serif text-xl">{translated(resident.intro)}</p>
-			<h2 class="text-3xl leading-none text-balance sm:text-4xl sm:leading-none xl:text-6xl xl:leading-none">
-				{translated(resident.question)}
-			</h2>
-		</div>
+<div class="grid gap-8 overflow-x-clip p-3 pt-6 sm:p-6 sm:pl-20 lg:grid-cols-2 lg:pr-20">
+	<div class="lg:col-span-2">
+		<h1 class="sr-only">{resident.name}</h1>
+		<p class="mb-3 font-serif text-xl">{translated(resident.intro)}</p>
+		<h2 class="text-3xl leading-none text-balance sm:text-4xl sm:leading-none xl:text-6xl xl:leading-none">
+			{translated(resident.question)}
+		</h2>
 	</div>
 	<div>
 		<div class="max-w-md font-mono text-xs leading-[1.4]">
