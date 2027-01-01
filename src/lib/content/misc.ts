@@ -395,6 +395,12 @@ export const miscLabels = {
 		[Language.IT]: 'Si è verificato un errore durante l’invio del modulo.',
 		[Language.NL]: 'Er is een fout opgetreden bij het verzenden van het formulier.'
 	},
+	tryAgain: {
+		[Language.EN]: 'Try again',
+		[Language.FR]: 'Réessayer',
+		[Language.IT]: 'Riprova',
+		[Language.NL]: 'Opnieuw proberen'
+	},
 	formErrorRetry: {
 		[Language.EN]: 'Please try again in 1 minute.',
 		[Language.FR]: 'Veuillez réessayer dans 1 minute.',

@@ -1,5 +1,12 @@
 <script lang="ts">
-	import {  SignIn } from 'svelte-clerk';
+	import { SignIn } from 'svelte-clerk';
+	import { page } from '$app/state';
+	import { miscLabels } from '$lib/content/misc';
+	import { siteState } from '$lib/states.svelte';
+
+	let linkFailed = $derived(
+		['expired', 'failed'].includes(page.url.searchParams.get('__clerk_status') ?? '')
+	);
 </script>
 
 <SignIn
@@ -12,7 +19,7 @@
 	withSignUp={true}
 	appearance={{
 		elements: {
-			main: '!flex-shrink !max-w-sm !w-full !font-mono',
+			main: linkFailed ? '!hidden' : '!flex-shrink !max-w-sm !w-full !font-mono',
 			rootBox: '!flex-shrink !w-full !flex-grow !flex !justify-center',
 			cardBox: '!shadow-none !rounded-none',
 			card: '!bg-transparent !rounded-none !p-2 !pr-4',
@@ -24,6 +31,7 @@
 			footer: '!hidden',
 			header: '!font-mono !text-xs',
 			headerTitle: '!text-xs !font-normal !text-black',
+			headerSubtitle: linkFailed ? '!hidden' : '',
 			formHeader: '!text-xs',
 			formHeaderSubtitle: '!text-xs !mt-4 !text-black',
 			identityPreview: '!border !p-2 !mt-4 !text-xs !text-black',
@@ -33,3 +41,14 @@
 		}
 	}}
 />
+
+{#if linkFailed}
+	<div class="mt-4 text-center">
+		<a
+			href="/dashboard"
+			data-sveltekit-reload
+			class="font-mono text-xs hover:underline"
+			>{miscLabels.tryAgain[siteState.language]} &rightarrow;&#xFE0E;</a
+		>
+	</div>
+{/if}

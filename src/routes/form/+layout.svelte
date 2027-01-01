@@ -14,6 +14,9 @@
 	import { miscLabels } from '$lib/content/misc';
 
 	let headerStyle = $derived(page.url.pathname === '/form' ? '!hidden' : '');
+	let linkFailed = $derived(
+		['expired', 'failed'].includes(page.url.searchParams.get('__clerk_status') ?? '')
+	);
 </script>
 
 <div class="sticky top-0 z-10 bg-white lg:hidden">
@@ -42,7 +45,7 @@
 						withSignUp={true}
 						appearance={{
 							elements: {
-								main: '!flex-shrink !max-w-sm !w-full !font-mono',
+								main: linkFailed ? '!hidden' : '!flex-shrink !max-w-sm !w-full !font-mono',
 								rootBox: '!flex-shrink !w-full !flex-grow !flex',
 								cardBox: '!shadow-none !rounded-none',
 								card: '!bg-transparent !rounded-none !p-1 !pr-4',
@@ -58,6 +61,7 @@
 								// formButtonPrimary:
 								// 	'!self-end !text-black !rounded-none !bg-transparent ![appearence:none]  !text-xs  !border-none !shadow-none !rounded-none !w-min !p-0 hover:underline',
 								headerTitle: '!text-xl sm:!text-2xl !font-normal !text-left !text-black',
+								headerSubtitle: linkFailed ? '!hidden' : '',
 								formHeader: '!text-lg',
 								formHeaderSubtitle: '!text-xs !mt-4 !font-mono !text-left !text-black',
 								identityPreview: '!border !p-2 !mt-4 !text-xs !font-mono !text-black',
@@ -68,6 +72,16 @@
 							}
 						}}
 					/>
+					{#if linkFailed}
+						<div class="mt-4 px-1">
+							<a
+								href="/form"
+								data-sveltekit-reload
+								class="font-mono text-xs hover:underline"
+								>{miscLabels.tryAgain[siteState.language]} &rightarrow;&#xFE0E;</a
+							>
+						</div>
+					{/if}
 				</div>
 				<div class="mt-12">
 					<a href="/faq#submissions-faq" class="font-mono text-xs hover:underline"
