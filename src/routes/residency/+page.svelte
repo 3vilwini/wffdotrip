@@ -57,14 +57,14 @@
 					<DraggableImage
 						{image}
 						position={data.positions[index]}
-						zIndex={lifted.indexOf(index) + 1}
+						zIndex={lifted.indexOf(index) + 2}
 						onlift={() => (lifted = [...lifted.filter((i) => i !== index), index])}
 					></DraggableImage>
 				{/each}
 			</div>
 		</div>
 		<div
-			class="pointer-events-none relative z-10 grid gap-8 font-mono text-xs leading-[1.4] xl:min-h-80 xl:grid-cols-3 xl:gap-6"
+			class="pointer-events-none grid gap-8 font-mono text-xs leading-[1.4] xl:min-h-80 xl:grid-cols-3 xl:gap-6"
 		>
 			<div
 				class="pointer-events-auto max-w-md xl:col-start-3 xl:self-end [&_a]:font-sans [&_a]:text-sm [&_a]:no-underline"
