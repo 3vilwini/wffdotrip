@@ -180,11 +180,11 @@
 
 {#if data.resident?.question?.EN}
 	<div
-		class="pointer-events-none fixed inset-x-3 top-84 z-3 hidden text-center in-[.question]:block sm:top-22 sm:z-10 sm:right-6 sm:left-20 lg:right-20"
+		class="pointer-events-none fixed inset-x-3 top-92 z-3 hidden text-center in-[.question]:block sm:top-32 sm:z-10 sm:right-6 sm:left-20 lg:right-20"
 	>
 		<p
 			lang="en"
-			class="text-[14vw] leading-[0.9] font-bold tracking-tighter text-balance text-lightgrey sm:text-[11vw] lg:text-[7.8vw]"
+			class="text-[14vw] leading-[0.9] font-bold tracking-tighter text-balance text-[#da89e7] sm:text-[11vw] lg:text-[7.8vw]"
 		>
 			{data.resident.question.EN}
 		</p>

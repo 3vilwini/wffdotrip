@@ -7,7 +7,7 @@
 	let { class: className = '' } = $props();
 
 	const options = {
-		question: { label: miscLabels.questionMode, swatch: 'pink bg-lightgrey' },
+		question: { label: miscLabels.questionMode, swatch: 'pink bg-[#da89e7]' },
 		pink: { label: miscLabels.pinkMode, swatch: 'pink bg-white' },
 		light: { label: miscLabels.lightMode, swatch: 'pink bg-[#f8f8f8]' }
 	};
