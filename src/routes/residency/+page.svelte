@@ -50,7 +50,7 @@
 		</h2>
 	</div>
 	<div
-		class="relative isolate -mt-16 ml-auto aspect-square w-3/5 max-w-96 xl:absolute xl:top-60 xl:right-48 xl:mt-0"
+		class="relative isolate -mt-16 ml-auto aspect-square w-3/5 max-w-96 xl:absolute xl:top-48 xl:right-48 xl:mt-0"
 	>
 		{#each images as image, index (image._key)}
 			<DraggableImage
