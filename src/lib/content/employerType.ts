@@ -359,7 +359,7 @@ export const employerTypeOptions = {
 				[Language.FR]: 'Artiste indépendant·e',
 				[Language.IT]: 'Artista indipente',
 				[Language.NL]: 'Onafhankelijk kunstenaar',
-				id: '5768104'
+				id: '5768103'
 			},
 			[EmployerType.FABRICATION_WORKSHOP]: {
 				[Language.EN]: 'Fabrication workshop',

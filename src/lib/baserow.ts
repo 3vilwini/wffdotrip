@@ -2,91 +2,69 @@ import { URLSearchParams } from 'url';
 
 import { env } from '$env/dynamic/private';
 
-export const getAllVerifiedRows = async () => {
+const ROWS_URL = 'https://api.baserow.io/api/database/rows/table/797535/';
+const PAGE_SIZE = 200; // the most rows Baserow returns in one request
+
+// Baserow returns rows one page at a time, so keep asking until there are no more pages.
+const fetchAllRows = async (query: Record<string, string>) => {
 	const options = {
 		method: 'GET',
 		headers: {
 			Authorization: `Token ${env.BASEROW_SECRET_KEY}`
 		}
 	};
-	const params = new URLSearchParams({
-		user_field_names: 'true',
+
+	try {
+		const results: any[] = [];
+		let page = 1;
+		let hasMore = true;
+
+		while (hasMore) {
+			const params = new URLSearchParams({
+				user_field_names: 'true',
+				...query,
+				size: String(PAGE_SIZE),
+				page: String(page)
+			});
+			const response = await fetch(`${ROWS_URL}?${params}`, options);
+			if (!response.ok) {
+				throw new Error(`Baserow returned ${response.status} for page ${page}`);
+			}
+			const data = await response.json();
+			results.push(...data.results);
+			hasMore = Boolean(data.next);
+			page++;
+		}
+
+		return { count: results.length, results };
+	} catch (error) {
+		console.error(error);
+		return;
+	}
+};
+
+export const getAllVerifiedRows = () =>
+	fetchAllRows({
 		filters: JSON.stringify({
 			filter_type: 'AND',
 			filters: [{ type: 'boolean', field: 'verified', value: '1' }]
 		}),
-		order_by: '-Created on',
-		groups: []
+		order_by: '-Created on'
 	});
 
-	try {
-		const response = await fetch(
-			'https://api.baserow.io/api/database/rows/table/797535/?' + params,
-			options
-		);
-		const data = await response.json();
-		return data;
-	} catch (error) {
-		console.error(error);
-		return;
-	}
-};
-
-export const getRowsByFilter = async (filterObj: any) => {
-	const options = {
-		method: 'GET',
-		headers: {
-			Authorization: `Token ${env.BASEROW_SECRET_KEY}`
-		}
-	};
-	const params = new URLSearchParams({
-		user_field_names: 'true',
+export const getRowsByFilter = (filterObj: any) =>
+	fetchAllRows({
 		filters: JSON.stringify(filterObj),
-		order_by: '-Created on',
-		groups: []
+		order_by: '-Created on'
 	});
 
-	try {
-		const response = await fetch(
-			'https://api.baserow.io/api/database/rows/table/797535/?' + params,
-			options
-		);
-		const data = await response.json();
-		return data;
-	} catch (error) {
-		console.error(error);
-		return;
-	}
-};
-
-export const getRowsByUserID = async (userID: string) => {
-	const options = {
-		method: 'GET',
-		headers: {
-			Authorization: `Token ${env.BASEROW_SECRET_KEY}`
-		}
-	};
-	const params = new URLSearchParams({
-		user_field_names: 'true',
+export const getRowsByUserID = (userID: string) =>
+	fetchAllRows({
 		filters: JSON.stringify({
 			filter_type: 'AND',
 			filters: [{ type: 'equal', field: 'user_id', value: userID }]
-		}),
-		groups: []
+		})
 	});
-
-	try {
-		const response = await fetch(
-			'https://api.baserow.io/api/database/rows/table/797535/?' + params,
-			options
-		);
-		const data = await response.json();
-		return data;
-	} catch (error) {
-		console.error(error);
-		return;
-	}
-};
 
 export const editRow = async (row_id: string, data) => {
 	const options = {
