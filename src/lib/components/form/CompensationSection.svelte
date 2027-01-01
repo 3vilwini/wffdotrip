@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { sectionIcons } from '$lib/content/formSections';
 	import FormSelect from './FormSelect.svelte';
 	import { formState } from '$lib/states.svelte';
 
@@ -48,7 +49,9 @@
 </script>
 
 <div class="my-8 flex w-full gap-4">
-	<div class="flex size-6 items-center justify-center text-center font-yarndings text-3xl">e</div>
+	<div class="flex size-6 items-center justify-center text-center font-yarndings text-3xl">
+		{sectionIcons.compensation}
+	</div>
 	<div
 		role="presentation"
 		onmouseenter={() => (siteState.currFormSection = 'compensation')}

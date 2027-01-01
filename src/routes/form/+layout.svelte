@@ -133,7 +133,7 @@
 	</div>
 
 	<div class="  hidden w-0 lg:block lg:w-[25dvw] lg:max-w-sm lg:min-w-xs lg:shrink-0 lg:grow-0">
-		<div class="fixed top-0 p-4">
+		<div class="fixed top-0 p-4 pl-6">
 			<FormHelp formPage={data.formPage}></FormHelp>
 		</div>
 	</div>

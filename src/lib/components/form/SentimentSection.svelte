@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { sectionIcons } from '$lib/content/formSections';
 	import { fieldLabels } from '$lib/content/misc';
 
 	import FormSectionHeader from './FormSectionHeader.svelte';
@@ -9,7 +10,9 @@
 </script>
 
 <div class="my-8 flex w-full gap-4">
-	<div class="flex size-6 items-center justify-center text-center font-yarndings text-3xl">f</div>
+	<div class="flex size-6 items-center justify-center text-center font-yarndings text-3xl">
+		{sectionIcons.sentiment}
+	</div>
 	<div
 		role="presentation"
 		onmouseenter={() => (siteState.currFormSection = 'sentiment')}

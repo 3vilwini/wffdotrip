@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { sectionIcons } from '$lib/content/formSections';
 	import FormSelect from './FormSelect.svelte';
 	import { formState } from '$lib/states.svelte';
 	import { fieldLabels, yearOption2010OrBefore } from '$lib/content/misc';
@@ -20,7 +21,9 @@
 </script>
 
 <div class="my-8 flex w-full gap-4">
-	<div class="flex size-6 items-center justify-center text-center font-yarndings text-3xl">a</div>
+	<div class="flex size-6 items-center justify-center text-center font-yarndings text-3xl">
+		{sectionIcons.whereWhen}
+	</div>
 	<div
 		role="presentation"
 		onmouseenter={() => (siteState.currFormSection = 'whereWhen')}

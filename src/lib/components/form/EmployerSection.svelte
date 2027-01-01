@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { sectionIcons } from '$lib/content/formSections';
 	import FormSelect from './FormSelect.svelte';
 	import { fieldLabels } from '$lib/content/misc';
 	import { numEmployeesOptions } from '$lib/content/jobDetails';
@@ -14,7 +15,9 @@
 </script>
 
 <div class="my-8 flex w-full gap-4">
-	<div class="flex size-6 items-center justify-center text-center font-yarndings text-3xl">b</div>
+	<div class="flex size-6 items-center justify-center text-center font-yarndings text-3xl">
+		{sectionIcons.employer}
+	</div>
 
 	<div
 		role="presentation"

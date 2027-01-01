@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { sectionIcons } from '$lib/content/formSections';
 	import FormSectionHeader from './FormSectionHeader.svelte';
 	import { siteState } from '$lib/states.svelte';
 	import BlockContent from '../blockContent/BlockContent.svelte';
@@ -7,7 +8,9 @@
 </script>
 
 <div class="my-8 flex w-full gap-4">
-	<div class="flex size-6 items-center justify-center text-center font-yarndings text-3xl">g</div>
+	<div class="flex size-6 items-center justify-center text-center font-yarndings text-3xl">
+		{sectionIcons.artistQuestions}
+	</div>
 	<div
 		role="presentation"
 		onmouseenter={() => (siteState.currFormSection = 'artistQuestions')}
