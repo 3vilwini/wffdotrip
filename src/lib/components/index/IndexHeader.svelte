@@ -10,6 +10,11 @@
 	import { filteredResultsState, siteState } from '$lib/states.svelte';
 	import FilterPanel from './FilterPanel.svelte';
 	import DoubleArrowButton from './DoubleArrowButton.svelte';
+
+	// Sits the English employer and contract headings over the entries below
+	let nudge = $derived(
+		siteState.language === 'EN' && siteState.indexW > 640 ? 'translate-x-12' : ''
+	);
 </script>
 
 <div class="sticky top-0 flex h-14 items-center border-b pr-2 pl-3 text-lg xl:text-2xl">
@@ -30,10 +35,10 @@
 		<div class="text-[17px] xl:text-[23px]">
 			{indexHeaderLabels.worker[siteState.language]}
 		</div>
-		<div class="font-serif tracking-tight">
+		<div class="font-serif tracking-tight {nudge}">
 			{indexHeaderLabels.employer[siteState.language]}
 		</div>
-		<div class="text-[17px] xl:text-[23px]">
+		<div class="text-[17px] xl:text-[23px] {nudge}">
 			{indexHeaderLabels.contract[siteState.language]}
 		</div>
 		<div class="font-serif tracking-tight">
