@@ -44,7 +44,7 @@
 					<BlockContent value={indexPage.representedCountriesDescription[siteState.language]}
 					></BlockContent>
 				</div>
-				<div class="flex flex-col gap-2 border border-dashed p-2 pr-3">
+				<div class="mt-2 flex flex-col gap-2 border border-dashed p-2 pr-3">
 					{#each Object.entries(countryOptions) as [key, labels]}
 						<div class="flex items-center justify-between">
 							<div class="flex gap-2 my-1">

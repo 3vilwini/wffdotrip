@@ -1,4 +1,5 @@
 <script lang="ts">
+	import CloseButton from '../CloseButton.svelte';
 	import { enhance } from '$app/forms';
 
 	import { siteState } from '$lib/states.svelte';
@@ -32,15 +33,8 @@
 			class="relative max-w-2xl overflow-auto border border-black bg-white px-4 pb-12 font-mono text-xs leading-normal"
 		>
 			<EditRowModal bind:showEditModal {row} {formPage}></EditRowModal>
-			<div
-				onclick={() => {
-					showEditModal = false;
-				}}
-			>
-				<div class="absolute top-4 right-4 h-4 w-4 origin-center rotate-45 transition-transform">
-					<div class="absolute left-[0.5px] h-4 w-2 border-r"></div>
-					<div class="absolute top-[0.5px] h-2 w-4 border-b"></div>
-				</div>
+			<div class="absolute top-4 right-4">
+				<CloseButton onclick={() => (showEditModal = false)}></CloseButton>
 			</div>
 		</div>
 	</div>
