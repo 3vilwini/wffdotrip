@@ -49,9 +49,9 @@
 		<div class="flex h-8 w-8 cursor-pointer border border-dashed">
 			<button
 				onclick={() => (siteState.showFilterPanel = !siteState.showFilterPanel)}
-				class="cursor-pointer bg-black p-1.5"
+				class="group cursor-pointer bg-black p-1.5 hover:bg-transparent"
 			>
-				<img src={searchIcon} />
+				<img src={searchIcon} class="group-hover:invert" />
 			</button>
 		</div>
 		<!-- <div>

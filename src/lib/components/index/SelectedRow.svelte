@@ -120,7 +120,7 @@ verified: true
 							<div class=" border border-dashed border-black text-white">
 								<div
 									onclick={() => removeRow(row)}
-									class="flex size-6 cursor-pointer items-center justify-center bg-black"
+									class="flex size-6 cursor-pointer items-center justify-center bg-black hover:bg-transparent hover:text-black"
 								>
 									<svg
 										width="12"

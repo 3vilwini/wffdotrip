@@ -3,6 +3,6 @@
 	let { flip = false } = $props();
 </script>
 
-<div class="size-6 bg-black p-1">
-	<img src={doubleArrow} class="w-full {flip ? 'rotate-180' : ''}" />
+<div class="group size-6 bg-black p-1 hover:bg-white">
+	<img src={doubleArrow} class="w-full group-hover:invert {flip ? 'rotate-180' : ''}" />
 </div>

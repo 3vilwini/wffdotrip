@@ -30,13 +30,13 @@
 	};
 </script>
 
-<div class="flex gap-2 {className}">
+<div class="flex gap-4 {className}">
 	{#each Object.entries(themes) as [theme, label]}
 		<button
 			onclick={() => setTheme(theme)}
 			aria-label={label[siteState.language]}
 			aria-pressed={siteState.theme === theme}
-			class="cursor-pointer rounded-full border p-0.5 transition {siteState.theme === theme
+			class="cursor-pointer rounded-full border p-0.75 transition {siteState.theme === theme
 				? 'border-current'
 				: 'border-transparent'} hover:border-dashed hover:border-current"
 		>
