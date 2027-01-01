@@ -552,7 +552,7 @@ export const workerTypeOptions = {
 			},
 			[WorkerType.PROJECTION_AV_SPECIALIST]: {
 				label: {
-					[Language.EN]: 'Projection / AV specialist',
+					[Language.EN]: 'AV technician',
 					[Language.FR]: 'Technicien·ne audivisuel·le',
 					[Language.IT]: 'Tecnicə audio video',
 					[Language.NL]: 'Projectie / AV Specialist'
@@ -1100,7 +1100,7 @@ export const workerTypeOptions = {
 			},
 			[WorkerType.HR_STAFF_MANAGER]: {
 				label: {
-					[Language.EN]: 'HR / Staff manager',
+					[Language.EN]: 'HR manager',
 					[Language.FR]: 'Chargé·e de ressources humaines',
 					[Language.IT]: 'Responsabile risorse umane / personale',
 					[Language.NL]: 'HR / Stafmangement'
@@ -1321,7 +1321,7 @@ export const workerTypeOptions = {
 			},
 			[WorkerType.FACILITIES_MANAGER]: {
 				label: {
-					[Language.EN]: 'Building / Facilities manager',
+					[Language.EN]: 'Facilities manager',
 					[Language.FR]: 'Responsable des infrastructures',
 					[Language.IT]: 'Responsabile edificio / strutture',
 					[Language.NL]: 'Gebouw/faciliteitsbeheer'
