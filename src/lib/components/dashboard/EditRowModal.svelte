@@ -606,7 +606,7 @@
 			<FormCheckbox required name="disclaimer" label={formPage.disclaimer[siteState.language]}
 			></FormCheckbox>
 
-			<div class="flex flex-col items-center justify-center gap-4 pt-8 sm:sticky sm:bottom-0 sm:flex-row sm:gap-8 sm:border-t sm:bg-white sm:py-4">
+			<div class="flex flex-col items-center justify-center gap-4 pt-8 sm:sticky sm:bottom-0 sm:flex-row sm:gap-8 sm:bg-white sm:py-4">
 				<button
 					class="cursor-pointer bg-black px-4 py-2 text-center font-sans text-base text-white uppercase outline outline-black transition-colors outline-dashed hover:bg-white hover:text-black"
 					>{isSubmitting ? 'Submitting...' : miscLabels.submitEdits[siteState.language]}</button
