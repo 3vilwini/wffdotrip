@@ -76,7 +76,7 @@
 	</div>
 	{#if resident.formQuestions?.length}
 		<div
-			class="relative z-10 grid max-w-md gap-3 font-mono text-xs leading-[1.4] xl:max-w-none xl:grid-cols-3"
+			class="relative z-10 grid max-w-md items-start gap-3 font-mono text-xs leading-[1.4] xl:max-w-none xl:grid-cols-3"
 		>
 			{#each resident.formQuestions as { _key, question, options } (_key)}
 				<div class="border border-dashed p-4">

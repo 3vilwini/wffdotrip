@@ -143,7 +143,7 @@
 </div>
 
 <div onclick={leaveQuestion} class="relative w-full sm:flex sm:flex-row">
-	<div class="z-10 hidden bg-white sm:block">
+	<div class="z-10 hidden bg-white in-[.question]:bg-transparent sm:block">
 		<IndexSidebar indexPage={data.indexPage} {numRowsPerCountry}></IndexSidebar>
 	</div>
 
@@ -180,7 +180,7 @@
 
 {#if data.resident?.question?.EN}
 	<div
-		class="pointer-events-none fixed inset-x-3 top-84 z-10 hidden text-center mix-blend-darken in-[.question]:block sm:top-22 sm:right-6 sm:left-20 lg:right-20"
+		class="pointer-events-none fixed inset-x-3 top-84 -z-10 hidden text-center in-[.question]:block sm:top-22 sm:right-6 sm:left-20 lg:right-20"
 	>
 		<p
 			lang="en"
