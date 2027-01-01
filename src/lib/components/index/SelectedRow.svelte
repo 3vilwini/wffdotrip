@@ -139,7 +139,7 @@ verified: true
 												</div>
 											{/if}
 											{#if row.job_details}
-												<div>{row.job_details}</div>
+												<div class="italic">{row.job_details}</div>
 											{/if}
 											{#if row.job_experience}
 												<div>

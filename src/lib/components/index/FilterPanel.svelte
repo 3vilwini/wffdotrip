@@ -54,7 +54,7 @@
 	>
 		<div class="flex flex-wrap justify-between gap-4">
 			<div>
-				<div class="mb-4 font-sans text-[19px] leading-none">
+				<div class="mb-4 font-serif text-xl leading-none tracking-tight">
 					{fieldLabels.country[siteState.language]}
 				</div>
 				<div class="flex flex-col gap-2">

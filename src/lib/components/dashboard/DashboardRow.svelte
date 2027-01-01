@@ -226,7 +226,7 @@
 
 				<div class="basis-1/4">
 					{#if row.job_details}
-						<div>
+						<div class="italic">
 							{row.job_details}
 						</div>
 					{/if}

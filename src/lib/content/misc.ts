@@ -347,12 +347,40 @@ export const miscLabels = {
 		[Language.NL]: 'TERUG NAAR DE INHOUDSOPGAVE'
 	},
 
-	//TODO: FILL OUT TRANSLATIONS
 	backToForm: {
-		[Language.EN]: 'Back to Form',
-		[Language.FR]: 'Back to Form',
-		[Language.IT]: 'Back to Form',
-		[Language.NL]: 'Back to Form'
+		[Language.EN]: 'Back to form',
+		[Language.FR]: 'Retour au formulaire',
+		[Language.IT]: 'Torna al modulo',
+		[Language.NL]: 'Terug naar het formulier'
+	},
+	formErrorTitle: {
+		[Language.EN]: 'There has been an error submitting the form.',
+		[Language.FR]: 'Une erreur est survenue lors de l’envoi du formulaire.',
+		[Language.IT]: 'Si è verificato un errore durante l’invio del modulo.',
+		[Language.NL]: 'Er is een fout opgetreden bij het verzenden van het formulier.'
+	},
+	formErrorRetry: {
+		[Language.EN]: 'Please try again in 1 minute.',
+		[Language.FR]: 'Veuillez réessayer dans 1 minute.',
+		[Language.IT]: 'Riprova tra 1 minuto.',
+		[Language.NL]: 'Probeer het over 1 minuut opnieuw.'
+	},
+	// The link (formErrorReportLink) follows directly after this sentence
+	formErrorReport: {
+		[Language.EN]:
+			'If the problem continues, you can anonymously submit a bug with a screenshot of the entry',
+		[Language.FR]:
+			'Si le problème persiste, vous pouvez signaler le bug anonymement, avec une capture d’écran de votre contribution,',
+		[Language.IT]:
+			'Se il problema persiste, puoi segnalare il bug in modo anonimo, con uno screenshot della tua partecipazione,',
+		[Language.NL]:
+			'Als het probleem aanhoudt, kun je de bug anoniem melden met een schermafbeelding van je inzending via'
+	},
+	formErrorReportLink: {
+		[Language.EN]: 'here',
+		[Language.FR]: 'ici',
+		[Language.IT]: 'qui',
+		[Language.NL]: 'deze link'
 	},
 	//TODO: FILL OUT TRANSLATIONS
 	submitNewEntry: {
