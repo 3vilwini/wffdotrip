@@ -28,7 +28,7 @@
 </script>
 
 {#snippet heading(text: string)}
-	<h2 class="flex h-10 items-center overflow-hidden border-b whitespace-nowrap">
+	<h2 class="flex h-8 items-center overflow-hidden border-b whitespace-nowrap">
 		<Marquee title={text}></Marquee>
 	</h2>
 {/snippet}

@@ -4,7 +4,7 @@
 
 	let { title = '' } = $props();
 
-	let repeats = $derived(title ? Math.ceil(300 / (title.length + 3)) : 8);
+	let repeats = $derived(title ? Math.ceil(480 / (title.length + 3)) : 8);
 	let label = $derived(title || miscLabels.currentlyInBeta[siteState.language]);
 	let phrase = $derived(label.replace(/\s*♡\s*$/, ''));
 	let split = $derived(phrase.lastIndexOf('♡') + 1);
@@ -14,7 +14,7 @@
 <div class="marquee flex h-full w-max shrink-0 items-center" aria-hidden="true">
 	{#each { length: repeats * 2 } as _, i (i)}
 		{#if title}
-			<span class="pr-3 font-mono text-base">{title} ♡</span>
+			<span class="pr-2 font-mono text-xs">{title} ♡</span>
 		{:else}
 			<span class="pr-1 text-[17.25px] leading-tight tracking-[-0.01em]"
 				>{phrase.slice(0, split)}<span class="font-serif text-lg leading-tight tracking-[-0.01em]"
