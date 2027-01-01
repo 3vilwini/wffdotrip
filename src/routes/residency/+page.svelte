@@ -25,15 +25,19 @@
 </div>
 
 <div class="grid gap-8 overflow-x-clip p-3 pt-6 sm:p-6 lg:grid-cols-2 lg:px-20">
-	<div>
-		<a href={resolve('/')} class="mb-10 hidden sm:block">
+	<div class="gap-16 lg:col-span-2 lg:flex">
+		<a href={resolve('/')} class="mb-10 hidden shrink-0 self-start sm:block">
 			<img src={logo} alt="WORKFORFREE.RIP" class="w-60" />
 		</a>
-		<h1 class="sr-only">{resident.name}</h1>
-		<p class="mb-3 font-serif text-lg">{translated(resident.intro)}</p>
-		<h2 class="mb-8 max-w-xl text-2xl leading-tight sm:text-3xl">
-			{translated(resident.question)}
-		</h2>
+		<div>
+			<h1 class="sr-only">{resident.name}</h1>
+			<p class="mb-3 font-serif text-xl">{translated(resident.intro)}</p>
+			<h2 class="text-3xl leading-tight text-balance sm:text-4xl xl:text-6xl xl:leading-tight">
+				{translated(resident.question)}
+			</h2>
+		</div>
+	</div>
+	<div>
 		<div class="max-w-md font-mono text-xs leading-[1.4]">
 			<BlockContent value={translated(resident.text)}></BlockContent>
 			{#if resident.formQuestions?.length}
