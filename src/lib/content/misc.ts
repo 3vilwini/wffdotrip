@@ -253,6 +253,12 @@ export const miscLabels = {
 		[Language.IT]: 'Sei sicurə di voler eliminare questa voce?',
 		[Language.NL]: 'Weet je zeker dat je deze invoer wilt verwijderen?'
 	},
+	clickAgainToDelete: {
+		[Language.EN]: 'Click again to delete permanently',
+		[Language.FR]: 'Recliquez pour supprimer définitivement',
+		[Language.IT]: 'Clicca di nuovo per eliminare definitivamente',
+		[Language.NL]: 'Klik nogmaals om definitief te verwijderen'
+	},
 	delete: {
 		[Language.EN]: 'Delete',
 		[Language.FR]: 'Supprimer',

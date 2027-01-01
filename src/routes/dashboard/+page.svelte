@@ -80,12 +80,12 @@
 		</div>
 
 		<div class="border-t sm:hidden">
-			{#each data.rows.results as row}
+			{#each data.rows.results as row (row.id)}
 				<MobileDashboardRow {row} formPage={data.formPage}></MobileDashboardRow>
 			{/each}
 		</div>
 		<div class="hidden sm:block">
-			{#each data.rows.results as row}
+			{#each data.rows.results as row (row.id)}
 				<DashboardRow {row} formPage={data.formPage}></DashboardRow>
 			{/each}
 		</div>

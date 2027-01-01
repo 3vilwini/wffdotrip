@@ -1,6 +1,7 @@
 <script lang="ts">
 	import CloseButton from '../CloseButton.svelte';
 
+	import { fly } from 'svelte/transition';
 	import { enhance } from '$app/forms';
 	import { resolve } from '$app/paths';
 
@@ -30,73 +31,34 @@
 	let { row, formPage } = $props();
 	let rowExpanded = $state(false);
 	let showEditModal = $state(false);
-	let showDeleteModal = $state(false);
+	let confirmingDelete = $state(false);
+	let isDeleting = $state(false);
 
 	afterNavigate(() => {
 		showEditModal = false;
-		showDeleteModal = false;
+		confirmingDelete = false;
 		invalidateAll();
 	});
 
-	// const closeEditModal = () => {
-	// 	showEditModal = false;
-	// };
+	// The first click asks, the second deletes. A double-click only counts as the first
+	const onDeleteClick = (e: MouseEvent) => {
+		e.stopPropagation();
+		if (confirmingDelete && e.detail < 2) return;
+		e.preventDefault();
+		confirmingDelete = true;
+	};
 </script>
 
 {#if showEditModal}
-	<div class="fixed top-0 left-0 z-10 flex h-dvh w-dvw justify-center py-12 pb-24">
-		<div
-			class="relative max-w-2xl overflow-auto border border-black bg-white px-4 pb-12 font-mono text-xs leading-normal"
-		>
+	<div
+		transition:fly={{ x: '100%', duration: 150, opacity: 1 }}
+		class="fixed top-0 right-0 z-10 h-[calc(100dvh-55px)] w-full max-w-2xl border-l bg-white font-mono text-xs leading-normal"
+	>
+		<div class="h-full overflow-auto px-12">
 			<EditRowModal bind:showEditModal {row} {formPage}></EditRowModal>
-			<div class="absolute top-4 right-4">
-				<CloseButton onclick={() => (showEditModal = false)}></CloseButton>
-			</div>
 		</div>
-	</div>
-{/if}
-
-{#if showDeleteModal}
-	<div class="fixed top-0 left-0 z-10 flex h-dvh w-dvw items-center justify-center py-12 pb-24">
-		<div>
-			<div
-				class="relative flex max-w-2xl flex-col justify-center gap-4 overflow-scroll border border-black bg-white px-12 pt-12 pb-4 font-mono text-xs leading-normal"
-			>
-				{miscLabels.confirmDelete[siteState.language]}
-				<form
-					use:enhance={({ formElement, formData, action, cancel, submitter }) => {
-						return async ({ result, update }) => {
-							if (result.type === 'success') {
-								goto(resolve('/dashboard'));
-							} else {
-								goto(resolve('/error'));
-							}
-						};
-					}}
-					method="POST"
-					action="/dashboard?/delete"
-					class="flex items-center justify-center gap-4"
-				>
-					<input maxlength="250" hidden name="row_id" value={row.id ? row.id : ''} />
-
-					<button
-						class="cursor-pointer bg-black px-4 py-2 text-center font-sans text-base text-white uppercase outline outline-black transition-colors outline-dashed hover:bg-white hover:text-black"
-					>
-						{miscLabels.delete[siteState.language]}
-					</button>
-					<div
-						onclick={() => {
-							showDeleteModal = false;
-						}}
-						class="cursor-pointer bg-black px-4 py-2 text-center font-sans text-base text-white uppercase outline outline-black transition-colors outline-dashed hover:bg-white hover:text-black"
-					>
-						{miscLabels.cancel[siteState.language]}
-					</div>
-				</form>
-				<div class="absolute top-4 right-4">
-					<CloseButton onclick={() => (showDeleteModal = false)}></CloseButton>
-				</div>
-			</div>
+		<div class="absolute top-4 right-4">
+			<CloseButton onclick={() => (showEditModal = false)}></CloseButton>
 		</div>
 	</div>
 {/if}
@@ -105,7 +67,9 @@
 	onclick={() => {
 		rowExpanded = !rowExpanded;
 	}}
-	class=" cursor-pointer border-t pr-4 pl-8 font-mono text-xs leading-normal last:border-b"
+	class="{showEditModal
+		? 'bg-lightgrey'
+		: ''} cursor-pointer border-t pr-4 pl-8 font-mono text-xs leading-normal last:border-b"
 >
 	<div class="align-center flex justify-between gap-4 pt-1 pb-1.5">
 		<div class="flex basis-1/4 items-center gap-4">
@@ -262,7 +226,7 @@
 						</div>
 					{/if}
 				</div>
-				<div class="basis-1/5">
+				<div class="basis-1/5 {confirmingDelete ? 'invisible' : ''}">
 					{#if row.addl_comp_accommodation || row.addl_comp_commission || row.addl_comp_health_insurance || row.addl_comp_meals || row.addl_comp_per_diem || row.addl_comp_production_budget || row.addl_comp_public_transportation || row.addl_comp_sale_of_work || row.addl_comp_transport_of_work || row.addl_comp_travel || row.addl_comp_accessibility_budget}
 						<div class="my-4">{fieldLabels.addlComp[siteState.language]}</div>
 						{#if row.addl_comp_sale_of_work}
@@ -359,19 +323,37 @@
 							<path d="M2 14L3 10L11 2L14 5L6 13L2 14ZM9 4L12 7" />
 						</svg>
 					</button>
-					<button
-						onclick={(e) => {
-							e.stopImmediatePropagation();
-							showDeleteModal = true;
+					<form
+						use:enhance={() => {
+							isDeleting = true;
+							return async ({ result }) => {
+								goto(resolve(result.type === 'success' ? '/dashboard' : '/error'));
+							};
 						}}
-						aria-label={miscLabels.delete[siteState.language]}
-						title={miscLabels.delete[siteState.language]}
-						class="cursor-pointer"
+						method="POST"
+						action="/dashboard?/delete"
+						onmouseleave={() => (confirmingDelete = false)}
+						onfocusout={() => (confirmingDelete = false)}
+						class="relative flex"
 					>
-						<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" class="size-4">
-							<path d="M2 4H14M6 4V2H10V4M4 4V14H12V4M7 7V11M9 7V11" />
-						</svg>
-					</button>
+						<input hidden name="row_id" value={row.id} />
+						<button
+							onclick={onDeleteClick}
+							disabled={isDeleting}
+							aria-label={miscLabels.delete[siteState.language]}
+							title={miscLabels.delete[siteState.language]}
+							class="cursor-pointer"
+						>
+							<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" class="size-4">
+								<path d="M2 4H14M6 4V2H10V4M4 4V14H12V4M7 7V11M9 7V11" />
+							</svg>
+						</button>
+						<div role="status" class="absolute right-full bg-white whitespace-nowrap">
+							{#if confirmingDelete}
+								<div class="pr-4 pl-2">{miscLabels.clickAgainToDelete[siteState.language]}</div>
+							{/if}
+						</div>
+					</form>
 				</div>
 			</div>
 		</div>
