@@ -33,7 +33,7 @@
 	<div class="mb-4 pt-8 text-2xl leading-tight">
 		{data.formPage.loginHeader[siteState.language]}
 	</div>
-	<div class="font-mono text-xs leading-[1.4]">
+	<div class="mb-4 font-mono text-xs leading-[1.4]">
 		<BlockContent value={data.formPage.loginDek[siteState.language]}></BlockContent>
 	</div>
 </SignedOut>
