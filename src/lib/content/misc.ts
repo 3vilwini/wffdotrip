@@ -246,6 +246,12 @@ export const fieldLabels = {
 };
 
 export const miscLabels = {
+	aboutTheProject: {
+		[Language.EN]: 'About the project',
+		[Language.FR]: 'À propos du projet',
+		[Language.IT]: 'Il progetto',
+		[Language.NL]: 'Over het project'
+	},
 	confirmDelete: {
 		[Language.EN]: 'Are you sure you want to delete this entry?',
 		[Language.FR]: 'Êtes-vous sûr·e de vouloir supprimer cette entrée ?',
