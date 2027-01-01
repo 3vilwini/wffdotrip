@@ -83,7 +83,7 @@
 								: ' px-3 py-3 '} "
 							onclick={() => expandRow(row)}
 						>
-							<div class="flex items-center gap-2">
+							<div class="flex items-center gap-3">
 								{#if row.country}
 									<div
 										class="flex w-6 justify-center text-center font-yarndings text-3xl leading-none"

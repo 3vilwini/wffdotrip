@@ -32,7 +32,7 @@
 		<div class="flex flex-col pb-12">
 			<div class="flex min-h-14 flex-col">
 				<div class="flex cursor-pointer items-center justify-between p-2">
-					<div class="flex items-center gap-2">
+					<div class="flex items-center gap-3">
 						{#if row.country}
 							<div class="flex w-6 justify-center text-center font-yarndings text-3xl leading-none">
 								{yarndingsText[row.id % yarndingsText.length]}
