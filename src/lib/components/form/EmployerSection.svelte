@@ -2,7 +2,7 @@
 	import FormSelect from './FormSelect.svelte';
 	import { fieldLabels } from '$lib/content/misc';
 	import { numEmployeesOptions } from '$lib/content/jobDetails';
-	import { employerTypeOptions } from '$lib/content/employerType';
+	import { employerTypeOptions, EMPLOYER_NAME_MAX_LENGTH } from '$lib/content/employerType';
 
 	import FormSectionHeader from './FormSectionHeader.svelte';
 	import { siteState } from '$lib/states.svelte';
@@ -39,6 +39,7 @@
 			<FormSimpleInput
 				class="w-full sm:basis-[calc(50%-0.5rem)]"
 				name="employer_name"
+				maxlength={EMPLOYER_NAME_MAX_LENGTH}
 				placeholder={fieldLabels.employerName[siteState.language]}
 			></FormSimpleInput>
 

@@ -64,6 +64,9 @@ export const enum EmployerType {
 	STAFFING_AGENCY = 'STAFFING_AGENCY'
 }
 
+// Longest employer name people can type, so names fit the index rows
+export const EMPLOYER_NAME_MAX_LENGTH = 50;
+
 export const employerTypeOptions = {
 	[EmployerTypeSubgroup.CULTURAL_INSTITUTIONS]: {
 		groupLabel: {

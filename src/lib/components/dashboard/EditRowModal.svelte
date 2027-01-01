@@ -37,7 +37,7 @@
 		getWorkerTypeSubgroup,
 		WorkerTypeSubgroup
 	} from '$lib/content/workerType';
-	import { employerTypeOptions } from '$lib/content/employerType';
+	import { employerTypeOptions, EMPLOYER_NAME_MAX_LENGTH } from '$lib/content/employerType';
 
 	import FormSectionHeader from '../form/FormSectionHeader.svelte';
 	import { siteState } from '$lib/states.svelte';
@@ -170,6 +170,7 @@
 					<FormSimpleInput
 						class="basis-[calc(50%-0.5rem)]"
 						name="employer_name"
+						maxlength={EMPLOYER_NAME_MAX_LENGTH}
 						placeholder={fieldLabels.employerName[siteState.language]}
 						value={row.employer_name}
 					></FormSimpleInput>
