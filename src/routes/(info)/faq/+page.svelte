@@ -53,7 +53,7 @@
 </div>
 
 <div
-	class="grid gap-8 border-b p-3 text-base sm:p-6 sm:text-xl md:grid-cols-2 lg:pl-10 [&_p]:leading-tight [&_strong]:font-normal"
+	class="grid gap-8 border-b p-3 text-base sm:p-6 sm:text-lg md:grid-cols-2 lg:pl-10 [&_p]:leading-tight [&_strong]:font-normal"
 >
 	<div class="font-sans">
 		<BlockContent value={intro.index}></BlockContent>
