@@ -171,6 +171,13 @@ export const fieldLabels = {
 		[Language.IT]: 'Modalità di ottenimento del lavoro (facoltativo)',
 		[Language.NL]: 'Baan verkregen via (optioneel)'
 	},
+	// Shown before the answer in opened entries
+	jobObtainedViaView: {
+		[Language.EN]: 'Job obtained via:',
+		[Language.FR]: 'Travail obtenu via :',
+		[Language.IT]: 'Modalità di ottenimento del lavoro:',
+		[Language.NL]: 'Baan verkregen via:'
+	},
 	compensationAmount: {
 		[Language.EN]: 'Amount',
 		[Language.FR]: 'Montant',
