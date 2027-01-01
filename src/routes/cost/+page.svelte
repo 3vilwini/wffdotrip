@@ -5,6 +5,10 @@
 	import { navMenuItems } from '$lib/content/misc.js';
 	import { fly } from 'svelte/transition';
 	let { data } = $props();
+
+	const isBlank = (block) => block.children?.every((child) => !child.text?.trim());
+	const withoutBlankEnd = (blocks = []) =>
+		blocks.slice(0, blocks.findLastIndex((block) => !isBlank(block)) + 1);
 </script>
 
 <div in:fly={{ y: '100%', duration: 150 }}>
@@ -49,18 +53,21 @@
 						</div>
 					{/if}
 					{#if item.description}
-						<div class="text-center font-mono text-xs">
-							<BlockContent value={item.description[siteState.language]}></BlockContent>
-						</div>
-					{/if}
-
-					{#if item.sponsors && item.sponsors.length > 0}
-						<div class="mt-4">
-							{#each item.sponsors as sponsor}
-								<div class="text-center leading-none">
-									{sponsor[siteState.language]}
-								</div>
-							{/each}
+						<!-- The last paragraph is "with the support of", so the sponsors run on from it -->
+						<div
+							class="text-center font-mono text-xs leading-[1.4] {item.sponsors?.length
+								? '[&>p:last-of-type]:inline'
+								: ''}"
+						>
+							<BlockContent value={withoutBlankEnd(item.description[siteState.language])}
+							></BlockContent>
+							{#if item.sponsors?.length}
+								<span>
+									{item.sponsors
+										.map((sponsor) => (sponsor[siteState.language] ?? sponsor.EN).trim())
+										.join(', ')}
+								</span>
+							{/if}
 						</div>
 					{/if}
 				</div>
