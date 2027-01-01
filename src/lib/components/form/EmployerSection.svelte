@@ -12,6 +12,9 @@
 	import FormOption from './FormOption.svelte';
 
 	let { formPage } = $props();
+
+	// Once picked, an option drops its examples in brackets, as on the index
+	let selectedEmployerType = $state('');
 </script>
 
 <div class="my-8 flex w-full gap-4">
@@ -28,12 +31,21 @@
 			{formPage.employerSectionTitle[siteState.language]}
 		</FormSectionHeader>
 		<div class="flex w-full flex-wrap gap-4">
-			<FormSelect class="w-full sm:basis-[calc(50%-0.5rem)]" name="employer_type" required>
+			<FormSelect
+				bind:boundValue={selectedEmployerType}
+				class="w-full sm:basis-[calc(50%-0.5rem)]"
+				name="employer_type"
+				required
+			>
 				<FormOption value="" isDefault>{fieldLabels.employerType[siteState.language]}</FormOption>
 				{#each Object.entries(employerTypeOptions) as [key, section] (key)}
 					<optgroup class="px-0.5 text-grey" label={section.groupLabel[siteState.language]}>
 						{#each Object.entries(section.options) as [key, value] (key)}
-							<option class="pl-8 text-black" value={key}>{value[siteState.language]}</option>
+							<option class="pl-8 text-black" value={key}
+								>{key === selectedEmployerType
+									? value[siteState.language].split('(')[0]
+									: value[siteState.language]}</option
+							>
 						{/each}
 					</optgroup>
 				{/each}

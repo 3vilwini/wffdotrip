@@ -70,13 +70,13 @@ export const fieldLabels = {
 	employerType: {
 		[Language.EN]: 'Employer category',
 		[Language.FR]: 'Catégorie d’employeur',
-		[Language.IT]: 'Tipologia di datore di lavoro',
+		[Language.IT]: 'Tipologia di datorə di lavoro',
 		[Language.NL]: 'Werkgever type'
 	},
 	employerName: {
 		[Language.EN]: 'Employer name (optional)',
 		[Language.FR]: 'Nom de l’employeur (facultatif)',
-		[Language.IT]: 'Nome del datore di lavoro (facoltativo)',
+		[Language.IT]: 'Nome dellə datorə di lavoro (facoltativo)',
 		[Language.NL]: 'Naam werkgever (optioneel)'
 	},
 	numEmployees: {
@@ -138,7 +138,7 @@ export const fieldLabels = {
 	workerType: {
 		[Language.EN]: 'Worker category',
 		[Language.FR]: 'Catégorie de travailleur·se',
-		[Language.IT]: 'Categoria del lavoratorə',
+		[Language.IT]: 'Categoria dellə lavoratorə',
 		[Language.NL]: 'Werknemer categorie'
 	},
 	projectType: {
@@ -217,7 +217,7 @@ export const fieldLabels = {
 	treatedFairly: {
 		[Language.EN]: 'I felt fairly treated against my colleagues',
 		[Language.FR]: 'Je me suis senti·e traité·e de manière équitable par rapport à mes collègues',
-		[Language.IT]: 'Mi sono sentitə trattatə in modo equo rispetto ai miei colleghi',
+		[Language.IT]: 'Mi sono sentitə trattatə in modo equo rispetto allə miə colleghə',
 		[Language.NL]: 'Ik werd gelijkwaardig als mijn collega’s behandeld'
 	},
 	addlComp: {

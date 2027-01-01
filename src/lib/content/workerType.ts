@@ -144,7 +144,7 @@ export const workerTypeOptions = {
 				detail: {
 					[Language.EN]: '- type of performance, duration, number of collaborators, etc.',
 					[Language.FR]: '- type de performance, durée, nombre de collaborateurs, etc.',
-					[Language.IT]: '- tipologia di performance, durata, numero di collaboratori, ecc.',
+					[Language.IT]: '- tipologia di performance, durata, numero di collaboratorə, ecc.',
 					[Language.NL]: '- type uitvoering, duur, aantal medewerkers, etc.'
 				},
 				id: '5207128'
@@ -344,13 +344,13 @@ export const workerTypeOptions = {
 				label: {
 					[Language.EN]: 'Artistic programmer',
 					[Language.FR]: 'Programmateur·ice',
-					[Language.IT]: 'Programmatørə artisticə',
+					[Language.IT]: 'Programmatorə artisticə',
 					[Language.NL]: 'Artistiek programmeur'
 				},
 				detail: {
 					[Language.EN]: '- event format, number of artists, audience size, etc.',
 					[Language.FR]: '- format d’événement, nombre d’artistes, taille du public, etc.',
-					[Language.IT]: '- formati curatoriali, numero di artisti, dimensione del pubblico, ecc.',
+					[Language.IT]: '- formati curatoriali, numero di artistə, dimensione del pubblico, ecc.',
 					[Language.NL]: '- aantal events, aantal kunstenaars, gecureerde formats, publieksgrootte, etc.'
 				},
 				id: '5207140'
@@ -392,7 +392,7 @@ export const workerTypeOptions = {
 				label: {
 					[Language.EN]: 'Public programs coordinator',
 					[Language.FR]: 'Coordinateur·ice des programmes',
-					[Language.IT]: 'Coordinatørə dei programmi pubblici',
+					[Language.IT]: 'Coordinatorə dei programmi pubblici',
 					[Language.NL]: 'Coördinator publieksprogramma'
 				},
 				detail: {
@@ -1003,7 +1003,7 @@ export const workerTypeOptions = {
 				detail: {
 					[Language.EN]: '- artist roster size, exhibitions organized, etc.',
 					[Language.FR]: '- taille du répertoire d’artistes, expositions organisées, etc.',
-					[Language.IT]: '- dimensione del gruppo di artisti, mostre organizzate, ecc.',
+					[Language.IT]: '- dimensione del gruppo di artistə, mostre organizzate, ecc.',
 					[Language.NL]: '- grootte kunstenaarsprogramma, georganiseerde tentoonstellingen, etc.'
 				},
 				id: '5207177'
@@ -1018,7 +1018,7 @@ export const workerTypeOptions = {
 				detail: {
 					[Language.EN]: '- artist roster size, exhibitions organized, etc.',
 					[Language.FR]: '- taille du répertoire d’artistes, expositions organisées, etc.',
-					[Language.IT]: '- dimensione del gruppo di artisti, mostre organizzate, ecc.',
+					[Language.IT]: '- dimensione del gruppo di artistə, mostre organizzate, ecc.',
 					[Language.NL]: '- grootte kunstenaarsprogramma, georganiseerde tentoonstellingen, etc.'
 				},
 				id: '5207178'
@@ -1027,13 +1027,13 @@ export const workerTypeOptions = {
 				label: {
 					[Language.EN]: 'Artist liaison',
 					[Language.FR]: 'Artist liaison',
-					[Language.IT]: 'Referente per gli artisti / artists liaison',
+					[Language.IT]: 'Referente per lə artistə / artists liaison',
 					[Language.NL]: 'Kunstenaarsbemiddelaar'
 				},
 				detail: {
 					[Language.EN]: '- artist roster size, mediums, languages, etc.',
 					[Language.FR]: '- taille du répertoire d’artistes, supports, langues, etc.',
-					[Language.IT]: '- dimensione del gruppo di artisti, media, lingue, ecc.',
+					[Language.IT]: '- dimensione del gruppo di artistə, media, lingue, ecc.',
 					[Language.NL]: '- grootte kunstenaarsprogramma, media, talen, etc.'
 				},
 				id: '5207179'
@@ -1497,7 +1497,7 @@ export const workerTypeOptions = {
 					[Language.EN]: '- fundraising goals, target donors, team size, etc.',
 					[Language.FR]:
 						'- objectifs de collecte de fonds, portefeuille de donateurs, taille de l’équipe, etc.',
-					[Language.IT]: '- obiettivi di fundraising, donatori target, dimensione del team, ecc.',
+					[Language.IT]: '- obiettivi di fundraising, donatorə target, dimensione del team, ecc.',
 					[Language.NL]: '- doelen fondsenwerving, doelgroep donateurs, team grootte, etc.'
 				},
 				id: '5207207'
@@ -1513,7 +1513,7 @@ export const workerTypeOptions = {
 					[Language.EN]: '- campaigns, donor cultivation, grant success rate, etc.',
 					[Language.FR]:
 						'- campagnes, fidélisation des donateurs, taux de réussite des subventions, etc.',
-					[Language.IT]: '- campagne, coltivazione dei donatori, tasso di successo dei bandi, ecc.',
+					[Language.IT]: '- campagne, coltivazione dellə donatorə, tasso di successo dei bandi, ecc.',
 					[Language.NL]: '- campagnes, donateurswerving, succespercentage van subsidieaanvragen, etc.'
 				},
 				id: '5207208'
@@ -1544,7 +1544,7 @@ export const workerTypeOptions = {
 					[Language.EN]: '- membership tiers, events, donor communication, etc.',
 					[Language.FR]:
 						'- objectifs d’adhésion, événements, communication avec les donateurs, etc.',
-					[Language.IT]: 'livelli di membership, eventi, comunicazione con i donatori, ecc.',
+					[Language.IT]: 'livelli di membership, eventi, comunicazione con lə donatorə, ecc.',
 					[Language.NL]: '- lidmaatschapsniveaus, evenementen, communicatie met donateurs, etc.'
 				},
 				id: '5207210'

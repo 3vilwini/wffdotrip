@@ -59,7 +59,7 @@
 			{/if}
 
 			{#if formState.selectedContractType}
-				<label class="flex w-full items-center sm:basis-[calc(50%-0.5rem)]">
+				<label class="flex w-full min-w-0 items-center sm:basis-[calc(50%-0.5rem)]">
 					<FormSimpleInput
 						name="contract_num_hours"
 						type="number"

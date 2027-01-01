@@ -558,7 +558,7 @@ export const projectTypeOptions = {
 	[ProjectType.MEDIATOR_PEER_TRAINING]: {
 		[Language.EN]: 'Mediator peer training',
 		[Language.FR]: 'Formation de médiateur·ices',
-		[Language.IT]: 'Formazione di mediatori',
+		[Language.IT]: 'Formazione di mediatorə',
 		[Language.NL]: 'Peer-to-peer training'
 	},
 	[ProjectType.EDUCATIONAL_COORDINATION]: {
@@ -576,7 +576,7 @@ export const projectTypeOptions = {
 	[ProjectType.VISITOR_SUPPORT]: {
 		[Language.EN]: 'Visitor support',
 		[Language.FR]: 'Accompagnement à la visite',
-		[Language.IT]: 'Supporto ai visitatori',
+		[Language.IT]: 'Supporto allə visitatorə',
 		[Language.NL]: 'Bezoekersondersteuning'
 	},
 	[ProjectType.FRONT_OF_HOUSE]: {
@@ -636,7 +636,7 @@ export const projectTypeOptions = {
 	[ProjectType.ARTIST_LIAISON]: {
 		[Language.EN]: 'Artist liaison',
 		[Language.FR]: 'Suivi des relations artistes',
-		[Language.IT]: 'Relazioni con gli artisti',
+		[Language.IT]: 'Relazioni con lə artistə',
 		[Language.NL]: 'Kunstenaarsbemiddelaar'
 	},
 	[ProjectType.BUDGET_MANAGEMENT]: {
@@ -864,7 +864,7 @@ export const projectTypeOptions = {
 	[ProjectType.USER_TRAINING]: {
 		[Language.EN]: 'User training',
 		[Language.FR]: 'Formation des utilisateur·ices',
-		[Language.IT]: 'Formazione degli utenti',
+		[Language.IT]: 'Formazione dellə utenti',
 		[Language.NL]: 'Gebruikerstraining'
 	},
 	[ProjectType.TECHNICAL_SUPPORT]: {

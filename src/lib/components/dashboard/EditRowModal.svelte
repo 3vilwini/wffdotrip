@@ -53,6 +53,8 @@
 	let { row, formPage, showEditModal = $bindable() } = $props();
 	let isSubmitting = $state(false);
 	let selectedCountry: Country | undefined = $state(row.country.value);
+	// Once picked, an option drops its examples in brackets, as on the index
+	let selectedEmployerType = $state(row.employer_type.value);
 	let selectedYear: number | undefined = $state(parseInt(row.year));
 	let selectedContractType: ContractType | undefined = $state(row.contract_type.value);
 	let selectedWorkerType: WorkerType | undefined = $state(row.worker_type.value);
@@ -145,7 +147,7 @@
 				</FormSectionHeader>
 				<div class="flex flex-wrap gap-4">
 					<FormSelect
-						boundValue={row.employer_type.value}
+						bind:boundValue={selectedEmployerType}
 						class="w-0 basis-[calc(50%-0.5rem)]"
 						name="employer_type"
 					>
@@ -155,7 +157,11 @@
 						{#each Object.entries(employerTypeOptions) as [key, section] (key)}
 							<optgroup class="px-0.5 text-grey" label={section.groupLabel[siteState.language]}>
 								{#each Object.entries(section.options) as [key, value] (key)}
-									<option class="pl-8 text-black" value={key}>{value[siteState.language]}</option>
+									<option class="pl-8 text-black" value={key}
+										>{key === selectedEmployerType
+											? value[siteState.language].split('(')[0]
+											: value[siteState.language]}</option
+									>
 								{/each}
 							</optgroup>
 						{/each}
@@ -220,7 +226,7 @@
 					{/if}
 
 					{#if selectedContractType}
-						<label class="flex basis-[calc(50%-0.5rem)] items-center">
+						<label class="flex min-w-0 basis-[calc(50%-0.5rem)] items-center">
 							<FormSimpleInput
 								name="contract_num_hours"
 								type="number"
