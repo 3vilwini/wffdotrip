@@ -1388,7 +1388,7 @@ export const workerTypeOptions = {
 	},
 	[WorkerTypeSubgroup.LEGAL_AND_FINANCE]: {
 		groupLabel: {
-			[Language.EN]: 'Legal & Finance',
+			[Language.EN]: 'Legal & finance',
 			[Language.FR]: 'Services légaux & financiers',
 			[Language.IT]: 'Legale & finanza',
 			[Language.NL]: 'Juridisch & financieel'
