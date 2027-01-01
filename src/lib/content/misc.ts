@@ -278,6 +278,14 @@ export const miscLabels = {
 		[Language.IT]: 'Elimina account',
 		[Language.NL]: 'Account verwijderen'
 	},
+	confirmDeleteAccount: {
+		[Language.EN]: 'Are you sure you want to delete your account? This can’t be undone.',
+		[Language.FR]:
+			'Êtes-vous sûr·e de vouloir supprimer votre compte ? Cette action est irréversible.',
+		[Language.IT]: 'Sei sicurə di voler eliminare il tuo account? Non si può annullare.',
+		[Language.NL]:
+			'Weet je zeker dat je je account wilt verwijderen? Dit kan niet ongedaan worden gemaakt.'
+	},
 	deleteAccountKeepsEntries: {
 		[Language.EN]:
 			'Your entries will stay on the index, with no link to you. If you want them removed, delete them first.',
