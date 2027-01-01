@@ -63,7 +63,7 @@ export default defineType({
     defineField({
       name: 'images',
       title: 'Images',
-      description: 'Up to 6. Shown as squares; use the crop tool to choose what stays visible.',
+      description: 'Up to 6. Shown in their own proportions.',
       type: 'array',
       validation: (rule) => rule.max(6),
       of: [

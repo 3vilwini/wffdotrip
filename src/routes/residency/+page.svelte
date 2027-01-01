@@ -32,16 +32,15 @@
 		<div>
 			<h1 class="sr-only">{resident.name}</h1>
 			<p class="mb-3 font-serif text-xl">{translated(resident.intro)}</p>
-			<h2 class="text-3xl leading-tight text-balance sm:text-4xl xl:text-6xl xl:leading-tight">
+			<h2 class="text-3xl leading-none text-balance sm:text-4xl sm:leading-none xl:text-6xl xl:leading-none">
 				{translated(resident.question)}
 			</h2>
 		</div>
 	</div>
 	<div>
 		<div class="max-w-md font-mono text-xs leading-[1.4]">
-			<BlockContent value={translated(resident.text)}></BlockContent>
 			{#if resident.formQuestions?.length}
-				<div class="mt-8 flex flex-col gap-6 border border-dashed p-4">
+				<div class="mb-8 flex flex-col gap-6 border border-dashed p-4">
 					{#each resident.formQuestions as { _key, question, options } (_key)}
 						<div>
 							<p class="mb-2">{translated(question)}</p>
@@ -57,9 +56,10 @@
 					{/each}
 				</div>
 			{/if}
+			<BlockContent value={translated(resident.text)}></BlockContent>
 		</div>
 	</div>
-	<div class="isolate grid grid-cols-2 content-start gap-3 sm:gap-6">
+	<div class="isolate grid grid-cols-2 content-start items-start gap-3 sm:gap-6">
 		{#each images as image, index (image._key)}
 			<DraggableImage
 				{image}

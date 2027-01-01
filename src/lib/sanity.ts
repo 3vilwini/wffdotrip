@@ -33,10 +33,6 @@ export const getImgUrl = (imgRef: Image) => {
 	return urlFor(imgRef).width(1600).fit('max').url();
 };
 
-export const getSquareImgUrl = (imgRef: Image) => {
-	return urlFor(imgRef).width(800).height(800).fit('crop').url();
-};
-
 export async function getSiteInfo(): Promise<any> {
 	return await client.fetch(groq`*[_id=="siteMetadata"][0]{
         ...,

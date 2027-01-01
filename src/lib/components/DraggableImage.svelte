@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { getSquareImgUrl } from '$lib/sanity';
+	import { getThumbnailImg } from '$lib/sanity';
 
 	let { image, zIndex, onlift } = $props();
 	let x = $state(0);
@@ -23,12 +23,12 @@
 </script>
 
 <img
-	src={getSquareImgUrl(image)}
+	src={getThumbnailImg(image)}
 	alt={image.alt ?? ''}
 	draggable="false"
 	style:translate="{x}px {y}px"
 	style:z-index={zIndex}
-	class="relative aspect-square w-full border object-cover select-none {isDragging
+	class="relative w-full border select-none {isDragging
 		? 'cursor-grabbing'
 		: 'cursor-grab'}"
 	{onpointerdown}
