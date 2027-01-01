@@ -106,7 +106,7 @@
 			{/if}
 			<div class="flex basis-1/2 justify-between">
 				<div>
-					{row.verified ? 'Validated' : 'Pending'}
+					{miscLabels[row.verified ? 'statusValidated' : 'statusPending'][siteState.language]}
 				</div>
 				{#if row.year}
 					<div>

@@ -57,6 +57,21 @@ export const readEntryForm = (formData: FormData) => {
 	return entry;
 };
 
+const CHECKBOX_FIELDS = [
+	'paid_late',
+	'satisfied_with_compensation',
+	'satisfied_with_conditions',
+	'treated_fairly'
+];
+
+// Browsers leave unticked boxes out of the form, so save those as false.
+// Every edit needs approving again, so the entry goes back to pending.
+export const readEntryEdit = (formData: FormData) => ({
+	...readEntryForm(formData),
+	...Object.fromEntries(CHECKBOX_FIELDS.map((field) => [field, formData.has(field)])),
+	verified: false
+});
+
 // What visitors' browsers receive
 export const toPublicRows = (rows: { count: number; results: any[] }) => ({
 	count: rows.count,

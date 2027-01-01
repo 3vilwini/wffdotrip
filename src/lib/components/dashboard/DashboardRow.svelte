@@ -121,7 +121,7 @@
 				</div>
 			{/if}
 			<div class="basis-1/3 pt-0.75">
-				{row.verified ? 'Validated' : 'Pending'}
+				{miscLabels[row.verified ? 'statusValidated' : 'statusPending'][siteState.language]}
 			</div>
 			{#if row.year}
 				<div class="basis-1/6 pt-0.75">

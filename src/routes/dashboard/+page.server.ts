@@ -1,5 +1,5 @@
 import { deleteRow, editRow, getRow } from '$lib/baserow';
-import { readEntryForm } from '$lib/entryFields';
+import { readEntryEdit } from '$lib/entryFields';
 import type { Actions } from './$types';
 import { fail } from '@sveltejs/kit';
 import { getFormPage } from '$lib/sanity';
@@ -23,7 +23,7 @@ export const actions = {
 		const row_id = await getOwnRowId(formData, locals.auth().userId);
 		if (!row_id) return fail(403, { error: 'not your entry' });
 
-		const response = await editRow(row_id, readEntryForm(formData));
+		const response = await editRow(row_id, readEntryEdit(formData));
 		if (!response.ok) return fail(422, { error: 'error occurred when editing entry' });
 		return { success: true };
 	},

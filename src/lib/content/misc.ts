@@ -409,6 +409,18 @@ export const miscLabels = {
 		[Language.IT]: 'in attesa',
 		[Language.NL]: 'in behandeling'
 	},
+	statusValidated: {
+		[Language.EN]: 'Validated',
+		[Language.FR]: 'Validée',
+		[Language.IT]: 'Approvata',
+		[Language.NL]: 'Goedgekeurd'
+	},
+	statusPending: {
+		[Language.EN]: 'Pending',
+		[Language.FR]: 'En attente',
+		[Language.IT]: 'In attesa',
+		[Language.NL]: 'In behandeling'
+	},
 	//TODO: FILL OUT TRANSLATIONS
 	backToAllEntries: {
 		[Language.EN]: 'Back to all entries',
