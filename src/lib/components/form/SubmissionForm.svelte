@@ -3,6 +3,8 @@
 	import { enhance } from '$app/forms';
 	import { goto } from '$app/navigation';
 
+	import { SignedIn } from 'svelte-clerk';
+	import { miscLabels } from '$lib/content/misc';
 	import { siteState } from '$lib/states.svelte';
 
 	import AddlSection from './AddlSection.svelte';
@@ -14,30 +16,22 @@
 	import EmployerSection from './EmployerSection.svelte';
 	import WhereWhenSection from './WhereWhenSection.svelte';
 
-	import BlockContent from '../blockContent/BlockContent.svelte';
-	import FormCheckbox from './FormCheckbox.svelte';
-
-	let { formPage } = $props();
+	let { formPage, disclaimerIsChecked } = $props();
 	let isSubmitting = $state(false);
-	let disclaimerIsChecked = $state(false);
 </script>
 
 <div class="px-4 pb-12 font-mono text-xs leading-normal {isSubmitting ? 'opacity-20' : ''}">
 	<div class="flex flex-col gap-4 pt-8 pb-4 lg:pt-12">
 		<h1 class="text-center font-sans text-3xl">{formPage.formTitle[siteState.language]}</h1>
-		<div
-			class="grid {disclaimerIsChecked
-				? 'grid-rows-[0fr]'
-				: 'grid-rows-[1fr]'} transition-[grid-template-rows]"
-		>
-			<div class="overflow-hidden">
-				<div class="flex flex-col gap-4">
-					<BlockContent value={formPage.formIntro[siteState.language]}></BlockContent>
-				</div>
+		<SignedIn>
+			<div class="text-center {disclaimerIsChecked ? 'invisible' : ''}">
+				<span class="lg:hidden">{miscLabels.tickBoxAbove[siteState.language]}</span>
+				<span class="max-lg:hidden">{miscLabels.tickBoxOnLeft[siteState.language]}</span>
 			</div>
-		</div>
+		</SignedIn>
 	</div>
 	<form
+		id="submission-form"
 		use:enhance={({ formElement, formData, action, cancel, submitter }) => {
 			isSubmitting = true;
 			return async ({ result, update }) => {
@@ -55,12 +49,6 @@
 		action="/form"
 	>
 		<div class="flex flex-col">
-			<FormCheckbox
-				bind:checked={disclaimerIsChecked}
-				required
-				name="disclaimer"
-				label={formPage.disclaimer[siteState.language]}
-			></FormCheckbox>
 			<div class={disclaimerIsChecked ? '' : 'pointer-events-none cursor-not-allowed opacity-30'}>
 				<WhereWhenSection {formPage}></WhereWhenSection>
 				<EmployerSection {formPage}></EmployerSection>

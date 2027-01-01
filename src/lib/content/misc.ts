@@ -409,6 +409,18 @@ export const miscLabels = {
 		[Language.IT]: 'in attesa',
 		[Language.NL]: 'in behandeling'
 	},
+	tickBoxOnLeft: {
+		[Language.EN]: 'Tick the box on the left to start.',
+		[Language.FR]: 'Cochez la case à gauche pour commencer.',
+		[Language.IT]: 'Spunta la casella a sinistra per iniziare.',
+		[Language.NL]: 'Vink het vakje links aan om te beginnen.'
+	},
+	tickBoxAbove: {
+		[Language.EN]: 'Tick the box above to start.',
+		[Language.FR]: 'Cochez la case ci-dessus pour commencer.',
+		[Language.IT]: 'Spunta la casella qui sopra per iniziare.',
+		[Language.NL]: 'Vink het vakje hierboven aan om te beginnen.'
+	},
 	statusValidated: {
 		[Language.EN]: 'Validated',
 		[Language.FR]: 'Validée',

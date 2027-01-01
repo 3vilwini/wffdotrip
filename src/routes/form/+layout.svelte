@@ -1,9 +1,11 @@
 <script lang="ts">
 	import logo from '$lib/assets/logo.png';
 	import SubmissionForm from '$lib/components/form/SubmissionForm.svelte';
+	import FormIntro from '$lib/components/form/FormIntro.svelte';
 	import FormHelp from '$lib/components/form/FormHelp.svelte';
 	import MobileIndexHeader from '$lib/components/index/MobileIndexHeader.svelte';
 	let { data, children } = $props();
+	let disclaimerIsChecked = $state(false);
 
 	import { navMenuItems } from '$lib/content/misc';
 	import { siteState } from '$lib/states.svelte.js';
@@ -42,7 +44,9 @@
 </div>
 <div class=" flex w-full flex-col max-lg:items-center lg:flex-row lg:divide-x">
 	<div class=" max-sm:w-full lg:w-[25dvw] lg:max-w-sm lg:min-w-xs lg:shrink-0 lg:grow-0">
-		<div class="sticky top-0 p-2 max-lg:w-full sm:p-6 sm:pt-4">
+		<div
+			class="sticky top-0 p-2 max-lg:w-full sm:p-6 sm:pt-4 lg:max-h-[calc(100dvh-3.5rem)] lg:overflow-auto"
+		>
 			<a href="/" class="mb-8 flex hidden w-[80%] max-w-80 lg:block">
 				<img src={logo} class="w-full max-w-60" />
 			</a>
@@ -110,6 +114,7 @@
 							>
 						</div>
 					</div>
+					<FormIntro formPage={data.formPage} bind:disclaimerIsChecked></FormIntro>
 				</div>
 			</SignedIn>
 		</div>
@@ -118,13 +123,11 @@
 		<div class="w-full max-w-2xl">
 			<SignedOut>
 				<div class="pointer-events-none max-h-[calc(100dvh-3.5rem)] overflow-hidden opacity-30">
-					<SubmissionForm formPage={data.formPage}
-					></SubmissionForm>
+					<SubmissionForm formPage={data.formPage} {disclaimerIsChecked}></SubmissionForm>
 				</div>
 			</SignedOut>
 			<SignedIn>
-				<SubmissionForm formPage={data.formPage}
-				></SubmissionForm>
+				<SubmissionForm formPage={data.formPage} {disclaimerIsChecked}></SubmissionForm>
 			</SignedIn>
 		</div>
 	</div>
