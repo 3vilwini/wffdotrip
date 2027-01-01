@@ -19,13 +19,12 @@
 		</div>
 	</div>
 	<!-- Stays in view when the text is longer than the screen -->
-	<div class="bg-white lg:sticky lg:-bottom-6 lg:py-4">
+	<div class="bg-white pt-2 lg:sticky lg:-bottom-6 lg:pt-6 lg:pb-4">
 		<FormCheckbox
 			bind:checked={disclaimerIsChecked}
 			required
 			form="submission-form"
 			name="disclaimer"
-			class="-mt-0.5 font-sans text-base leading-tight"
 			label={formPage.disclaimer[siteState.language]}
 		></FormCheckbox>
 	</div>
