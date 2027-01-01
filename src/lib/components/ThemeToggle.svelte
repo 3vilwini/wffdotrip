@@ -2,33 +2,24 @@
 	import { onMount } from 'svelte';
 	import { page } from '$app/state';
 	import { miscLabels } from '$lib/content/misc';
-	import { siteState } from '$lib/states.svelte';
+	import { setTheme, siteState, themes } from '$lib/states.svelte';
 
 	let { class: className = '' } = $props();
 
-	const themes = {
-		light: miscLabels.lightMode,
-		pink: miscLabels.pinkMode
+	const options = {
+		question: { label: miscLabels.questionMode, swatch: 'pink bg-lightgrey' },
+		light: { label: miscLabels.lightMode, swatch: 'light bg-white' },
+		pink: { label: miscLabels.pinkMode, swatch: 'pink bg-white' }
 	};
 
 	onMount(() => {
 		const { classList } = document.documentElement;
-		siteState.theme = Object.keys(themes).find((theme) => classList.contains(theme)) ?? 'light';
+		siteState.theme = themes.find((theme) => classList.contains(theme)) ?? 'light';
 	});
-
-	const setTheme = (theme) => {
-		siteState.theme = theme;
-		document.documentElement.classList.remove(...Object.keys(themes));
-		document.documentElement.classList.add(theme);
-		try {
-			localStorage.setItem('theme', theme);
-		} catch {
-		}
-	};
 </script>
 
 <div class="{page.url.pathname === '/residency' ? 'hidden' : 'flex'} gap-6 {className}">
-	{#each Object.entries(themes) as [theme, label]}
+	{#each Object.entries(options) as [theme, { label, swatch }]}
 		<button
 			onclick={() => setTheme(theme)}
 			aria-label={label[siteState.language]}
@@ -37,7 +28,7 @@
 				? 'border-current'
 				: 'border-transparent'} hover:border-dashed hover:border-current"
 		>
-			<span class="{theme} block size-4 rounded-full border border-black bg-white"></span>
+			<span class="{swatch} block size-4 rounded-full border border-black"></span>
 		</button>
 	{/each}
 </div>

@@ -10,7 +10,7 @@
 
 	let { data } = $props();
 	let resident = $derived(data.resident);
-	let images = $derived(resident.images?.filter((image) => image.asset).slice(0, 6) ?? []);
+	let images = $derived(resident.images?.filter((image) => image.asset).slice(0, 9) ?? []);
 	let lifted = $state([]);
 
 	const translated = (field) => field?.[siteState.language] ?? field?.EN;
@@ -50,7 +50,7 @@
 				{translated(resident.question)}
 			</h2>
 		</div>
-		<div class="absolute inset-0">
+		<div class="absolute inset-x-0 top-10 bottom-0">
 			{#each images as image, index (image._key)}
 				<DraggableImage
 					{image}
@@ -62,10 +62,10 @@
 		</div>
 	</div>
 	<div
-		class="pointer-events-none relative z-10 grid gap-8 font-mono text-xs leading-[1.4] *:pointer-events-auto xl:mt-auto xl:grid-cols-2 xl:items-end"
+		class="pointer-events-none relative z-10 grid gap-8 font-mono text-xs leading-[1.4] *:pointer-events-auto xl:mt-auto xl:grid-cols-4 xl:items-end xl:gap-3"
 	>
 		{#if resident.formQuestions?.length}
-			<div class="flex max-w-md flex-col gap-3">
+			<div class="grid max-w-md gap-3 xl:col-span-3 xl:max-w-none xl:grid-cols-3">
 				{#each resident.formQuestions as { _key, question, options } (_key)}
 					<div class="border border-dashed p-4">
 						<p class="mb-2">{translated(question)}</p>
@@ -81,7 +81,7 @@
 				{/each}
 			</div>
 		{/if}
-		<div class="max-w-md xl:col-start-2 xl:justify-self-end">
+		<div class="max-w-md xl:col-start-4">
 			<BlockContent value={translated(resident.text)}></BlockContent>
 		</div>
 	</div>

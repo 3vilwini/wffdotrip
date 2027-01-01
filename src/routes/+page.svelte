@@ -8,7 +8,7 @@
 	import CurrentResidentBanner from '$lib/components/index/CurrentResidentBanner.svelte';
 	import IndexHeader from '$lib/components/index/IndexHeader.svelte';
 	import SelectedRow from '$lib/components/index/SelectedRow.svelte';
-	import { filteredResultsState, Language, siteState } from '$lib/states.svelte';
+	import { filteredResultsState, Language, showTheme, siteState } from '$lib/states.svelte';
 	import { sortRows } from '$lib/sortRows';
 	import MobileIndexHeader from '$lib/components/index/MobileIndexHeader.svelte';
 	import BlockContent from '$lib/components/blockContent/BlockContent.svelte';
@@ -87,6 +87,10 @@
 		logoCollapse = Math.min(Math.max(0, window.scrollY) / 64, 1);
 	};
 
+	const leaveQuestion = () => {
+		if (data.resident?.question && siteState.theme === 'question') showTheme('pink');
+	};
+
 	const backToListStart = async () => {
 		await tick();
 		if (listStart.getBoundingClientRect().top < 0) listStart.scrollIntoView();
@@ -138,7 +142,7 @@
 	</div>
 </div>
 
-<div class="relative w-full sm:flex sm:flex-row">
+<div onclick={leaveQuestion} class="relative w-full sm:flex sm:flex-row">
 	<div class="z-10 hidden bg-white sm:block">
 		<IndexSidebar indexPage={data.indexPage} {numRowsPerCountry}></IndexSidebar>
 	</div>
@@ -149,10 +153,10 @@
 		</div>
 		{#if data.resident?.question}
 			<div
-				class="pink pointer-events-none sticky top-60 -z-1 -mb-[calc(100dvh-15rem)] flex h-[calc(100dvh-15rem)] items-center overflow-hidden text-center [container-type:size] sm:top-14 sm:-mb-[calc(100dvh-7rem)] sm:h-[calc(100dvh-7rem)]"
+				class="pink pointer-events-none sticky top-60 -z-1 -mb-[calc(100dvh-15rem)] hidden h-[calc(100dvh-15rem)] items-center overflow-hidden text-center [container-type:size] in-[.question]:flex sm:top-14 sm:-mb-[calc(100dvh-7rem)] sm:h-[calc(100dvh-7rem)]"
 			>
 				<p
-					class="w-full text-[min(14cqw,13cqh)] leading-[0.9] font-bold tracking-tighter text-balance text-lightgrey"
+					class="w-full text-[min(14cqw,13cqh)] leading-[0.9] font-bold tracking-tighter text-balance text-lightgrey sm:text-[min(7.8vw,13cqw,16cqh)]"
 				>
 					{data.resident.question[siteState.language] ?? data.resident.question.EN}
 				</p>

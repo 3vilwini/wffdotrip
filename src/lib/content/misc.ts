@@ -475,6 +475,12 @@ export const miscLabels = {
 		[Language.IT]: 'Accedi o registrati per visualizzare il pannello di controllo',
 		[Language.NL]: 'Log in of registreer om het dashboard te bekijken'
 	},
+	questionMode: {
+		[Language.EN]: 'With the question',
+		[Language.FR]: 'Avec la question',
+		[Language.IT]: 'Con la domanda',
+		[Language.NL]: 'Met de vraag'
+	},
 	lightMode: {
 		[Language.EN]: 'Light mode',
 		[Language.FR]: 'Mode clair',

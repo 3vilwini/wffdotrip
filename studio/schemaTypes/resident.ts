@@ -63,9 +63,9 @@ export default defineType({
     defineField({
       name: 'images',
       title: 'Images',
-      description: 'Up to 6. Shown in their own proportions.',
+      description: 'Up to 9. Shown in their own proportions.',
       type: 'array',
-      validation: (rule) => rule.max(6),
+      validation: (rule) => rule.max(9),
       of: [
         {
           type: 'image',

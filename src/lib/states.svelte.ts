@@ -18,13 +18,28 @@ export const siteState = $state({
 	indexW: 0,
 	sortKey: null as SortKey | null,
 	sortDescending: false,
-	theme: 'light'
+	theme: 'question'
 });
 
 export const setLanguage = (language: Language) => {
 	siteState.language = language;
 	try {
 		localStorage.setItem('language', language);
+	} catch {}
+};
+
+export const themes = ['question', 'light', 'pink'];
+
+export const showTheme = (theme: string) => {
+	siteState.theme = theme;
+	document.documentElement.classList.remove(...themes);
+	document.documentElement.classList.add(theme);
+};
+
+export const setTheme = (theme: string) => {
+	showTheme(theme);
+	try {
+		localStorage.setItem('theme', theme);
 	} catch {}
 };
 
