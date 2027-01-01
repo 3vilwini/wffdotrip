@@ -276,8 +276,7 @@
 					{/if}
 					{#if row.contract_num_hours}
 						<div>
-							{row.contract_num_hours}
-							{fieldLabels.perWeek}
+							{row.contract_num_hours + ' ' + fieldLabels.perWeek[siteState.language]}
 						</div>
 					{/if}
 					{#if row.contract_length && row.contract_length_unit}
