@@ -2,10 +2,10 @@
 	import SubmitEntryButton from '$lib/components/index/SubmitEntryButton.svelte';
 	import Row from '$lib/components/index/Row.svelte';
 	import IndexSidebar from '$lib/components/index/IndexSidebar.svelte';
-	import { onMount } from 'svelte';
+	import { onMount, tick } from 'svelte';
 	import { compensationFrequencyOptions } from '$lib/content/compensation';
 	import { contractTypeOptions } from '$lib/content/jobDetails';
-	import { countryOptions, countryIcons } from '$lib/content/country';
+	import { countryOptions } from '$lib/content/country';
 	import { employerTypeOptions } from '$lib/content/employerType';
 	import { fieldLabels, miscLabels } from '$lib/content/misc';
 	import { workerTypeOptions } from '$lib/content/workerType';
@@ -13,11 +13,12 @@
 	import CurrentResidentBanner from '$lib/components/index/CurrentResidentBanner.svelte';
 	import IndexHeader from '$lib/components/index/IndexHeader.svelte';
 	import SelectedRow from '$lib/components/index/SelectedRow.svelte';
-	import { filteredResultsState, siteState } from '$lib/states.svelte';
+	import { filteredResultsState, Language, siteState } from '$lib/states.svelte';
 	import { sortRows } from '$lib/sortRows';
 	import MobileIndexHeader from '$lib/components/index/MobileIndexHeader.svelte';
 	import BlockContent from '$lib/components/blockContent/BlockContent.svelte';
 	import MobileResidentBanner from '$lib/components/index/MobileResidentBanner.svelte';
+	import MobileCountryButtons from '$lib/components/index/MobileCountryButtons.svelte';
 	import MobileFilterButton from '$lib/components/index/MobileFilterButton.svelte';
 	import MobileFilterPanel from '$lib/components/index/MobileFilterPanel.svelte';
 	import MobileSelectedRow from '$lib/components/index/MobileSelectedRow.svelte';
@@ -72,31 +73,50 @@
 	});
 
 	let showMobileFilterPanel = $state(false);
+	let countries = $state(
+		Object.fromEntries(Object.keys(countryOptions).map((country) => [country, false]))
+	);
+	let filterPanel = $state();
+	let listStart = $state();
+
+	let isScrollingUp = $state(true);
+	let lastScrollY = 0;
+	const onscroll = () => {
+		const scrollY = Math.max(0, window.scrollY);
+		if (Math.abs(scrollY - lastScrollY) < 5) return;
+		isScrollingUp = scrollY < lastScrollY;
+		lastScrollY = scrollY;
+	};
+
+	const backToListStart = async () => {
+		await tick();
+		if (listStart.getBoundingClientRect().top < 0) listStart.scrollIntoView();
+	};
 </script>
+
+<svelte:window {onscroll} />
 
 <div class="sticky top-0 z-10 bg-white sm:hidden">
 	<MobileIndexHeader indexPage={data.indexPage}></MobileIndexHeader>
 </div>
 
-<div class="border-b p-3 font-mono text-xs leading-[1.3] sm:hidden">
+<div class="border-b p-4 font-mono text-xs leading-[1.3] sm:hidden">
 	<a href="/faq">
 		<BlockContent value={data.indexPage.siteDescription[siteState.language]}></BlockContent>
 	</a>
-	<div class="mt-4 flex flex-col gap-2 border border-dashed p-2 pr-3">
-		{#each Object.entries(countryOptions) as [key, labels]}
-			<div class="flex items-center justify-between">
-				<div class="my-1 flex gap-2">
-					<span class="text-3xl leading-0">{countryIcons[key]}</span>
-					{labels[siteState.language]}
-				</div>
-				<div>{numRowsPerCountry[key]}</div>
-			</div>
-		{/each}
-	</div>
 </div>
 
-<div>
+<div bind:this={listStart} class="scroll-mt-16 sm:hidden"></div>
+<div
+	class="sticky z-4 bg-white transition-[top] sm:hidden {isScrollingUp ? 'top-16' : '-top-40'}"
+>
 	<MobileResidentBanner></MobileResidentBanner>
+	<MobileCountryButtons {countries} onclick={(country) => filterPanel.toggleCountry(country)}
+	></MobileCountryButtons>
+	<MobileFilterButton
+		isOpen={showMobileFilterPanel}
+		onclick={() => (showMobileFilterPanel = !showMobileFilterPanel)}
+	></MobileFilterButton>
 </div>
 
 <div class="sm:hidden">
@@ -109,7 +129,7 @@
 				</div>
 				<div>
 					<button
-						onclick={() => (filteredResultsState.rows = null)}
+						onclick={() => filterPanel.clearFilters()}
 						class="cursor-pointer border border-dashed bg-black px-3 py-1 text-white"
 					>
 						{miscLabels.showAllRows[siteState.language]}
@@ -144,14 +164,6 @@
 				{/each}
 			</div>
 		</div>
-	{:else}
-		<div
-			onclick={() => {
-				showMobileFilterPanel = !showMobileFilterPanel;
-			}}
-		>
-			<MobileFilterButton></MobileFilterButton>
-		</div>
 	{/if}
 </div>
 
@@ -162,7 +174,12 @@
 >
 	<div class="overflow-hidden">
 		<div class=" max-h-[calc(100dvh-56px)] w-full overflow-auto">
-			<MobileFilterPanel bind:showFilterPanel={showMobileFilterPanel}></MobileFilterPanel>
+			<MobileFilterPanel
+				bind:this={filterPanel}
+				bind:showFilterPanel={showMobileFilterPanel}
+				bind:countries
+				onfilter={backToListStart}
+			></MobileFilterPanel>
 		</div>
 	</div>
 </div>
@@ -203,8 +220,31 @@
 	</div>
 </div>
 
-<SubmitEntryButton class="fixed bottom-3 left-1/2 -translate-x-1/2 px-3 py-2 text-xl sm:hidden"
-></SubmitEntryButton>
+<div class="pointer-events-none fixed bottom-3 flex w-full items-center justify-between gap-3 px-3 sm:hidden">
+	<button
+		onclick={() => (showMobileFilterPanel = !showMobileFilterPanel)}
+		aria-label={miscLabels.search[siteState.language]}
+		class="pointer-events-auto flex size-10 shrink-0 cursor-pointer items-center justify-center border border-dashed bg-white"
+	>
+		<svg class="size-5" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+			<circle cx="8.32432" cy="8.32432" r="7.32432" stroke="currentColor" stroke-width="1.6" />
+			<line
+				x1="13.4093"
+				y1="13.455"
+				x2="21.193"
+				y2="21.2388"
+				stroke="currentColor"
+				stroke-width="1.6"
+			/>
+		</svg>
+	</button>
+	<SubmitEntryButton
+		class="pointer-events-auto flex min-h-10 items-center px-3 {siteState.language === Language.EN
+			? 'text-xl'
+			: 'text-sm'}"
+	></SubmitEntryButton>
+	<div class="max-w-10 grow"></div>
+</div>
 
 <div class="sm:hidden">
 	<MobileSelectedRow bind:row={selectedRowMobile}></MobileSelectedRow>

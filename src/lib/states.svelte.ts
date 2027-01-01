@@ -21,6 +21,13 @@ export const siteState = $state({
 	theme: 'light'
 });
 
+export const setLanguage = (language: Language) => {
+	siteState.language = language;
+	try {
+		localStorage.setItem('language', language);
+	} catch {}
+};
+
 export const formState = $state({
 	selectedCountry: undefined,
 	selectedYear: undefined,

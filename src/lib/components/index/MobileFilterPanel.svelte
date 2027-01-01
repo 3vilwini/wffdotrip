@@ -9,10 +9,36 @@
 	import { siteState, filteredResultsState } from '$lib/states.svelte';
 	import FormCheckbox from '../form/FormCheckbox.svelte';
 	import { enhance } from '$app/forms';
+	import { tick } from 'svelte';
 
 	let isSubmitting = $state(false);
 
-	let { showFilterPanel = $bindable() } = $props();
+	let { showFilterPanel = $bindable(), countries = $bindable(), onfilter } = $props();
+	let form;
+
+	const noFilters = () => ({
+		country: [],
+		workerType: [],
+		employerType: [],
+		contractType: [],
+		compensationFrequency: []
+	});
+
+	export const toggleCountry = async (country) => {
+		if (isSubmitting) return;
+		countries[country] = !countries[country];
+		await tick();
+		form.requestSubmit();
+	};
+
+	export const clearFilters = () => {
+		form.reset();
+		for (const country in countries) countries[country] = false;
+		filteredResultsState.rows = null;
+		filteredResultsState.filtersApplied = noFilters();
+		showFilterPanel = false;
+		onfilter();
+	};
 </script>
 
 <div class="sticky top-3 right-3 z-10 flex justify-end pr-3">
@@ -28,19 +54,19 @@
 
 <div class=" relative -top-3 w-full border-b bg-white p-3 pt-0 pb-14">
 	<form
-		use:enhance={({ formElement, formData, action, cancel, submitter }) => {
+		bind:this={form}
+		use:enhance={({ formData, cancel }) => {
+			if ([...formData.keys()].length === 0) {
+				cancel();
+				clearFilters();
+				return;
+			}
 			isSubmitting = true;
-			return async ({ result, update }) => {
+			return async ({ result }) => {
 				isSubmitting = false;
 				showFilterPanel = false;
 				filteredResultsState.rows = result.data.response;
-				filteredResultsState.filtersApplied = {
-					country: [],
-					workerType: [],
-					employerType: [],
-					contractType: [],
-					compensationFrequency: []
-				};
+				filteredResultsState.filtersApplied = noFilters();
 				formData.forEach((value, key) => {
 					if (key.startsWith('country-')) {
 						const country = key.split('-')[1];
@@ -59,6 +85,7 @@
 						filteredResultsState.filtersApplied.compensationFrequency.push(compensationFrequency);
 					}
 				});
+				onfilter();
 			};
 		}}
 		method="POST"
@@ -72,7 +99,11 @@
 				</div>
 				<div class="flex flex-col gap-2">
 					{#each Object.entries(countryOptions) as [key, value]}
-						<FormCheckbox name={'country-' + key} label={value[siteState.language]}></FormCheckbox>
+						<FormCheckbox
+							name={'country-' + key}
+							label={value[siteState.language]}
+							bind:checked={countries[key]}
+						></FormCheckbox>
 					{/each}
 				</div>
 			</div>

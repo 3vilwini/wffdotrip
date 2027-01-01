@@ -3,7 +3,9 @@
 	import SiteFooter from '$lib/components/SiteFooter.svelte';
 	import { ClerkProvider } from 'svelte-clerk';
 	import { clerkLabels } from '$lib/content/clerk';
-	import { siteState } from '$lib/states.svelte';
+	import { siteState, type Language } from '$lib/states.svelte';
+	import { languageOptions } from '$lib/content/country';
+	import { onMount } from 'svelte';
 
 	let { data, children } = $props();
 	let defaultTitle = 'Mobile Agencies — Pedagogies';
@@ -12,6 +14,16 @@
 	let url = 'https://www.mobileagenciespedagogies.com';
 	let domain = 'mobileagenciespedagogies.com';
 
+	onMount(() => {
+		try {
+			const saved = localStorage.getItem('language');
+			if (saved && saved in languageOptions) siteState.language = saved as Language;
+		} catch {}
+	});
+
+	$effect(() => {
+		document.documentElement.lang = siteState.language.toLowerCase();
+	});
 </script>
 
 <svelte:head>

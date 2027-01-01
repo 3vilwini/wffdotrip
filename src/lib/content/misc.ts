@@ -331,10 +331,10 @@ export const miscLabels = {
 	},
 	//TODO: FILL OUT TRANSLATIONS
 	filter: {
-		[Language.EN]: 'Filter',
-		[Language.FR]: 'Filter',
-		[Language.IT]: 'Filter',
-		[Language.NL]: 'Filter'
+		[Language.EN]: 'Filter categories',
+		[Language.FR]: 'Filtrer par catégorie',
+		[Language.IT]: 'Filtra per categoria',
+		[Language.NL]: 'Filter op categorie'
 	},
 	//TODO: FILL OUT TRANSLATIONS
 	filteredResults: {

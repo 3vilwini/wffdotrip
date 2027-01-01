@@ -1,8 +1,9 @@
 <script lang="ts">
-	import { miscLabels } from '$lib/content/misc';
-	import { siteState } from '$lib/states.svelte';
+	import Marquee from './Marquee.svelte';
 </script>
 
-<div class="flex h-16 items-center justify-center bg-black px-2 py-1 text-white sm:hidden">
-	{miscLabels.currentlyInBeta[siteState.language]}
+<div
+	class="flex h-10 items-center overflow-hidden border-b border-dashed border-white bg-black whitespace-nowrap text-white"
+>
+	<Marquee></Marquee>
 </div>

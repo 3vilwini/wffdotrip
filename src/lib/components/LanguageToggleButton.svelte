@@ -1,9 +1,6 @@
 <script lang="ts">
-	import { Language, siteState } from '$lib/states.svelte';
+	import { setLanguage, siteState } from '$lib/states.svelte';
 	let { language, children } = $props();
-	const setLanguage = (language: Language) => {
-		siteState.language = language;
-	};
 </script>
 
 
