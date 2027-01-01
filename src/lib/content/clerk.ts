@@ -1,7 +1,5 @@
 import { Language } from '$lib/states.svelte';
 
-// The texts of Clerk's login and sign-up screens, by Clerk's own key names.
-// Anything not listed here stays in Clerk's English
 export const clerkLabels = {
 	[Language.EN]: {
 		locale: 'en-GB',

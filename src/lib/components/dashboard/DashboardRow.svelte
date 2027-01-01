@@ -38,7 +38,6 @@
 		invalidateAll();
 	});
 
-	// The first click asks, the second deletes. A double-click only counts as the first
 	const onDeleteClick = (e: MouseEvent) => {
 		e.stopPropagation();
 		if (confirmingDelete && e.detail < 2) return;

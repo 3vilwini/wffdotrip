@@ -13,7 +13,6 @@
 
 	let { formPage } = $props();
 
-	// Once picked, an option drops its examples in brackets, as on the index
 	let selectedEmployerType = $state('');
 </script>
 

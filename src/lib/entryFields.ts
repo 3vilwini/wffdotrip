@@ -1,5 +1,3 @@
-// The only columns people can fill in or change from the site. Everything else
-// (who owns an entry, whether it is verified) is set by the server or in Baserow.
 const EDITABLE_FIELDS = [
 	'country',
 	'city',
@@ -41,13 +39,11 @@ const EDITABLE_FIELDS = [
 	'artist_residency_q_3'
 ];
 
-// People can fill these in, but the index never shows them
 const isPrivate = (field: string) =>
 	field === 'addl_notes' || field.startsWith('artist_residency_');
 
 const PUBLIC_FIELDS = ['id', ...EDITABLE_FIELDS.filter((field) => !isPrivate(field))];
 
-// Blank answers come back as null
 export const readEntryForm = (formData: FormData) => {
 	const entry: Record<string, string | null> = {};
 	for (const field of EDITABLE_FIELDS) {
@@ -64,15 +60,12 @@ const CHECKBOX_FIELDS = [
 	'treated_fairly'
 ];
 
-// Browsers leave unticked boxes out of the form, so save those as false.
-// Every edit needs approving again, so the entry goes back to pending.
 export const readEntryEdit = (formData: FormData) => ({
 	...readEntryForm(formData),
 	...Object.fromEntries(CHECKBOX_FIELDS.map((field) => [field, formData.has(field)])),
 	verified: false
 });
 
-// What visitors' browsers receive
 export const toPublicRows = (rows: { count: number; results: any[] }) => ({
 	count: rows.count,
 	results: rows.results.map((row) =>

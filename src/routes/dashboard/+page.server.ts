@@ -10,7 +10,6 @@ export const load = (async () => {
 	return { formPage };
 }) satisfies PageLoad;
 
-// The entry's id, but only if it belongs to the person who is logged in
 const getOwnRowId = async (formData: FormData, userId: string | null) => {
 	const row_id = formData.get('row_id')?.toString() ?? '';
 	if (!userId || !/^\d+$/.test(row_id)) return;

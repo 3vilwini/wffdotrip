@@ -10,7 +10,6 @@
 	<div class="flex flex-col gap-4 pb-4 lg:pb-0">
 		<BlockContent value={formPage.formIntro[siteState.language]}></BlockContent>
 	</div>
-	<!-- Stays in view when the text is longer than the screen -->
 	<div class="bg-white pt-2 lg:sticky lg:-bottom-6 lg:pt-6 lg:pb-4">
 		<FormCheckbox
 			bind:checked={disclaimerIsChecked}

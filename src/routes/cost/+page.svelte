@@ -53,7 +53,6 @@
 						</div>
 					{/if}
 					{#if item.description}
-						<!-- The last paragraph is "with the support of", so the sponsors run on from it -->
 						<div
 							class="text-center font-mono text-xs leading-[1.4] {item.sponsors?.length
 								? '[&>p:last-of-type]:inline'

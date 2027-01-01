@@ -6,7 +6,6 @@ import { siteState } from '$lib/states.svelte';
 
 export type SortKey = 'worker' | 'employer' | 'contract' | 'wage';
 
-// Hourly, daily and flat fees can't be compared, so wages sort by amount within each type
 const wageOrder: string[] = [
 	CompensationFrequency.HOURLY,
 	CompensationFrequency.DAILY,
@@ -16,7 +15,6 @@ const wageOrder: string[] = [
 	CompensationFrequency.FLAT_FEE
 ];
 
-// The same text the index shows, in the current language
 const textFor = {
 	worker: (row) => (row.worker_type ? getWorkerTypeLabel(row.worker_type.value) : ''),
 	employer: (row) =>
@@ -43,7 +41,6 @@ export const sortRows = (rows, key: SortKey | null, descending: boolean) => {
 						numeric: true
 					});
 
-	// Entries with nothing in this column always go last
 	return [...rows].sort(
 		(a, b) =>
 			Number(isEmpty(a)) - Number(isEmpty(b)) || (descending ? compare(b, a) : compare(a, b))

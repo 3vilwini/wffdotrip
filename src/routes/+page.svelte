@@ -203,7 +203,6 @@
 	</div>
 </div>
 
-<!-- From sm up the button is in the sidebar -->
 <SubmitEntryButton class="fixed bottom-3 left-1/2 -translate-x-1/2 px-3 py-2 text-xl sm:hidden"
 ></SubmitEntryButton>
 

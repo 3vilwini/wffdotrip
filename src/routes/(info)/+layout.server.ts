@@ -10,7 +10,6 @@ export const load = (async () => {
 		getAllVerifiedRows()
 	]);
 
-	// The sidebar only needs the totals, so the entries themselves stay on the server
 	const numRowsPerCountry = Object.fromEntries(
 		Object.keys(countryOptions).map((country) => [
 			country,

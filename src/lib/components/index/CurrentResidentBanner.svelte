@@ -2,14 +2,10 @@
 	import { miscLabels } from '$lib/content/misc';
 	import { siteState } from '$lib/states.svelte';
 
-	// Enough repeats for one half of the track to be longer than a tall screen
 	const REPEATS = 8;
 
 	let label = $derived(miscLabels.currentlyInBeta[siteState.language]);
-	// Drop the closing heart so repeats don't show two hearts in a row
 	let phrase = $derived(label.replace(/\s*♡\s*$/, ''));
-	// The words after the last heart ("by workers for workers") use the serif font.
-	// Both text styles are the ones Row.svelte uses for worker and employer
 	let split = $derived(phrase.lastIndexOf('♡') + 1);
 </script>
 
@@ -20,7 +16,6 @@
 		class="flex h-14 w-[calc(100dvh-55px)] origin-top-left translate-x-14 rotate-90 items-center whitespace-nowrap"
 	>
 		<span class="sr-only">{label}</span>
-		<!-- Two identical halves: moving by exactly one half loops without a jump -->
 		<div class="marquee flex h-full w-max shrink-0 items-center" aria-hidden="true">
 			{#each { length: REPEATS * 2 } as _, i (i)}
 				<span class="pr-1 text-[17.25px] leading-tight tracking-[-0.01em]"

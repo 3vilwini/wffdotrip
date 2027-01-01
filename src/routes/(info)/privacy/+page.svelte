@@ -6,7 +6,6 @@
 
 	const textOf = (block) => block.children?.map((child) => child.text).join('') ?? '';
 
-	// Each numbered line ("1. …", "2.1 …") starts a section
 	const toSections = (blocks = []) => {
 		const sections = [{ title: '', blocks: [] }];
 		for (const block of blocks) {

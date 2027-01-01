@@ -28,7 +28,6 @@
 	--text-xs: 10px;
 }
 
-/* Colourways: each one changes the site's own colours, so every existing colour class follows */
 .light {
 	--color-black: #1a1a1a;
 	--color-white: #f8f8f8;
@@ -53,7 +52,6 @@ html.pink img[src*='logo'] {
 	--color-grey: #96641e;
 }
 
-/* Fixed to the window, so the page and every white panel share one gradient */
 html.gradient,
 html.gradient .bg-white:not(.light, .gradient, .pink) {
 	background: linear-gradient(#ffe45c, #ff9d3c) fixed;
@@ -63,7 +61,6 @@ html.gradient body {
 	background: none;
 }
 
-/* Its circle in the footer */
 .gradient.bg-white {
 	background: linear-gradient(#ffe45c, #ff9d3c);
 }

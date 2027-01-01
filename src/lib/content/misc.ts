@@ -171,7 +171,6 @@ export const fieldLabels = {
 		[Language.IT]: 'Modalità di ottenimento del lavoro (facoltativo)',
 		[Language.NL]: 'Baan verkregen via (optioneel)'
 	},
-	// Shown before the answer in opened entries, as one phrase
 	jobObtainedViaView: {
 		[Language.EN]: 'Obtained via',
 		[Language.FR]: 'Obtenu via',
@@ -402,7 +401,6 @@ export const miscLabels = {
 		[Language.IT]: 'Riprova tra 1 minuto.',
 		[Language.NL]: 'Probeer het over 1 minuut opnieuw.'
 	},
-	// The link (formErrorReportLink) follows directly after this sentence
 	formErrorReport: {
 		[Language.EN]:
 			'If the problem continues, you can anonymously submit a bug with a screenshot of the entry',

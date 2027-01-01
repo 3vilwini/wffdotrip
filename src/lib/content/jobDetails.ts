@@ -147,8 +147,6 @@ export const contractLengthUnitOptions = {
 	}
 };
 
-
-// Longest job title people can type, so titles fit the index rows
 export const JOB_TITLE_MAX_LENGTH = 40;
 
 export const jobExperienceOptions = {

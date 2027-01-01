@@ -5,14 +5,12 @@
 
 	let { class: className = '' } = $props();
 
-	// The colours for each are in layout.css
 	const themes = {
 		light: miscLabels.lightMode,
 		gradient: miscLabels.gradientMode,
 		pink: miscLabels.pinkMode
 	};
 
-	// app.html sets the starting theme before the page is drawn
 	onMount(() => {
 		const { classList } = document.documentElement;
 		siteState.theme = Object.keys(themes).find((theme) => classList.contains(theme)) ?? 'light';
@@ -25,7 +23,6 @@
 		try {
 			localStorage.setItem('theme', theme);
 		} catch {
-			// Storage can be blocked: the choice then lasts until the page is reloaded
 		}
 	};
 </script>

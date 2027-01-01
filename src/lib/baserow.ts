@@ -3,9 +3,8 @@ import { URLSearchParams } from 'url';
 import { env } from '$env/dynamic/private';
 
 const ROWS_URL = 'https://api.baserow.io/api/database/rows/table/797535/';
-const PAGE_SIZE = 200; // the most rows Baserow returns in one request
+const PAGE_SIZE = 200;
 
-// Baserow returns rows one page at a time, so keep asking until there are no more pages.
 const fetchAllRows = async (query: Record<string, string>) => {
 	const options = {
 		method: 'GET',
@@ -117,7 +116,6 @@ export const deleteRow = async (row_id: string) => {
 	}
 };
 
-// Gives entries to a person, or to no one with ''. Baserow changes all rows of one request or none
 export const setRowsUserID = async (row_ids: number[], userID: string) => {
 	try {
 		for (let i = 0; i < row_ids.length; i += PAGE_SIZE) {

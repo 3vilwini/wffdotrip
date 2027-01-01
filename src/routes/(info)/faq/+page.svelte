@@ -8,7 +8,6 @@
 	let faqPage = $derived(data.faqPage);
 	let numFaqQuestions = $derived(faqPage.col2Questions.length + faqPage.col3Questions.length);
 
-	// The intro is one text: an opening, then [1] about the index and [2] about the residency
 	let intro = $derived.by(() => {
 		const blocks = faqPage.intro[siteState.language];
 		const startOf = (marker: string) => {
@@ -31,7 +30,6 @@
 	<h2 class="mb-8 font-serif text-4xl tracking-tight">{text}</h2>
 {/snippet}
 
-<!-- firstIcon carries the icons on from the list before, so neighbours differ -->
 {#snippet questions(list, firstIcon)}
 	<div>
 		{#each list as qa, idx}
@@ -79,7 +77,6 @@
 				numFaqQuestions + faqPage.submissionsCol2Questions.length
 			)}
 		</div>
-		<!-- The policy used to be on this page, so old links to #privacy-policy land here -->
 		<a
 			id="privacy-policy"
 			href="/privacy"

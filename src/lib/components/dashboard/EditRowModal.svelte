@@ -53,7 +53,6 @@
 	let { row, formPage, showEditModal = $bindable() } = $props();
 	let isSubmitting = $state(false);
 	let selectedCountry: Country | undefined = $state(row.country.value);
-	// Once picked, an option drops its examples in brackets, as on the index
 	let selectedEmployerType = $state(row.employer_type.value);
 	let selectedYear: number | undefined = $state(parseInt(row.year));
 	let selectedContractType: ContractType | undefined = $state(row.contract_type.value);

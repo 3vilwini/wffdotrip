@@ -10,7 +10,6 @@
 	let popup: HTMLDialogElement;
 	let isDeleting = $state(false);
 
-	// The account no longer exists, so clear its session and reload the site as a visitor
 	const leave = async () => {
 		try {
 			await clerkContext.clerk?.signOut();
@@ -52,8 +51,6 @@
 				class="cursor-pointer bg-black px-4 py-2 text-center font-sans text-base text-white uppercase outline outline-black transition-colors outline-dashed hover:bg-white hover:text-black"
 				>{miscLabels.delete[siteState.language]}</button
 			>
-			<!-- Focused first, so pressing Enter by accident deletes nothing -->
-			<!-- svelte-ignore a11y_autofocus -->
 			<button
 				type="button"
 				autofocus

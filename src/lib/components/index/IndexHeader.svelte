@@ -10,12 +10,9 @@
 	import FilterPanel from './FilterPanel.svelte';
 	import DoubleArrowButton from './DoubleArrowButton.svelte';
 
-	// Sits the employer and contract headings over the entries below, where the index is
-	// wide enough (Italian headings are longer, so they need more room)
 	const nudgeFrom = { EN: 640, IT: 900 };
 	let nudge = $derived(siteState.indexW > nudgeFrom[siteState.language] ? 'translate-x-12' : '');
 
-	// First click sorts A to Z, the next one reverses it
 	const isNextDescending = (key) => siteState.sortKey === key && !siteState.sortDescending;
 	const sortBy = (key) => {
 		siteState.sortDescending = isNextDescending(key);
@@ -23,7 +20,6 @@
 		hoveredKey = null;
 	};
 
-	// Hovering a heading shows the arrow its next click would give
 	let hoveredKey = $state(null);
 </script>
 
@@ -81,7 +77,6 @@
 		{@render heading('worker', 'text-[17px] xl:text-[23px]')}
 		{@render heading('employer', `font-serif tracking-tight ${nudge}`)}
 		{@render heading('contract', `text-[17px] xl:text-[23px] ${nudge}`)}
-		<!-- mr-4 keeps room for the caret at the edge -->
 		{@render heading('wage', 'font-serif tracking-tight mr-4')}
 	</div>
 	<div
