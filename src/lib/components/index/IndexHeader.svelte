@@ -16,9 +16,6 @@
 	const nudgeFrom = { EN: 640, IT: 900 };
 	let nudge = $derived(siteState.indexW > nudgeFrom[siteState.language] ? 'translate-x-12' : '');
 
-	// Wage sits at the edge, so it moves over to fit the caret
-	let wageShift = $derived(siteState.sortKey === 'wage' ? '-translate-x-3' : '');
-
 	// First click sorts A to Z, the next one reverses it
 	const sortBy = (key) => {
 		siteState.sortDescending = siteState.sortKey === key && !siteState.sortDescending;
@@ -33,7 +30,7 @@
 				viewBox="0 0 10 10"
 				fill="none"
 				stroke="currentColor"
-				class="absolute top-1/2 left-full ml-1 size-2.5 -translate-y-1/2 {siteState.sortDescending
+				class="absolute top-1/2 left-full ml-2 size-2.5 -translate-y-1/2 {siteState.sortDescending
 					? 'rotate-180'
 					: ''}"
 			>
@@ -62,7 +59,8 @@
 		{@render heading('worker', 'text-[17px] xl:text-[23px]')}
 		{@render heading('employer', `font-serif tracking-tight ${nudge}`)}
 		{@render heading('contract', `text-[17px] xl:text-[23px] ${nudge}`)}
-		{@render heading('wage', `font-serif tracking-tight ${wageShift}`)}
+		<!-- mr-4 keeps room for the caret at the edge -->
+		{@render heading('wage', 'font-serif tracking-tight mr-4')}
 	</div>
 	<div
 		class="absolute top-0 {siteState.showFilterPanel
