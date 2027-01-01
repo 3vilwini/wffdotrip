@@ -5,7 +5,8 @@
 	import {
 		ContractType,
 		jobObtainedViaOptions,
-		jobExperienceOptions
+		jobExperienceOptions,
+		JOB_DETAILS_MAX_LENGTH
 	} from '$lib/content/jobDetails';
 	import {
 		workerTypeOptions,
@@ -120,7 +121,7 @@
 				name="job_details"
 				placeholder="{fieldLabels.jobDetails[siteState.language]} {selectedWorkerTypeHelpText}"
 				class="field-sizing-content w-full border-0 border-b text-xs [word-break:break-word]"
-				maxlength="250"
+				maxlength={JOB_DETAILS_MAX_LENGTH}
 			></textarea>
 
 			<FormSelect name="job_experience" class="w-full sm:basis-[calc(50%-0.5rem)]">

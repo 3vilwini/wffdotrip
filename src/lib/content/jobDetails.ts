@@ -148,6 +148,9 @@ export const contractLengthUnitOptions = {
 };
 
 
+// Longest job description people can type
+export const JOB_DETAILS_MAX_LENGTH = 100;
+
 export const jobExperienceOptions = {
 	'0_EXPERIENCE': '0-1',
 	'2_YEARS_EXPERIENCE': '2',
