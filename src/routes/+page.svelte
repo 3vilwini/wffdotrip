@@ -143,10 +143,21 @@
 		<IndexSidebar indexPage={data.indexPage} {numRowsPerCountry}></IndexSidebar>
 	</div>
 
-	<div class="relative grow">
+	<div class="relative isolate grow">
 		<div class="sticky top-0 z-1 hidden bg-white sm:block">
 			<IndexHeader></IndexHeader>
 		</div>
+		{#if data.resident?.question}
+			<div
+				class="pink pointer-events-none sticky top-60 -z-1 -mb-[calc(100dvh-15rem)] flex h-[calc(100dvh-15rem)] items-center overflow-hidden text-center [container-type:size] sm:top-14 sm:-mb-[calc(100dvh-7rem)] sm:h-[calc(100dvh-7rem)]"
+			>
+				<p
+					class="w-full text-[min(14cqw,13cqh)] leading-[0.9] font-bold tracking-tighter text-balance text-lightgrey"
+				>
+					{data.resident.question[siteState.language] ?? data.resident.question.EN}
+				</p>
+			</div>
+		{/if}
 		<div bind:clientWidth={rowContainerW} class="flex flex-col">
 			{#each rows as row}
 				<div class="hidden sm:block">
