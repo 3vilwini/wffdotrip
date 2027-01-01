@@ -67,7 +67,7 @@
 				{/if}
 			</div>
 			<SubmitEntryButton
-				class="px-4 -outline-offset-1 {collapsed
+				class="mx-px mt-px px-4 {collapsed
 					? 'flex items-center justify-center text-sm leading-none whitespace-nowrap [writing-mode:vertical-rl]'
 					: 'py-3 text-xl'}"
 			></SubmitEntryButton>
