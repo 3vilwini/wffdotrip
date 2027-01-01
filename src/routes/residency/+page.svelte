@@ -36,19 +36,23 @@
 		</h2>
 		<div class="max-w-md font-mono text-xs leading-[1.4]">
 			<BlockContent value={translated(resident.text)}></BlockContent>
-			{#each resident.formQuestions ?? [] as { _key, question, options } (_key)}
-				<div class="mt-6 border-t pt-6">
-					<p class="mb-2">{translated(question)}</p>
-					<ul class="flex gap-x-4 gap-y-1 {options?.length > 2 ? 'flex-col' : ''}">
-						{#each options ?? [] as option (option._key)}
-							<li class="flex items-start gap-2">
-								<span aria-hidden="true" class="mt-0.5 size-2.5 shrink-0 border"></span>
-								{translated(option)}
-							</li>
-						{/each}
-					</ul>
+			{#if resident.formQuestions?.length}
+				<div class="mt-8 flex flex-col gap-6 border border-dashed p-4">
+					{#each resident.formQuestions as { _key, question, options } (_key)}
+						<div>
+							<p class="mb-2">{translated(question)}</p>
+							<ul class="flex gap-x-4 gap-y-1 {options?.length > 2 ? 'flex-col' : ''}">
+								{#each options ?? [] as option (option._key)}
+									<li class="flex items-start gap-2">
+										<span aria-hidden="true" class="mt-0.5 size-2.5 shrink-0 border"></span>
+										{translated(option)}
+									</li>
+								{/each}
+							</ul>
+						</div>
+					{/each}
 				</div>
-			{/each}
+			{/if}
 		</div>
 	</div>
 	<div class="isolate grid grid-cols-2 content-start gap-3 sm:gap-6">
