@@ -2,6 +2,8 @@
 	import './layout.css';
 	import SiteFooter from '$lib/components/SiteFooter.svelte';
 	import { ClerkProvider } from 'svelte-clerk';
+	import { clerkLabels } from '$lib/content/clerk';
+	import { siteState } from '$lib/states.svelte';
 
 	let { data, children } = $props();
 	let defaultTitle = 'Mobile Agencies — Pedagogies';
@@ -55,7 +57,7 @@
 	/>
 </svelte:head>
 
-<ClerkProvider>
+<ClerkProvider localization={clerkLabels[siteState.language]}>
 	<div class="pb-16 sm:pb-13.75">
 		{@render children()}
 	</div>

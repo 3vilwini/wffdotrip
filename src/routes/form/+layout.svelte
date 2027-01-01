@@ -9,34 +9,11 @@
 
 	import { navMenuItems } from '$lib/content/misc';
 	import { siteState } from '$lib/states.svelte.js';
-	import { onMount } from 'svelte';
 	import { SignedIn, SignedOut, SignIn, SignOutButton } from 'svelte-clerk';
 	import { page } from '$app/state';
 	import { miscLabels } from '$lib/content/misc';
-	let field: HTMLElement | null = $state(null);
 
 	let headerStyle = $derived(page.url.pathname === '/form' ? '!hidden' : '');
-	onMount(() => {
-		field = document.getElementById('identifier-field');
-		if (field) {
-			field.setAttribute('placeholder', 'Email Address');
-		} else {
-			setTimeout(() => {
-				setPlaceholder();
-			}, 150);
-		}
-	});
-
-	let setPlaceholder = () => {
-		field = document.getElementById('identifier-field');
-		if (field) {
-			field.setAttribute('placeholder', 'Email Address');
-		} else {
-			setTimeout(() => {
-				setPlaceholder();
-			}, 150);
-		}
-	};
 </script>
 
 <div class="sticky top-0 z-10 bg-white lg:hidden">
