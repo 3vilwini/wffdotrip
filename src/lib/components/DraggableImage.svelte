@@ -5,6 +5,7 @@
 	let x = $state(0);
 	let y = $state(0);
 	let isDragging = $state(false);
+	let isLarge = $state(false);
 
 	const onpointerdown = (event) => {
 		if (event.pointerType === 'touch' || event.button !== 0) return;
@@ -19,7 +20,11 @@
 		y += event.movementY;
 	};
 
-	const stop = () => (isDragging = false);
+	const onpointerup = (event) => {
+		if (event.pointerType === 'touch') isLarge = !isLarge;
+		isDragging = false;
+		onlift();
+	};
 </script>
 
 <img
@@ -30,15 +35,14 @@
 	style:top="{position.y}%"
 	style:transform="translate(-{position.x}%, -{position.y}%)"
 	style:translate="{x}px {y}px"
-	style:z-index={zIndex}
-	class="absolute w-[46%] border select-none {isDragging
+	style:z-index={isLarge ? 20 : zIndex}
+	class="absolute border transition-[width] select-none {isLarge ? 'w-full' : 'w-2/5'} {isDragging
 		? 'cursor-grabbing'
 		: 'cursor-grab'}"
 	{onpointerdown}
 	{onpointermove}
-	onpointerup={() => {
-		stop();
-		onlift();
-	}}
-	onpointercancel={stop}
+	{onpointerup}
+	onpointercancel={() => (isDragging = false)}
+	onpointerenter={(event) => (isLarge ||= event.pointerType !== 'touch')}
+	onpointerleave={(event) => (isLarge &&= event.pointerType === 'touch')}
 />

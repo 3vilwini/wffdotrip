@@ -40,17 +40,17 @@
 </div>
 
 <div
-	class="relative flex flex-col gap-8 overflow-x-clip p-3 pt-6 sm:p-6 sm:pl-20 lg:pr-20 xl:min-h-[calc(100dvh-3.5rem)] xl:gap-4 xl:py-3"
+	class="relative isolate flex flex-col gap-8 overflow-x-clip p-3 pt-6 sm:p-6 sm:pl-20 lg:pr-20 xl:min-h-[calc(100dvh-3.5rem)] xl:gap-4 xl:py-3"
 >
-	<div class="text-center">
+	<div class="pointer-events-none relative z-10 text-center">
 		<h1 class="sr-only">{resident.name}</h1>
 		<p class="mb-3 font-serif text-xl">{translated(resident.intro)}</p>
-		<h2 class="text-5xl leading-none text-balance sm:text-7xl sm:leading-none xl:text-8xl xl:leading-none">
+		<h2 class="text-5xl leading-[0.9] text-balance sm:text-7xl sm:leading-[0.9] xl:text-8xl xl:leading-[0.9]">
 			{translated(resident.question)}
 		</h2>
 	</div>
 	<div
-		class="relative isolate -mt-16 ml-auto aspect-square w-3/5 max-w-96 xl:absolute xl:top-48 xl:right-48 xl:mt-0"
+		class="relative -mt-24 ml-auto aspect-square w-3/5 max-w-72 xl:absolute xl:top-48 xl:right-48 xl:mt-0"
 	>
 		{#each images as image, index (image._key)}
 			<DraggableImage
@@ -61,7 +61,9 @@
 			></DraggableImage>
 		{/each}
 	</div>
-	<div class="grid gap-8 font-mono text-xs leading-[1.4] xl:mt-auto xl:grid-cols-2 xl:items-end">
+	<div
+		class="pointer-events-none relative z-10 grid gap-8 font-mono text-xs leading-[1.4] *:pointer-events-auto xl:mt-auto xl:grid-cols-2 xl:items-end"
+	>
 		{#if resident.formQuestions?.length}
 			<div class="flex max-w-md flex-col gap-6 border border-dashed p-4">
 				{#each resident.formQuestions as { _key, question, options } (_key)}
