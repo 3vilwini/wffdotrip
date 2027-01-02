@@ -73,7 +73,7 @@
 	</h2>
 {/snippet}
 
-{#snippet line({ work, who, pay, href }, className)}
+{#snippet line({ work, who, pay, href }, className, isSans = false)}
 	<svelte:element
 		this={href ? 'a' : 'div'}
 		{href}
@@ -83,7 +83,11 @@
 	>
 		<div>
 			{#if who}
-				<span class="mr-1 font-serif text-2xl leading-tight tracking-[-0.01em]">{who}</span>
+				<span
+					class="mr-1 {isSans
+						? 'font-sans text-[22px]'
+						: 'font-serif text-2xl'} leading-tight tracking-[-0.01em]">{who}</span
+				>
 				<span class="font-mono text-xs">{work}</span>
 			{:else}
 				<span class="text-[22px] leading-tight tracking-[-0.01em]">{work}</span>
@@ -106,8 +110,8 @@
 	<div class="grid max-lg:border-b lg:min-h-[calc(100dvh-7.5rem)] lg:grid-cols-4">
 		<div bind:this={columns[0]} class="min-w-0 lg:col-span-2">
 			{@render heading(0, '♡')}
-			{#each workers as worker}
-				{@render line(worker, 'border-b px-4 py-2.5 lg:px-3')}
+			{#each workers as worker, idx}
+				{@render line(worker, 'border-b px-4 py-2.5 lg:px-3', idx % 2 === 0)}
 			{/each}
 		</div>
 		<div bind:this={columns[1]} class="min-w-0 lg:border-l">
