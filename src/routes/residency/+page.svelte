@@ -1,7 +1,6 @@
 <script lang="ts">
 	import logo2 from '$lib/assets/logo2.png';
-	import DraggableBox from '$lib/components/DraggableBox.svelte';
-	import DraggableImage from '$lib/components/DraggableImage.svelte';
+	import EnlargingImage from '$lib/components/EnlargingImage.svelte';
 	import BlockContent from '$lib/components/blockContent/BlockContent.svelte';
 	import CurrentResidentBanner from '$lib/components/index/CurrentResidentBanner.svelte';
 	import MobileIndexHeader from '$lib/components/index/MobileIndexHeader.svelte';
@@ -12,7 +11,6 @@
 	let { data } = $props();
 	let resident = $derived(data.resident);
 	let images = $derived(resident.images?.filter((image) => image.asset).slice(0, 6) ?? []);
-	let lifted = $state([]);
 	let words = $derived(resident.question?.EN?.split(/\s+/) ?? []);
 	let inlineImages = $derived([...images, ...images.slice(0, 4)]);
 	let gap = $derived(words.length / (inlineImages.length + 1));
@@ -34,16 +32,6 @@
 			})
 	);
 </script>
-
-{#snippet picture(image, index, position, className)}
-	<DraggableImage
-		{image}
-		{position}
-		class={className}
-		zIndex={lifted.indexOf(index) + 2}
-		onlift={() => (lifted = [...lifted.filter((i) => i !== index), index])}
-	></DraggableImage>
-{/snippet}
 
 <div class="sticky top-0 z-10 bg-white sm:hidden">
 	<MobileIndexHeader></MobileIndexHeader>
@@ -88,7 +76,7 @@
 								class="pointer-events-auto relative hidden h-[0.72em] sm:inline-block"
 								style:aspect-ratio={inlineImages[index].asset._ref.split('-')[2].replace('x', '/')}
 							>
-								{@render picture(inlineImages[index], index, undefined, 'w-full')}
+								<EnlargingImage image={inlineImages[index]} class="w-full"></EnlargingImage>
 							</span>
 							{' '}
 						{/if}
@@ -97,7 +85,7 @@
 			</div>
 			<div class="relative mt-6 h-[65vw] sm:hidden" data-bounds>
 				{#each images.slice(0, 3) as image, index (image._key)}
-					{@render picture(image, index, data.positions[index], 'w-40')}
+					<EnlargingImage {image} position={data.positions[index]} class="w-40"></EnlargingImage>
 				{/each}
 			</div>
 		</div>
@@ -138,7 +126,7 @@
 				>
 					<div class="grid gap-3 xl:grid-cols-2 xl:h-full xl:grid-rows-[auto_1fr]">
 						{#each resident.formQuestions as { _key, question, options } (_key)}
-							<DraggableBox
+							<div
 								class="pointer-events-auto border border-dashed bg-purple/50 p-4 hover:bg-transparent xl:first:row-span-2"
 							>
 								<p class="mb-2">{translated(question)}</p>
@@ -150,7 +138,7 @@
 										</li>
 									{/each}
 								</ul>
-							</DraggableBox>
+							</div>
 						{/each}
 					</div>
 				</div>
@@ -158,7 +146,7 @@
 			{#if images.length > 3}
 				<div class="pointer-events-auto relative order-first h-[65vw] sm:hidden" data-bounds>
 					{#each images.slice(3) as image, index (image._key)}
-						{@render picture(image, index + 3, data.positions[index + 3], 'w-40')}
+						<EnlargingImage {image} position={data.positions[index + 3]} class="w-40"></EnlargingImage>
 					{/each}
 				</div>
 			{/if}
