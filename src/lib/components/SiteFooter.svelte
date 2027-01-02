@@ -15,7 +15,7 @@
 	</div>
 	{#if page.url.pathname !== '/cost'}
 		<div class="flex grow basis-1/3 justify-center">
-			<a href={resolve('/cost')} class="self-center font-mono text-xs"
+			<a href={resolve('/cost')} class="self-center font-mono text-xs whitespace-nowrap"
 				>{navMenuItems.cost[siteState.language]}</a
 			>
 		</div>
