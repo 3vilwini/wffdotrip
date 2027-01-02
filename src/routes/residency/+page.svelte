@@ -102,7 +102,7 @@
 			</div>
 		</div>
 		<div
-			class="pointer-events-none grid gap-8 font-mono text-xs leading-[1.4] xl:-mx-6 xl:min-h-80 xl:grid-cols-4 xl:gap-0 xl:border-t"
+			class="pointer-events-none grid gap-8 font-mono text-xs leading-[1.4] xl:-mx-6 xl:grid-cols-4 xl:gap-0 xl:border-t"
 		>
 			<div class="pointer-events-auto max-w-md xl:col-start-4 xl:max-w-none xl:border-l xl:p-4">
 				<BlockContent value={bio}></BlockContent>
@@ -142,7 +142,7 @@
 				<div
 					class="max-w-md max-sm:order-first xl:col-span-2 xl:col-start-1 xl:row-start-1 xl:max-w-none xl:p-4"
 				>
-					<div class="grid gap-3 xl:grid-cols-2 xl:grid-rows-[auto_1fr] xl:items-start">
+					<div class="grid gap-3 xl:grid-cols-2 xl:h-full xl:grid-rows-[auto_1fr]">
 						{#each resident.formQuestions as { _key, question, options } (_key)}
 							<DraggableBox
 								class="pointer-events-auto border border-dashed bg-purple/50 p-4 hover:bg-transparent xl:first:row-span-2"
