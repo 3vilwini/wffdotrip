@@ -34,11 +34,13 @@
 >
 	<div class="sticky top-0 flex h-16 items-center justify-between px-3">
 		<a href={resolve('/')} class="relative">
-			<img
-				src={logo2}
-				class="w-44 sm:w-38"
-				style:clip-path={isTagShown ? null : 'inset(0 30% 0 0)'}
-			/>
+			<img src={logo2} class="w-44 max-sm:[clip-path:inset(0_30%_0_0)] sm:w-38" />
+			{#if isTagShown}
+				<img
+					src={logo}
+					class="absolute -top-15 -left-13 w-59 max-w-none [clip-path:inset(69%_0_0_78%)] sm:hidden"
+				/>
+			{/if}
 			{#if logoCollapse !== null}
 				<img
 					src={logo}
