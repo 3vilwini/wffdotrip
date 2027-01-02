@@ -84,6 +84,19 @@
 	let scrolled = $state(0);
 	let questionLength = $state(0);
 	let isQuestionLeft = $derived(scrolled > questionLength / 4);
+
+	let questionWords = $derived(data.resident?.question?.EN?.trim().split(/\s+/) ?? []);
+	let activeWord = $state(0);
+	$effect(() => {
+		if (
+			isQuestionLeft ||
+			!questionWords.length ||
+			!matchMedia('(width < 40rem) and (prefers-reduced-motion: no-preference)').matches
+		)
+			return;
+		const timer = setInterval(() => (activeWord = (activeWord + 1) % questionWords.length), 500);
+		return () => clearInterval(timer);
+	});
 	let logoCollapse = $derived(Math.min(Math.max(0, scrolled - questionLength) / 40, 1));
 	let headerHeight = $derived(104 - 40 * logoCollapse);
 	const onscroll = () => {
@@ -119,7 +132,14 @@
 					? 'invisible opacity-0'
 					: ''}"
 			>
-				{data.resident.question.EN}
+				{#each questionWords as word, idx}
+					<span
+						data-word={word}
+						class="relative inline-block {idx === activeWord
+							? 'text-transparent after:absolute after:inset-0 after:font-serif after:text-black after:content-[attr(data-word)]'
+							: ''}">{word}</span
+					>{' '}
+				{/each}
 			</p>
 		{/if}
 		<MobileCountryButtons {countries} onclick={(country) => filterPanel.toggleCountry(country)}
