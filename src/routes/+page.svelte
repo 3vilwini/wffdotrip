@@ -139,7 +139,7 @@
 					<span
 						data-word={word}
 						class="relative inline-block {idx === activeWord
-							? 'text-transparent after:absolute after:inset-0 after:font-serif after:font-normal after:text-black after:content-[attr(data-word)]'
+							? 'text-transparent after:absolute after:-inset-x-4 after:top-0 after:font-serif after:text-[1.15em] after:leading-[0.71] after:font-normal after:tracking-tight after:whitespace-nowrap after:text-black after:content-[attr(data-word)]'
 							: ''}">{word}</span
 					>{' '}
 				{/each}

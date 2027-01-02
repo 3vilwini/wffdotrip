@@ -110,7 +110,10 @@
 				{/each}
 			</div>
 		</div>
-		<div bind:this={columns[1]} class="flex min-w-0 flex-col lg:border-l">
+		<div
+			bind:this={columns[1]}
+			class="flex min-w-0 flex-col max-sm:min-h-[calc(100dvh-4rem)] lg:border-l"
+		>
 			{@render heading(1, '꩜')}
 			<div class="grow">
 				{#each tools as section}
