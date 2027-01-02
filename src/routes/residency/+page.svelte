@@ -95,11 +95,11 @@
 			</div>
 			{#if resident.formQuestions?.length}
 				<div
-					class="grid max-w-md gap-3 max-sm:order-first xl:col-span-2 xl:col-start-1 xl:row-start-1 xl:max-w-none xl:grid-cols-3 xl:gap-10"
+					class="grid max-w-md gap-3 max-sm:order-first xl:col-span-2 xl:col-start-1 xl:row-start-1 xl:mb-8 xl:max-w-none xl:grid-cols-3 xl:items-start xl:self-end"
 				>
 					{#each resident.formQuestions as { _key, question, options } (_key)}
 						<DraggableBox
-							class="pointer-events-auto border border-dashed bg-purple/50 p-4 hover:bg-transparent xl:max-w-64 xl:self-end xl:nth-[3n]:self-start"
+							class="pointer-events-auto border border-dashed bg-purple/50 p-4 hover:bg-transparent"
 						>
 							<p class="mb-2">{translated(question)}</p>
 							<ul class="flex gap-x-4 gap-y-1 {options?.length > 2 ? 'flex-col' : ''}">
