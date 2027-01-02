@@ -23,20 +23,19 @@
 
 	const withoutFlatFee = (pay) => (pay.includes('/') ? pay : pay.replace(/€.*/, '€'));
 
-	const toItems = (section, language) =>
-		linesOf(section.description[language]).map((line) => {
+	const toItems = (section) =>
+		linesOf(section.description[siteState.language]).map((line) => {
 			const parts = line.split('→').map((part) => part.trim());
 			const pay = isPay(parts.at(-1)) ? withoutFlatFee(parts.pop()) : '';
 			const [work, who] = parts;
-			return { work: work === section.title[language] ? '' : work, who, pay };
+			return { work, who, pay };
 		});
 
-	const tools = ['Infrastructure', 'Fonts'];
-	const isTool = (section) => tools.includes(section.title.EN);
-	let costs = $derived([
-		data.costPage.sectionOne.filter((section) => !isTool(section)),
-		data.costPage.sectionOne.filter(isTool)
-	]);
+	const isTool = (section) => ['Infrastructure', 'Fonts'].includes(section.title.EN);
+	let tools = $derived(data.costPage.sectionOne.filter(isTool));
+	let workers = $derived(
+		data.costPage.sectionOne.filter((section) => !isTool(section)).flatMap(toItems)
+	);
 
 	const columns = [];
 	let reached = $state(-1);
@@ -61,6 +60,26 @@
 	</h2>
 {/snippet}
 
+{#snippet line({ work, who, pay }, className)}
+	<div class="flex items-baseline justify-between gap-4 {className}">
+		<div>
+			{#if who}
+				<span class="mr-1 font-serif text-2xl leading-tight tracking-[-0.01em]">{who}</span>
+				<span class="font-mono text-xs">{work}</span>
+			{:else}
+				<span class="text-[22px] max-sm:text-[24px] leading-tight tracking-[-0.01em]">{work}</span>
+			{/if}
+		</div>
+		{#if pay}
+			<span
+				class="rounded-full border px-2 py-1 font-mono text-xs leading-none whitespace-nowrap"
+			>
+				{pay}
+			</span>
+		{/if}
+	</div>
+{/snippet}
+
 <div in:fly={{ y: '100%', duration: 150 }}>
 	<div class="sticky top-0 z-10 bg-white">
 		<MobileIndexHeader></MobileIndexHeader>
@@ -69,35 +88,23 @@
 		{navMenuItems.cost[siteState.language]}
 	</div>
 	<div class="grid border-b lg:grid-cols-3">
-		{#each costs as sections, index}
-			<div bind:this={columns[index]} class="min-w-0 lg:not-first:border-l">
-				{@render heading(index)}
-				{#each sections as section}
-					<div class="border-b p-4 lg:px-3">
-						<div class="mb-2 font-mono text-xs">{section.title[siteState.language]}</div>
-						{#each toItems(section, siteState.language) as { work, who, pay }}
-							<div class="flex items-baseline justify-between gap-4 py-0.5">
-								<div>
-									{#if who}
-										<span class="mr-1 font-serif text-2xl leading-tight tracking-[-0.01em]">{who}</span>
-										<span class="font-mono text-xs">{work}</span>
-									{:else}
-										<span class="text-[22px] max-sm:text-[24px] leading-tight tracking-[-0.01em]">{work}</span>
-									{/if}
-								</div>
-								{#if pay}
-									<span
-										class="rounded-full border px-2 py-1 font-mono text-xs leading-none whitespace-nowrap"
-									>
-										{pay}
-									</span>
-								{/if}
-							</div>
-						{/each}
-					</div>
-				{/each}
-			</div>
-		{/each}
+		<div bind:this={columns[0]} class="min-w-0">
+			{@render heading(0)}
+			{#each workers as worker}
+				{@render line(worker, 'border-b px-4 py-2.5 lg:px-3')}
+			{/each}
+		</div>
+		<div bind:this={columns[1]} class="min-w-0 lg:border-l">
+			{@render heading(1)}
+			{#each tools as section}
+				<div class="border-b p-4 lg:px-3">
+					<div class="mb-2 font-mono text-xs">{section.title[siteState.language]}</div>
+					{#each toItems(section) as tool}
+						{@render line(tool, 'py-0.5')}
+					{/each}
+				</div>
+			{/each}
+		</div>
 		<div bind:this={columns[2]} class="min-w-0 lg:border-l">
 			{@render heading(2)}
 			<div class="grid gap-3 p-4 sm:max-lg:grid-cols-2 lg:px-3">

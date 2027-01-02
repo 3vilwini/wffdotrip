@@ -68,10 +68,10 @@ export const costColumns = [
 		[Language.NL]: 'Tools'
 	},
 	{
-		[Language.EN]: 'Platform partners',
-		[Language.FR]: 'Partenaires de la plateforme',
-		[Language.IT]: 'Partner della piattaforma',
-		[Language.NL]: 'Platformpartners'
+		[Language.EN]: 'Partners',
+		[Language.FR]: 'Partenaires',
+		[Language.IT]: 'Partner',
+		[Language.NL]: 'Partners'
 	}
 ];
 
