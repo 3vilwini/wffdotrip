@@ -8,7 +8,7 @@
 	import CurrentResidentBanner from '$lib/components/index/CurrentResidentBanner.svelte';
 	import IndexHeader from '$lib/components/index/IndexHeader.svelte';
 	import SelectedRow from '$lib/components/index/SelectedRow.svelte';
-	import { filteredResultsState, Language, showTheme, siteState } from '$lib/states.svelte';
+	import { filteredResultsState, Language, siteState } from '$lib/states.svelte';
 	import { sortRows } from '$lib/sortRows';
 	import MobileIndexHeader from '$lib/components/index/MobileIndexHeader.svelte';
 	import BlockContent from '$lib/components/blockContent/BlockContent.svelte';
@@ -87,10 +87,6 @@
 		logoCollapse = Math.min(Math.max(0, window.scrollY) / 64, 1);
 	};
 
-	const leaveQuestion = () => {
-		if (data.resident?.question?.EN && siteState.theme === 'question') showTheme('pink');
-	};
-
 	const backToListStart = async () => {
 		await tick();
 		if (listStart.getBoundingClientRect().top < 0) listStart.scrollIntoView();
@@ -142,7 +138,7 @@
 	</div>
 </div>
 
-<div onclick={leaveQuestion} class="relative w-full sm:flex sm:flex-row">
+<div class="relative w-full sm:flex sm:flex-row">
 	<div class="z-10 hidden bg-white sm:block">
 		<IndexSidebar indexPage={data.indexPage} {numRowsPerCountry}></IndexSidebar>
 	</div>
@@ -177,19 +173,6 @@
 		<CurrentResidentBanner></CurrentResidentBanner>
 	</div>
 </div>
-
-{#if data.resident?.question?.EN}
-	<div
-		class="pointer-events-none fixed inset-x-3 top-92 z-3 hidden text-center in-[.question]:block sm:top-32 sm:z-10 sm:right-6 sm:left-20 lg:right-20"
-	>
-		<p
-			lang="en"
-			class="text-[14vw] leading-[0.9] font-bold tracking-tighter text-balance text-purple sm:text-[11vw] lg:text-[7.8vw]"
-		>
-			{data.resident.question.EN}
-		</p>
-	</div>
-{/if}
 
 <SubmitEntryButton
 	class="fixed bottom-3 left-1/2 w-max max-w-[calc(100%-1.5rem)] -translate-x-1/2 px-3 py-2 sm:hidden {siteState.language ===

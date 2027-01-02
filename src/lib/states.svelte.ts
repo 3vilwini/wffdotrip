@@ -18,7 +18,8 @@ export const siteState = $state({
 	indexW: 0,
 	sortKey: null as SortKey | null,
 	sortDescending: false,
-	theme: 'question'
+	theme: 'question',
+	questionPicked: false
 });
 
 export const setLanguage = (language: Language) => {
@@ -37,6 +38,7 @@ export const showTheme = (theme: string) => {
 };
 
 export const setTheme = (theme: string) => {
+	siteState.questionPicked = theme === 'question';
 	showTheme(theme);
 	try {
 		localStorage.setItem('theme', theme);

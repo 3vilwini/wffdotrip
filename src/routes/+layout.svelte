@@ -3,7 +3,7 @@
 	import SiteFooter from '$lib/components/SiteFooter.svelte';
 	import { ClerkProvider } from 'svelte-clerk';
 	import { clerkLabels } from '$lib/content/clerk';
-	import { siteState, type Language } from '$lib/states.svelte';
+	import { showTheme, siteState, type Language } from '$lib/states.svelte';
 	import { languageOptions } from '$lib/content/country';
 	import { onMount } from 'svelte';
 	import { page } from '$app/state';
@@ -14,6 +14,16 @@
 		'A collective platform reimagining architectural vocabularies through decolonial, feminist, and ecological pedagogies.';
 	let url = 'https://www.mobileagenciespedagogies.com';
 	let domain = 'mobileagenciespedagogies.com';
+
+	let questionShown = $derived(
+		data.resident?.question?.EN &&
+			(page.url.pathname === '/' ||
+				(page.url.pathname !== '/residency' && siteState.questionPicked))
+	);
+
+	const leaveQuestion = () => {
+		if (questionShown && siteState.theme === 'question') showTheme('pink');
+	};
 
 	onMount(() => {
 		try {
@@ -72,10 +82,23 @@
 
 <div class={page.url.pathname === '/residency' ? 'pink min-h-dvh bg-white' : ''}>
 	<ClerkProvider localization={clerkLabels[siteState.language]}>
-		<div class="pb-16 sm:pb-13.75">
+		<div onclickcapture={leaveQuestion} class="pb-16 sm:pb-13.75">
 			{@render children()}
 		</div>
 	</ClerkProvider>
+
+	{#if questionShown}
+		<div
+			class="pointer-events-none fixed inset-x-3 top-92 z-3 hidden text-center in-[.question]:block sm:top-32 sm:z-10 sm:right-6 sm:left-20 lg:right-20"
+		>
+			<p
+				lang="en"
+				class="text-[14vw] leading-[0.9] font-bold tracking-tighter text-balance text-purple sm:text-[11vw] lg:text-[7.8vw]"
+			>
+				{data.resident.question.EN}
+			</p>
+		</div>
+	{/if}
 
 	<SiteFooter></SiteFooter>
 </div>
