@@ -106,17 +106,19 @@
 				</div>
 				{#each data.costPage.sectionThree as item, idx}
 					{@const [name, ...about] = withoutBlankEnd(item.description[siteState.language])}
+					{@const [icon, ...country] = item.title[siteState.language].split(' ')}
 					<div
 						class="relative border border-dashed p-4 hover:bg-purple/50 [&_a]:no-underline [&_a]:after:absolute [&_a]:after:inset-0 [&_p]:static"
 					>
 						<div
 							class="{idx % 2 === 0
 								? 'font-sans text-[22px] max-sm:text-[24px]'
-								: 'font-serif text-2xl'} tracking-[-0.01em]"
+								: 'font-serif text-2xl'} mb-2 leading-tight tracking-[-0.01em] [&_p]:inline"
 						>
+							{icon}
 							<BlockContent value={[name]}></BlockContent>
+							<span class="font-mono text-xs tracking-normal">{country.join(' ')}</span>
 						</div>
-						<div class="mb-4 font-mono text-xs">{item.title[siteState.language]}</div>
 						<div
 							class="font-mono text-xs leading-[1.4] {item.sponsors?.length
 								? '[&>p]:mb-2! [&>p:last-of-type]:inline [&>p:last-of-type]:italic'
