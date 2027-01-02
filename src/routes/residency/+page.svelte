@@ -52,11 +52,13 @@
 
 {#snippet rotatingImage()}
 	{#each images as image, idx (image._key)}
+		{@const [width, height] = image.asset._ref.split('-')[2].split('x')}
 		<img
 			src={getThumbnailImg(image)}
 			alt={image.alt ?? ''}
 			draggable="false"
-			class="w-full {idx === activeImage ? '' : 'hidden'}"
+			style:width="calc(var(--size) * {Math.sqrt(width / height)})"
+			class="max-w-none transition-[width] {idx === activeImage ? '' : 'hidden'}"
 		/>
 	{/each}
 {/snippet}
@@ -99,7 +101,7 @@
 						{resident.question?.EN}
 					</h2>
 					{#if images.length}
-						<DraggableBox class="pointer-events-auto absolute inset-0 m-auto hidden h-fit w-[9vw] border transition-[width] hover:w-[22vw] sm:block">
+						<DraggableBox class="pointer-events-auto absolute inset-0 m-auto hidden size-fit border [--size:9vw] hover:[--size:22vw] sm:block">
 							{@render rotatingImage()}
 						</DraggableBox>
 					{/if}
@@ -107,7 +109,7 @@
 			</div>
 			{#if images.length}
 				<div class="mt-6 flex h-[65vw] items-center justify-center sm:hidden">
-					<div class="w-[48vw] border">{@render rotatingImage()}</div>
+					<div class="border [--size:50vw]">{@render rotatingImage()}</div>
 				</div>
 			{/if}
 		</div>
