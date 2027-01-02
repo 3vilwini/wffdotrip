@@ -101,7 +101,7 @@
 						{resident.question?.EN}
 					</h2>
 					{#if images.length}
-						<DraggableBox class="pointer-events-auto absolute inset-0 m-auto hidden size-fit border [--size:9vw] hover:[--size:22vw] sm:block">
+						<DraggableBox class="pointer-events-auto absolute inset-0 m-auto hidden size-fit border transition-[top] [--size:9vw] hover:top-40 hover:[--size:min(44vw,70dvh)] sm:block">
 							{@render rotatingImage()}
 						</DraggableBox>
 					{/if}
