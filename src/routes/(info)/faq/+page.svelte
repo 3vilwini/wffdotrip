@@ -7,7 +7,9 @@
 	let { data } = $props();
 
 	let faqPage = $derived(data.faqPage);
-	let numFaqQuestions = $derived(faqPage.col2Questions.length + faqPage.col3Questions.length);
+
+	const flowers = 'abfegd';
+	const starsAndLeaves = 'hXjhWq';
 
 	const textOf = (block) => block.children?.map((child) => child.text).join('') ?? '';
 
@@ -43,18 +45,18 @@
 	});
 </script>
 
-{#snippet heading(text: string)}
+{#snippet heading(text: string, icon = '♡')}
 	<h2 class="flex h-8 items-center overflow-hidden border-b whitespace-nowrap has-[+:hover]:bg-lightgrey">
-		<Marquee title={text}></Marquee>
+		<Marquee title={text} {icon}></Marquee>
 	</h2>
 {/snippet}
 
-{#snippet questions(list, firstIcon, serif = false)}
+{#snippet questions(list, icons, first = 0, serif = false)}
 	<div>
 		{#each list as qa, idx}
 			<div class="mb-8">
 				<h3 class="mb-4">
-					<FlowerHeading icon={firstIcon + idx} {serif}
+					<FlowerHeading icon={icons[(first + idx) % icons.length]} {serif}
 						>{qa.question[siteState.language]}</FlowerHeading
 					>
 				</h3>
@@ -85,18 +87,19 @@
 	<div class="min-w-0 xl:col-span-2">
 		{@render heading(navMenuItems.aboutTheProject[siteState.language])}
 		<div class="grid gap-x-8 p-3 pt-6 sm:p-6 md:grid-cols-2 lg:pl-10">
-			{@render questions(faqPage.col2Questions, 0)}
-			{@render questions(faqPage.col3Questions, faqPage.col2Questions.length)}
+			{@render questions(faqPage.col2Questions, flowers)}
+			{@render questions(faqPage.col3Questions, flowers, faqPage.col2Questions.length)}
 		</div>
 	</div>
 	<div id="submissions-faq" class="min-w-0 max-xl:border-t max-sm:scroll-mt-16 xl:border-l">
-		{@render heading(navMenuItems.privacy[siteState.language])}
+		{@render heading(navMenuItems.privacy[siteState.language], '☆')}
 		<div class="p-3 pt-6 sm:p-6 lg:max-xl:pl-10">
 			<div class="grid gap-x-8 md:max-xl:grid-cols-2">
-				{@render questions(faqPage.submissionsCol2Questions, numFaqQuestions, true)}
+				{@render questions(faqPage.submissionsCol2Questions, starsAndLeaves, 0, true)}
 				{@render questions(
 					faqPage.submissionsCol3Questions,
-					numFaqQuestions + faqPage.submissionsCol2Questions.length,
+					starsAndLeaves,
+					faqPage.submissionsCol2Questions.length,
 					true
 				)}
 			</div>

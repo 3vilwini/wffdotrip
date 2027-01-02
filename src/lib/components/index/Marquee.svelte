@@ -3,7 +3,7 @@
 	import { siteState } from '$lib/states.svelte';
 	import { page } from '$app/state';
 
-	let { title = '' } = $props();
+	let { title = '', icon = '♡' } = $props();
 
 	let repeats = $derived(title ? Math.ceil(480 / (title.length + 3)) : 8);
 	let beta = $derived(miscLabels.currentlyInBeta[siteState.language]);
@@ -20,7 +20,7 @@
 <div class="marquee flex h-full w-max shrink-0 items-center" class:still={title} aria-hidden="true">
 	{#each { length: repeats * 2 } as _, i (i)}
 		{#if title}
-			<span class="pr-2 font-mono text-xs">{title} ♡</span>
+			<span class="pr-2 font-mono text-xs">{title} {icon}</span>
 		{:else}
 			<span class="pr-1 text-[17.25px] leading-tight tracking-[-0.01em]"
 				>{phrase.slice(0, split)}<span class="font-serif text-lg leading-tight tracking-[-0.01em]"
