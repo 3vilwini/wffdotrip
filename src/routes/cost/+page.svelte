@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { siteState } from '$lib/states.svelte';
 	import BlockContent from '$lib/components/blockContent/BlockContent.svelte';
+	import Marquee from '$lib/components/index/Marquee.svelte';
 	import MobileIndexHeader from '$lib/components/index/MobileIndexHeader.svelte';
 	import { costColumns } from '$lib/content/misc.js';
 	import { fly } from 'svelte/transition';
@@ -59,12 +60,16 @@
 
 {#snippet heading(index)}
 	<h2
-		class="flex h-8 items-center justify-center border-b font-mono text-xs max-sm:sticky max-sm:top-16 max-sm:z-1 {reached ===
+		class="flex h-8 items-center overflow-hidden border-b font-mono text-xs whitespace-nowrap max-sm:sticky max-sm:top-16 max-sm:z-1 sm:justify-center {reached ===
 		index
 			? 'max-sm:bg-lightgrey'
 			: 'max-sm:bg-white'}"
 	>
-		{costColumns[index][siteState.language]}
+		<div class="contents sm:hidden">
+			<Marquee title={costColumns[index][siteState.language]} isActive={reached === index}
+			></Marquee>
+		</div>
+		<span class="max-sm:hidden">{costColumns[index][siteState.language]}</span>
 	</h2>
 {/snippet}
 

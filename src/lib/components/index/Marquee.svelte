@@ -3,7 +3,7 @@
 	import { siteState } from '$lib/states.svelte';
 	import { page } from '$app/state';
 
-	let { title = '', icon = '♡' } = $props();
+	let { title = '', icon = '♡', isActive = false } = $props();
 
 	let repeats = $derived(title ? Math.ceil(480 / (title.length + 3)) : 8);
 	let beta = $derived(miscLabels.currentlyInBeta[siteState.language]);
@@ -17,7 +17,12 @@
 </script>
 
 <span class="sr-only">{label}</span>
-<div class="marquee flex h-full w-max shrink-0 items-center" class:still={title} aria-hidden="true">
+<div
+	class="marquee flex h-full w-max shrink-0 items-center"
+	class:still={title}
+	class:active={isActive}
+	aria-hidden="true"
+>
 	{#each { length: repeats * 2 } as _, i (i)}
 		{#if title}
 			<span class="pr-2 font-mono text-xs">{title} {icon}</span>
@@ -41,8 +46,16 @@
 		animation-play-state: paused;
 	}
 
-	:global(h2:has(+ :hover)) .still {
-		animation-play-state: running;
+	@media (width >= 40rem) {
+		:global(h2:has(+ :hover)) .still {
+			animation-play-state: running;
+		}
+	}
+
+	@media (width < 40rem) {
+		.still.active {
+			animation-play-state: running;
+		}
 	}
 
 	@keyframes marquee {

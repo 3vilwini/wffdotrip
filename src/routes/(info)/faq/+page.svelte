@@ -66,7 +66,8 @@
 			? 'max-sm:bg-lightgrey'
 			: 'max-sm:bg-white'}"
 	>
-		<Marquee title={navMenuItems[key][siteState.language]} {icon}></Marquee>
+		<Marquee title={navMenuItems[key][siteState.language]} {icon} isActive={reached === key}
+		></Marquee>
 	</h2>
 {/snippet}
 
