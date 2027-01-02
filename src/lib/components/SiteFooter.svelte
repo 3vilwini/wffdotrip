@@ -3,7 +3,6 @@
 	import ThemeToggle from './ThemeToggle.svelte';
 	import { navMenuItems } from '$lib/content/misc';
 	import { siteState } from '$lib/states.svelte';
-	import { page } from '$app/state';
 	import { resolve } from '$app/paths';
 </script>
 
@@ -13,13 +12,11 @@
 	<div class="flex basis-1/3 items-center">
 		<LanguageToggle></LanguageToggle>
 	</div>
-	{#if page.url.pathname !== '/cost'}
-		<div class="flex grow basis-1/3 justify-center">
-			<a href={resolve('/cost')} class="self-center font-mono text-xs whitespace-nowrap"
-				>{navMenuItems.cost[siteState.language]}</a
-			>
-		</div>
-	{/if}
+	<div class="flex grow basis-1/3 justify-center">
+		<a href={resolve('/cost')} class="self-center font-mono text-xs whitespace-nowrap"
+			>{navMenuItems.cost[siteState.language]}</a
+		>
+	</div>
 	<div class="flex basis-1/3 items-center justify-end">
 		<ThemeToggle></ThemeToggle>
 	</div>

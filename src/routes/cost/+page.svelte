@@ -2,6 +2,7 @@
 	import { siteState } from '$lib/states.svelte';
 	import BlockContent from '$lib/components/blockContent/BlockContent.svelte';
 	import Marquee from '$lib/components/index/Marquee.svelte';
+	import LogoBar from '$lib/components/index/LogoBar.svelte';
 	import MobileIndexHeader from '$lib/components/index/MobileIndexHeader.svelte';
 	import { costColumns } from '$lib/content/misc.js';
 	import { fly } from 'svelte/transition';
@@ -97,11 +98,13 @@
 	</div>
 {/snippet}
 
-<div in:fly={{ y: '100%', duration: 150 }}>
-	<div class="sticky top-0 z-10 bg-white">
+<LogoBar></LogoBar>
+
+<div in:fly={{ y: '100%', duration: 150 }} class="sm:pl-14">
+	<div class="sticky top-0 z-10 bg-white sm:hidden">
 		<MobileIndexHeader></MobileIndexHeader>
 	</div>
-	<div class="grid sm:max-lg:border-b lg:min-h-[calc(100dvh-7.5rem)] lg:grid-cols-4">
+	<div class="grid sm:max-lg:border-b lg:min-h-[calc(100dvh-3.5rem)] lg:grid-cols-4">
 		<div bind:this={columns[0]} class="flex min-w-0 flex-col lg:col-span-2">
 			{@render heading(0, '♡')}
 			<div class="grow">
