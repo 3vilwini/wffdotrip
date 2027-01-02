@@ -85,6 +85,7 @@
 	let scrolled = $state(0);
 	let questionLength = $state(0);
 	let isQuestionLeft = $derived(scrolled >= questionLength);
+	let bannerDrop = $derived(questionLength ? Math.min(scrolled / questionLength, 1) : 0);
 
 	let questionWords = $derived(data.resident?.question?.EN?.trim().split(/\s+/) ?? []);
 	let activeWord = $state(0);
@@ -123,7 +124,11 @@
 {#if data.resident?.question?.EN}
 	<p
 		lang="en"
-		class="absolute inset-x-0 top-0 z-20 hidden h-svh items-center overflow-x-clip bg-black px-3 text-center text-[9.6vw] leading-[0.9] font-bold tracking-tighter text-balance text-lightgrey max-sm:in-[.question]:flex"
+		style:translate="0 {bannerDrop * 100}lvh"
+		class="fixed inset-x-0 top-0 z-20 hidden h-lvh items-center overflow-x-clip bg-black px-3 pb-[calc(100lvh-100svh)] text-center text-[9.6vw] leading-[0.9] font-bold tracking-tighter text-balance text-lightgrey max-sm:in-[.question]:flex {bannerDrop ===
+		1
+			? 'invisible'
+			: ''}"
 	>
 		<span class="w-full">
 			{#each questionWords as word, idx}
