@@ -50,13 +50,13 @@ export const navMenuItems = {
 
 export const costSummary = {
 	[Language.EN]: (fees: number, yearly: number) =>
-		`This website costs ${fees}€, ${yearly}€ a year in recurring fees, and the labour of paid workers and volunteers.`,
+		`This website cost ${fees}€ to set up and costs ${yearly}€ a year to keep online. It is maintained on a voluntary basis by the platform’s partners: worker-led collectives who also take on its contextual adaptation, translation, entry validation and co-financing.`,
 	[Language.FR]: (fees: number, yearly: number) =>
-		`Cette plateforme coûte ${fees}€, ${yearly}€ par an de frais récurrents, et le travail de personnes rémunérées et bénévoles.`,
+		`La création de cette plateforme a coûté ${fees}€ et son maintien en ligne coûte ${yearly}€ par an. Elle est entretenue bénévolement par ses partenaires : des collectifs de travailleur·euses qui en assurent aussi l’adaptation contextuelle, la traduction, la validation des entrées et le cofinancement.`,
 	[Language.IT]: (fees: number, yearly: number) =>
-		`Questo sito web costa ${fees}€, ${yearly}€ all’anno di spese ricorrenti e il lavoro di persone retribuite e volontarie.`,
+		`Realizzare questo sito web è costato ${fees}€ e mantenerlo online costa ${yearly}€ all’anno. La manutenzione è svolta su base volontaria dai partner della piattaforma: collettivi autogestiti di lavoratorə che si fanno carico anche dell’adattamento contestuale, della traduzione, della validazione degli invii e del cofinanziamento.`,
 	[Language.NL]: (fees: number, yearly: number) =>
-		`Deze website kost ${fees}€, ${yearly}€ per jaar aan terugkerende kosten, en de arbeid van betaalde werkers en vrijwilligers.`
+		`Het opzetten van deze website kostte ${fees}€ en het online houden kost ${yearly}€ per jaar. De site wordt op vrijwillige basis onderhouden door de partners van het platform: collectieven van en door werkers die ook de contextuele aanpassing, vertaling, verificatie van inzendingen en medefinanciering op zich nemen.`
 };
 
 export const costColumns = [

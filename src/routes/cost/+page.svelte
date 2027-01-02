@@ -49,6 +49,7 @@
 	let pays = $derived(
 		data.costPage.sectionOne
 			.flatMap((section) => linesOf(section.description.EN))
+			.filter((line) => !line.startsWith('Residency'))
 			.map((line) => line.split('→').at(-1).trim())
 	);
 	const totalOf = (pattern) =>
@@ -150,9 +151,6 @@
 		>
 			{@render heading(2, '☆')}
 			<div class="grid grow content-start gap-3 p-4 sm:max-lg:grid-cols-2 lg:px-3">
-				<div class="mb-1 font-mono text-xs sm:max-lg:col-span-2">
-					<BlockContent value={data.costPage.sectionTwo[siteState.language]}></BlockContent>
-				</div>
 				{#each partners as item, idx}
 					{@const [name, ...about] = withoutBlankEnd(item.description[siteState.language])}
 					{@const [icon, ...country] = item.title[siteState.language].split(' ')}
