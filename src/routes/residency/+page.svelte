@@ -69,18 +69,6 @@
 <div
 	class="relative isolate flex flex-col gap-8 overflow-x-clip p-3 pt-12 sm:p-6 sm:pt-12 sm:pl-20 md:pb-0 lg:pr-20"
 >
-	{#if images.length}
-		<DraggableBox class="absolute top-6 right-6 z-2 hidden w-[9vw] border sm:block lg:right-20">
-			{#each images as image, idx (image._key)}
-				<img
-					src={getThumbnailImg(image)}
-					alt={image.alt ?? ''}
-					draggable="false"
-					class="w-full {idx === activeImage ? '' : 'hidden'}"
-				/>
-			{/each}
-		</DraggableBox>
-	{/if}
 	<div
 		class="relative flex flex-col gap-8 md:min-h-[calc(100dvh-6.5rem)] md:gap-4"
 	>
@@ -88,9 +76,23 @@
 			<div class="pointer-events-none relative z-1 text-center">
 				<h1 class="sr-only">{resident.name}</h1>
 				<p lang="en" class="mb-3 font-serif text-xl">{resident.intro?.EN}</p>
-				<h2 lang="en" class="text-[12.5vw] leading-[0.9] font-bold tracking-tighter text-balance sm:text-[9.5vw] lg:text-[6.8vw]">
-					{resident.question?.EN}
-				</h2>
+				<div class="relative">
+					<h2 lang="en" class="text-[12.5vw] leading-[0.9] font-bold tracking-tighter text-balance sm:text-[9.5vw] lg:text-[6.8vw]">
+						{resident.question?.EN}
+					</h2>
+					{#if images.length}
+						<DraggableBox class="pointer-events-auto absolute inset-0 m-auto hidden h-fit w-[9vw] border sm:block">
+							{#each images as image, idx (image._key)}
+								<img
+									src={getThumbnailImg(image)}
+									alt={image.alt ?? ''}
+									draggable="false"
+									class="w-full {idx === activeImage ? '' : 'hidden'}"
+								/>
+							{/each}
+						</DraggableBox>
+					{/if}
+				</div>
 			</div>
 			<div class="relative mt-6 h-[65vw] sm:hidden" data-bounds>
 				{#each images.slice(0, 3) as image, index (image._key)}
