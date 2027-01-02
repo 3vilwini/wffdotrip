@@ -53,7 +53,14 @@
 
 .pink img[src*='logo'],
 .question img[src*='logo'] {
-	filter: url(#pink-logo);
+	background: url('../lib/assets/logo-pink.png') 0 0 / 100% 100%;
+	object-fit: none;
+	object-position: -9999px;
+}
+
+.pink img[src*='logo2'],
+.question img[src*='logo2'] {
+	background-image: url('../lib/assets/logo2-pink.png');
 }
 
 html,
