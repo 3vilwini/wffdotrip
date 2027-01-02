@@ -90,7 +90,7 @@
 </div>
 
 <div
-	class="grid gap-8 border-b p-3 pb-8 text-lg sm:p-6 md:grid-cols-2 lg:pl-10 [&_em]:not-italic [&_p]:leading-tight [&_strong]:font-normal"
+	class="grid gap-8 border-b p-3 pb-8 text-lg sm:p-6 md:grid-cols-2 [&_em]:not-italic [&_p]:leading-tight [&_strong]:font-normal"
 >
 	<div class="font-sans [&_em]:font-serif">
 		<BlockContent value={intro.index}></BlockContent>
@@ -103,7 +103,7 @@
 <div class="grid xl:grid-cols-3">
 	<div bind:this={projectSection} class="min-w-0 xl:col-span-2">
 		{@render heading('aboutTheProject')}
-		<div class="grid gap-x-8 p-3 pt-6 sm:p-6 md:grid-cols-2 lg:pl-10">
+		<div class="grid gap-x-8 p-3 pt-6 sm:p-6 md:grid-cols-2">
 			{@render questions(faqPage.col2Questions, flowers)}
 			{@render questions(faqPage.col3Questions, flowers, faqPage.col2Questions.length)}
 		</div>
@@ -114,7 +114,7 @@
 		class="min-w-0 max-xl:border-t max-sm:scroll-mt-16 xl:border-l"
 	>
 		{@render heading('privacy', '꩜')}
-		<div class="p-3 pt-6 sm:p-6 lg:max-xl:pl-10">
+		<div class="p-3 pt-6 sm:p-6">
 			<div class="grid gap-x-8 md:max-xl:grid-cols-2">
 				{@render questions(faqPage.submissionsCol2Questions, starsAndLeaves, 0, true)}
 				{@render questions(

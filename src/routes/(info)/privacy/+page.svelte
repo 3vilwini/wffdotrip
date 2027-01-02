@@ -37,7 +37,7 @@
 	</div>
 {/snippet}
 
-<div class="p-3 pt-6 sm:p-6 lg:pl-10">
+<div class="p-3 pt-6 sm:p-6">
 	<h1 class="sr-only">{data.faqPage.privacyPolicyHeader[siteState.language]}</h1>
 	<div class="grid gap-x-8 gap-y-8 md:grid-cols-2">
 		{@render policy(data.faqPage.privacyPolicyCol2[siteState.language])}
