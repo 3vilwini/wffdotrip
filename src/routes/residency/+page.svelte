@@ -17,11 +17,9 @@
 	let inlineImages = $derived([...images, ...images.slice(0, 4)]);
 	let gap = $derived(words.length / (inlineImages.length + 1));
 
-	let bio = $derived(
-		(resident.text?.[siteState.language] ?? resident.text?.EN)?.filter(
-			(block) => !block.markDefs?.length
-		)
-	);
+	const translated = (field) => field?.[siteState.language] ?? field?.EN;
+
+	let bio = $derived(translated(resident.text)?.filter((block) => !block.markDefs?.length));
 	let links = $derived(
 		(resident.text?.EN ?? [])
 			.filter((block) => block.markDefs?.length)
@@ -136,7 +134,6 @@
 			</div>
 			{#if resident.formQuestions?.length}
 				<div
-					lang="en"
 					class="max-w-md max-sm:order-first xl:col-span-2 xl:col-start-1 xl:row-start-1 xl:max-w-none xl:p-4"
 				>
 					<div class="grid gap-3 xl:grid-cols-2 xl:h-full xl:grid-rows-[auto_1fr]">
@@ -144,12 +141,12 @@
 							<DraggableBox
 								class="pointer-events-auto border border-dashed bg-purple/50 p-4 hover:bg-transparent xl:first:row-span-2"
 							>
-								<p class="mb-2">{question?.EN}</p>
+								<p class="mb-2">{translated(question)}</p>
 								<ul class="flex gap-x-4 gap-y-1 {options?.length > 2 ? 'flex-col' : ''}">
 									{#each options ?? [] as option (option._key)}
 										<li class="flex items-start gap-2">
 											<span aria-hidden="true" class="mt-0.5 size-2.5 shrink-0 border"></span>
-											{option.EN}
+											{translated(option)}
 										</li>
 									{/each}
 								</ul>
