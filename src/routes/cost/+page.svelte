@@ -58,7 +58,7 @@
 
 <svelte:window onscroll={updateReached} onresize={updateReached} />
 
-{#snippet heading(index)}
+{#snippet heading(index, icon)}
 	<h2
 		class="flex h-8 items-center overflow-hidden border-b font-mono text-xs whitespace-nowrap max-sm:sticky max-sm:top-16 max-sm:z-1 sm:justify-center {reached ===
 		index
@@ -66,7 +66,7 @@
 			: 'max-sm:bg-white'}"
 	>
 		<div class="contents sm:hidden">
-			<Marquee title={costColumns[index][siteState.language]} isActive={reached === index}
+			<Marquee title={costColumns[index][siteState.language]} {icon} isActive={reached === index}
 			></Marquee>
 		</div>
 		<span class="max-sm:hidden">{costColumns[index][siteState.language]}</span>
@@ -105,13 +105,13 @@
 	</div>
 	<div class="grid max-lg:border-b lg:min-h-[calc(100dvh-7.5rem)] lg:grid-cols-4">
 		<div bind:this={columns[0]} class="min-w-0 lg:col-span-2">
-			{@render heading(0)}
+			{@render heading(0, '♡')}
 			{#each workers as worker}
 				{@render line(worker, 'border-b px-4 py-2.5 lg:px-3')}
 			{/each}
 		</div>
 		<div bind:this={columns[1]} class="min-w-0 lg:border-l">
-			{@render heading(1)}
+			{@render heading(1, '꩜')}
 			{#each tools as section}
 				<div class="border-b p-4 lg:px-3">
 					<div class="mb-2 font-mono text-xs">{section.title[siteState.language]}</div>
@@ -122,7 +122,7 @@
 			{/each}
 		</div>
 		<div bind:this={columns[2]} class="min-w-0 lg:border-l">
-			{@render heading(2)}
+			{@render heading(2, '☆')}
 			<div class="grid gap-3 p-4 sm:max-lg:grid-cols-2 lg:px-3">
 				<div class="mb-1 font-mono text-xs sm:max-lg:col-span-2">
 					<BlockContent value={data.costPage.sectionTwo[siteState.language]}></BlockContent>
