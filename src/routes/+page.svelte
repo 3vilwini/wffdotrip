@@ -121,29 +121,29 @@
 
 <svelte:window {onscroll} />
 
-{#if data.resident?.question?.EN}
-	<p
-		lang="en"
-		style:translate="0 {bannerDrop * 100}%"
-		class="question-banner fixed inset-x-0 top-26 z-20 hidden h-[calc(100lvh-6.5rem)] will-change-transform items-center overflow-x-clip bg-black px-3 pb-[calc(100lvh-100svh)] text-center text-[9.6vw] leading-[0.9] font-bold tracking-tighter text-balance text-lightgrey max-sm:in-[.question]:flex {bannerDrop ===
-		1
-			? 'invisible'
-			: ''}"
-	>
-		<span class="w-full">
-			{#each questionWords as word, idx}
-				<span
-					data-word={word}
-					class="relative inline-block {idx === activeWord
-						? 'text-transparent after:absolute after:-inset-x-4 after:top-0 after:font-serif after:text-[1.15em] after:leading-[0.71] after:font-normal after:tracking-tight after:whitespace-nowrap after:text-purple after:content-[attr(data-word)]'
-						: ''}">{word}</span
-				>{' '}
-			{/each}
-		</span>
-	</p>
-{/if}
-
 <div class="max-sm:sticky max-sm:top-0 max-sm:min-h-dvh">
+	{#if data.resident?.question?.EN}
+		<p
+			lang="en"
+			style:translate="0 {bannerDrop * 100}%"
+			class="question-banner fixed inset-x-0 top-26 z-6 hidden h-[calc(100lvh-6.5rem)] will-change-transform items-center overflow-x-clip bg-black px-3 pb-[calc(100lvh-100svh)] text-center text-[9.6vw] leading-[0.9] font-bold tracking-tighter text-balance text-lightgrey max-sm:in-[.question]:flex {bannerDrop ===
+			1
+				? 'invisible'
+				: ''}"
+		>
+			<span class="w-full">
+				{#each questionWords as word, idx}
+					<span
+						data-word={word}
+						class="relative inline-block {idx === activeWord
+							? 'text-transparent after:absolute after:-inset-x-4 after:top-0 after:font-serif after:text-[1.15em] after:leading-[0.71] after:font-normal after:tracking-tight after:whitespace-nowrap after:text-purple after:content-[attr(data-word)]'
+							: ''}">{word}</span
+					>{' '}
+				{/each}
+			</span>
+		</p>
+	{/if}
+
 	<div class="sticky -top-10 z-10 bg-white sm:hidden">
 		<MobileIndexHeader {logoCollapse}></MobileIndexHeader>
 	</div>
