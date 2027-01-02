@@ -39,7 +39,7 @@
 	});
 
 	const addRow = (row) => {
-		isBannerDismissed = true;
+		dismissBanner();
 		selectedRowMobile = row;
 		if (selectedRows.length < 10) {
 			if (selectedRows.find((r) => r.id === row.id)) {
@@ -62,6 +62,7 @@
 	};
 
 	onMount(() => {
+		canHoldPage = CSS.supports('animation-timeline', 'scroll()');
 		onscroll();
 		for (let country of Object.keys(countryOptions)) {
 			numRowsPerCountry[country] = data.rows.results.filter((row) => {
@@ -85,6 +86,8 @@
 	let scrolled = $state(0);
 	let bannerHeight = $state(0);
 	let bannerDrop = $derived(bannerHeight ? Math.min(scrolled / (bannerHeight - 104), 1) : 0);
+	let canHoldPage = $state(false);
+	let holdLength = $derived(canHoldPage && bannerHeight ? bannerHeight - 104 : 0);
 	let isBannerDismissed = $state(false);
 	let isBannerGone = $derived(isBannerDismissed || bannerDrop === 1);
 
@@ -103,24 +106,31 @@
 		}, 500);
 		return () => clearInterval(timer);
 	});
-	let logoCollapse = $derived(Math.min(scrolled / 40, 1));
+	let logoCollapse = $derived(Math.min(Math.max(0, scrolled - holdLength) / 40, 1));
 	let headerHeight = $derived(104 - 40 * logoCollapse);
 	const onscroll = () => {
 		scrolled = Math.max(0, window.scrollY);
-		if (!scrolled) isBannerDismissed = false;
+		if (!scrolled || scrolled < holdLength) isBannerDismissed = false;
+	};
+
+	const dismissBanner = () => {
+		isBannerDismissed = true;
+		if (scrolled < holdLength) window.scrollTo(0, holdLength);
 	};
 
 	const backToListStart = async () => {
-		isBannerDismissed = true;
+		dismissBanner();
 		await tick();
-		if (listStart.getBoundingClientRect().top < 0) listStart.scrollIntoView();
+		const start = listStart.offsetTop + holdLength;
+		if (window.scrollY > start) window.scrollTo(0, start - 64);
 	};
 </script>
 
 <svelte:window {onscroll} />
 
 <div
-	class="max-sm:relative max-sm:min-h-dvh max-sm:overflow-clip max-sm:in-[.question]:min-h-[calc(200lvh-6.5rem)]"
+	class:with-question={data.resident?.question?.EN}
+	class="max-sm:relative max-sm:pb-(--question-length) max-sm:min-h-dvh max-sm:overflow-clip max-sm:in-[.question]:min-h-[calc(200lvh-6.5rem)]"
 >
 	{#if data.resident?.question?.EN}
 		<p
@@ -144,31 +154,31 @@
 		</p>
 	{/if}
 
-	<div class="sticky -top-10 z-10 bg-white sm:hidden">
+	<div class="held sticky top-[calc(-2.5rem-var(--question-length,0px))] z-10 bg-white sm:hidden">
 		<MobileIndexHeader {logoCollapse}></MobileIndexHeader>
 	</div>
 
-	<div class="border-b p-4 font-mono text-xs leading-[1.3] sm:hidden">
+	<div class="held border-b p-4 font-mono text-xs leading-[1.3] sm:hidden">
 		<a href="/faq">
 			<BlockContent value={data.indexPage.siteDescription[siteState.language]}></BlockContent>
 		</a>
 	</div>
 
-	<div bind:this={listStart} class="scroll-mt-16 sm:hidden"></div>
-	<div class="sticky top-16 z-4 bg-white sm:hidden">
+	<div bind:this={listStart} class="sm:hidden"></div>
+	<div class="held sticky top-[calc(4rem-var(--question-length,0px))] z-4 bg-white sm:hidden">
 		<MobileResidentBanner></MobileResidentBanner>
 		<MobileCountryButtons {countries} onclick={(country) => filterPanel.toggleCountry(country)}
 		></MobileCountryButtons>
 		<MobileFilterButton
 			isOpen={showMobileFilterPanel}
 			onclick={() => {
-				isBannerDismissed = true;
+				dismissBanner();
 				showMobileFilterPanel = !showMobileFilterPanel;
 			}}
 		></MobileFilterButton>
 	</div>
 
-	<div class="sm:hidden">
+	<div class="held sm:hidden">
 		<FilteredResults></FilteredResults>
 	</div>
 
@@ -190,7 +200,7 @@
 		</div>
 	</div>
 
-	<div class="relative w-full sm:flex sm:flex-row">
+	<div class="held relative w-full sm:flex sm:flex-row">
 		<div class="z-10 hidden bg-white sm:block">
 			<IndexSidebar indexPage={data.indexPage} {numRowsPerCountry}></IndexSidebar>
 		</div>
@@ -245,6 +255,27 @@
 			animation: banner-drop linear both;
 			animation-timeline: scroll(root);
 			animation-range: 0 calc(100lvh - 6.5rem);
+		}
+
+		@media (width < 40rem) {
+			:global(.question) .with-question {
+				--question-length: calc(100lvh - 6.5rem);
+			}
+
+			:global(.question) .with-question .held {
+				animation: hold linear both;
+				animation-timeline: scroll(root);
+				animation-range: 0 calc(100lvh - 6.5rem);
+			}
+		}
+	}
+
+	@keyframes hold {
+		from {
+			translate: 0 0;
+		}
+		to {
+			translate: 0 calc(100lvh - 6.5rem);
 		}
 	}
 

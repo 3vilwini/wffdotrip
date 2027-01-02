@@ -33,7 +33,7 @@
 		? ''
 		: 'border-transparent'}"
 >
-	<div class="sticky top-0 flex h-16 items-center justify-between px-3">
+	<div class="sticky top-[calc(-1*var(--question-length,0px))] flex h-16 items-center justify-between px-3">
 		<a href={resolve('/')} class="relative">
 			<img src={logo2} class="w-44 max-sm:[clip-path:inset(0_30%_0_0)] sm:w-38" />
 			<div class="absolute inset-y-0 left-[70%] w-16 overflow-clip sm:hidden">
