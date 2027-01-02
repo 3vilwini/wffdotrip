@@ -40,11 +40,18 @@
 		});
 	};
 
+	const nameOf = (item) => item.who ?? item.work ?? linesOf(item.description[siteState.language])[0];
+	const byName = (a, b) => nameOf(a).localeCompare(nameOf(b));
+
 	const isTool = (section) => ['Infrastructure', 'Fonts'].includes(section.title.EN);
 	let tools = $derived(data.costPage.sectionOne.filter(isTool));
 	let workers = $derived(
-		data.costPage.sectionOne.filter((section) => !isTool(section)).flatMap(toItems)
+		data.costPage.sectionOne
+			.filter((section) => !isTool(section))
+			.flatMap(toItems)
+			.toSorted(byName)
 	);
+	let partners = $derived(data.costPage.sectionThree.toSorted(byName));
 
 	const columns = [];
 	let reached = $state(-1);
@@ -119,7 +126,7 @@
 			{#each tools as section}
 				<div class="border-b p-4 lg:px-3">
 					<div class="mb-2 font-mono text-xs">{section.title[siteState.language]}</div>
-					{#each toItems(section) as tool}
+					{#each toItems(section).toSorted(byName) as tool}
 						{@render line(tool, 'py-0.5')}
 					{/each}
 				</div>
@@ -131,7 +138,7 @@
 				<div class="mb-1 font-mono text-xs sm:max-lg:col-span-2">
 					<BlockContent value={data.costPage.sectionTwo[siteState.language]}></BlockContent>
 				</div>
-				{#each data.costPage.sectionThree as item, idx}
+				{#each partners as item, idx}
 					{@const [name, ...about] = withoutBlankEnd(item.description[siteState.language])}
 					{@const [icon, ...country] = item.title[siteState.language].split(' ')}
 					<div
