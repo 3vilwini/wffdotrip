@@ -20,7 +20,13 @@
 	<div class="flex flex-col gap-4">
 		{#each toSections(blocks) as section}
 			{#if section.title}
-				<h2 class="mt-4 font-sans text-xl leading-[1.2] first:mt-0">{section.title}</h2>
+				<h2
+					class="mt-4 text-xl leading-[1.2] first:mt-0 {/^\d+\.\d/.test(section.title)
+						? 'font-serif'
+						: 'font-sans'}"
+				>
+					{section.title}
+				</h2>
 			{/if}
 			{#if section.blocks.length}
 				<div>
