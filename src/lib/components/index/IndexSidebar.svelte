@@ -6,9 +6,8 @@
 	import BlockContent from '../blockContent/BlockContent.svelte';
 	import DoubleArrowButton from './DoubleArrowButton.svelte';
 	import SubmitEntryButton from './SubmitEntryButton.svelte';
-	let { indexPage, numRowsPerCountry } = $props();
+	let { indexPage, numRowsPerCountry, collapsed = false } = $props();
 
-	let collapsed = $state(false);
 	let innerContainerW = $state(0);
 </script>
 
@@ -25,10 +24,13 @@
 		>
 			<div class="flex min-h-0 grow flex-col gap-4 overflow-auto {collapsed ? '' : 'p-6 pt-4'}">
 				{#if collapsed}
-					<img
-						src={logo2}
-						class="absolute top-3 left-12.25 w-40 min-w-40 shrink-0 grow-0 origin-top-left rotate-90"
-					/>
+					<a href="/">
+						<img
+							src={logo2}
+							alt="WORKFORFREE.RIP"
+							class="absolute top-3 left-12.25 w-40 min-w-40 origin-top-left rotate-90"
+						/>
+					</a>
 				{:else}
 					<a href="/"><img src={logo} class="w-60" /></a>
 					<div>

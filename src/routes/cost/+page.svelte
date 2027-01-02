@@ -3,7 +3,7 @@
 	import BlockContent from '$lib/components/blockContent/BlockContent.svelte';
 	import Marquee from '$lib/components/index/Marquee.svelte';
 	import CurrentResidentBanner from '$lib/components/index/CurrentResidentBanner.svelte';
-	import LogoBar from '$lib/components/index/LogoBar.svelte';
+	import IndexSidebar from '$lib/components/index/IndexSidebar.svelte';
 	import MobileIndexHeader from '$lib/components/index/MobileIndexHeader.svelte';
 	import { costColumns, costSummary } from '$lib/content/misc.js';
 	import { fly } from 'svelte/transition';
@@ -108,83 +108,91 @@
 	</div>
 {/snippet}
 
-<LogoBar></LogoBar>
-
 <div class="hidden lg:block">
 	<CurrentResidentBanner></CurrentResidentBanner>
 </div>
 
-<div in:fly={{ y: '100%', duration: 150 }} class="sm:pl-14 lg:pr-14 lg:flex lg:min-h-[calc(100dvh-3.5rem)] lg:flex-col">
-	<div class="sticky top-0 z-10 bg-white sm:hidden">
-		<MobileIndexHeader></MobileIndexHeader>
+<div class="flex">
+	<div class="z-10 hidden bg-white sm:block">
+		<IndexSidebar
+			collapsed
+			indexPage={data.indexPage}
+			numRowsPerCountry={data.numRowsPerCountry}
+		></IndexSidebar>
 	</div>
-	<p class="border-b px-3 py-6 font-serif text-[20.5px] leading-tight tracking-[-0.01em] sm:px-6 lg:px-8">
-		{#each costSummary[siteState.language](fees, yearly).split(/(\d+€|WORKFORFREE\.RIP)/) as part, idx}
-			{#if idx % 2}<span class="font-sans text-lg leading-none">{part}</span>{:else}{part}{/if}
-		{/each}
-	</p>
-	<div class="grid sm:max-lg:border-b lg:grow lg:grid-cols-3 lg:grid-rows-[auto_1fr]">
-		<div bind:this={columns[0]} class="flex min-w-0 flex-col lg:col-span-2">
-			{@render heading(0, '♡')}
-			<div class="grow">
-				{#each workers as worker, idx}
-					{@render line(worker, 'border-b py-2.5 sm:px-6 lg:px-8', idx % 2 === 0)}
-				{/each}
-			</div>
+
+	<div in:fly={{ y: '100%', duration: 150 }} class="w-0 grow lg:pr-14 lg:flex lg:min-h-[calc(100dvh-3.5rem)] lg:flex-col">
+		<div class="sticky top-0 z-10 bg-white sm:hidden">
+			<MobileIndexHeader></MobileIndexHeader>
 		</div>
-		<div
-			bind:this={columns[1]}
-			class="flex min-w-0 flex-col max-sm:min-h-[calc(100dvh-4rem)] lg:col-span-2"
-		>
-			{@render heading(1, '꩜')}
-			<div class="grow sm:grid sm:grid-cols-2 sm:max-lg:border-b">
-				{#each tools as section}
-					<div class="sm:px-6 lg:px-8 sm:py-4 sm:not-first:border-l">
-						<div class="mb-2 font-mono text-xs max-sm:hidden">{section.title[siteState.language]}</div>
-						{#each toItems(section).toSorted(byName) as tool}
-							{@render line(tool, 'py-0.5')}
-						{/each}
-					</div>
-				{/each}
+		<p class="border-b px-3 py-6 font-serif text-[20.5px] leading-tight tracking-[-0.01em] sm:px-8">
+			{#each costSummary[siteState.language](fees, yearly).split(/(\d+€|WORKFORFREE\.RIP)/) as part, idx}
+				{#if idx % 2}<span class="font-sans text-lg leading-none">{part}</span>{:else}{part}{/if}
+			{/each}
+		</p>
+		<div class="grid sm:max-lg:border-b lg:grow lg:grid-cols-3 lg:grid-rows-[auto_1fr]">
+			<div bind:this={columns[0]} class="flex min-w-0 flex-col lg:col-span-2">
+				{@render heading(0, '♡')}
+				<div class="grow">
+					{#each workers as worker, idx}
+						{@render line(worker, 'border-b py-2.5 sm:px-8', idx % 2 === 0)}
+					{/each}
+				</div>
 			</div>
-		</div>
-		<div
-			bind:this={columns[2]}
-			class="flex min-w-0 flex-col max-sm:order-first max-sm:border-b lg:col-start-3 lg:row-span-2 lg:row-start-1 lg:border-l"
-		>
-			{@render heading(2, '☆')}
-			<div class="grid grow content-start gap-3 p-3 sm:p-6 lg:px-8 sm:max-lg:grid-cols-2">
-				{#each partners as item, idx}
-					{@const [name, ...about] = withoutBlankEnd(item.description[siteState.language])}
-					{@const [icon, ...country] = item.title[siteState.language].split(' ')}
-					<div
-						class="relative border border-dashed p-4 hover:bg-purple/50 [&_a]:no-underline [&_a]:after:absolute [&_a]:after:inset-0 [&_p]:static"
-					>
-						<div
-							class="{idx % 2 === 0
-								? 'font-sans text-lg'
-								: 'font-serif text-[20.5px]'} mb-2 leading-tight tracking-[-0.01em] [&_p]:mr-1 [&_p]:inline"
-						>
-							{icon}
-							<BlockContent value={[name]}></BlockContent>
-							<span class="font-mono text-xs tracking-normal">{country.join(' ')}</span>
+			<div
+				bind:this={columns[1]}
+				class="flex min-w-0 flex-col max-sm:min-h-[calc(100dvh-4rem)] lg:col-span-2"
+			>
+				{@render heading(1, '꩜')}
+				<div class="grow sm:grid sm:grid-cols-2 sm:max-lg:border-b">
+					{#each tools as section}
+						<div class="sm:px-8 sm:py-4 sm:not-first:border-l">
+							<div class="mb-2 font-mono text-xs max-sm:hidden">{section.title[siteState.language]}</div>
+							{#each toItems(section).toSorted(byName) as tool}
+								{@render line(tool, 'py-0.5')}
+							{/each}
 						</div>
+					{/each}
+				</div>
+			</div>
+			<div
+				bind:this={columns[2]}
+				class="flex min-w-0 flex-col max-sm:order-first max-sm:border-b lg:col-start-3 lg:row-span-2 lg:row-start-1 lg:border-l"
+			>
+				{@render heading(2, '☆')}
+				<div class="grid grow content-start gap-3 p-3 sm:px-8 sm:py-6 sm:max-lg:grid-cols-2">
+					{#each partners as item, idx}
+						{@const [name, ...about] = withoutBlankEnd(item.description[siteState.language])}
+						{@const [icon, ...country] = item.title[siteState.language].split(' ')}
 						<div
-							class="font-mono text-xs leading-[1.4] {item.sponsors?.length
-								? '[&>p]:mb-2! [&>p:last-of-type]:inline [&>p:last-of-type]:italic'
-								: ''}"
+							class="relative border border-dashed p-4 hover:bg-purple/50 [&_a]:no-underline [&_a]:after:absolute [&_a]:after:inset-0 [&_p]:static"
 						>
-							<BlockContent value={about}></BlockContent>
-							{#if item.sponsors?.length}
-								<span class="italic">
-									{item.sponsors
-										.map((sponsor) => (sponsor[siteState.language] ?? sponsor.EN).trim())
-										.join(', ')}
-								</span>
-							{/if}
+							<div
+								class="{idx % 2 === 0
+									? 'font-sans text-lg'
+									: 'font-serif text-[20.5px]'} mb-2 leading-tight tracking-[-0.01em] [&_p]:mr-1 [&_p]:inline"
+							>
+								{icon}
+								<BlockContent value={[name]}></BlockContent>
+								<span class="font-mono text-xs tracking-normal">{country.join(' ')}</span>
+							</div>
+							<div
+								class="font-mono text-xs leading-[1.4] {item.sponsors?.length
+									? '[&>p]:mb-2! [&>p:last-of-type]:inline [&>p:last-of-type]:italic'
+									: ''}"
+							>
+								<BlockContent value={about}></BlockContent>
+								{#if item.sponsors?.length}
+									<span class="italic">
+										{item.sponsors
+											.map((sponsor) => (sponsor[siteState.language] ?? sponsor.EN).trim())
+											.join(', ')}
+									</span>
+								{/if}
+							</div>
 						</div>
-					</div>
-				{/each}
+					{/each}
+				</div>
 			</div>
 		</div>
 	</div>

@@ -2,7 +2,7 @@
 	import DraggableBox from '$lib/components/DraggableBox.svelte';
 	import BlockContent from '$lib/components/blockContent/BlockContent.svelte';
 	import CurrentResidentBanner from '$lib/components/index/CurrentResidentBanner.svelte';
-	import LogoBar from '$lib/components/index/LogoBar.svelte';
+	import IndexSidebar from '$lib/components/index/IndexSidebar.svelte';
 	import MobileIndexHeader from '$lib/components/index/MobileIndexHeader.svelte';
 	import { siteState } from '$lib/states.svelte';
 	import { getThumbnailImg } from '$lib/sanity';
@@ -65,93 +65,101 @@
 	<MobileIndexHeader></MobileIndexHeader>
 </div>
 
-<LogoBar></LogoBar>
-
 <div class="hidden lg:block">
 	<CurrentResidentBanner></CurrentResidentBanner>
 </div>
 
-<div
-	class="relative isolate flex flex-col gap-8 overflow-x-clip p-3 pt-12 sm:p-6 sm:pt-12 sm:pl-20 md:pb-0 lg:pr-20"
->
+<div class="flex">
+	<div class="z-10 hidden bg-white sm:block">
+		<IndexSidebar
+			collapsed
+			indexPage={data.indexPage}
+			numRowsPerCountry={data.numRowsPerCountry}
+		></IndexSidebar>
+	</div>
+
 	<div
-		class="relative flex flex-col gap-8 md:min-h-[calc(100dvh-6.5rem)] md:gap-12"
+		class="relative isolate flex w-0 grow flex-col gap-8 overflow-x-clip p-3 pt-12 sm:px-8 sm:pb-6 md:pb-0 lg:pr-22"
 	>
-		<div class="relative z-1 md:min-h-[calc(27vw+3rem)] md:grow xl:min-h-72">
-			<div class="pointer-events-none text-center md:absolute md:inset-0 md:flex md:flex-col md:justify-center md:[container-type:size]">
-				<h1 class="sr-only">{resident.name}</h1>
-				<p lang="en" class="mb-3 font-serif text-xl">{resident.intro?.EN}</p>
-				<div class="relative">
-					<h2 lang="en" style:--question-size="max({questionSize})" style:--question-width="{questionLength / (1.95 * questionLines)}em" class="text-[12.5vw] leading-[0.9] font-bold tracking-tighter text-balance sm:text-[9.5vw] md:mx-auto md:max-w-(--question-width) md:text-(length:--question-size)">
-						{resident.question?.EN}
-					</h2>
-					{#if images.length}
-						<DraggableBox class="pointer-events-auto absolute inset-0 m-auto hidden size-fit border transition-[top] [--size:9vw] hover:top-40 hover:[--size:min(44vw,70dvh)] sm:block">
-							{@render rotatingImage()}
-						</DraggableBox>
-					{/if}
-				</div>
-			</div>
-			{#if images.length}
-				<div class="mt-6 flex h-[65vw] items-center justify-center sm:hidden">
-					<div class="border [--size:50vw]">{@render rotatingImage()}</div>
-				</div>
-			{/if}
-		</div>
 		<div
-			class="pointer-events-none grid gap-8 font-mono text-xs leading-[1.4] md:-mx-6 md:grid-cols-2 md:gap-0 md:border-t xl:grid-cols-4"
+			class="relative flex flex-col gap-8 md:min-h-[calc(100dvh-6.5rem)] md:gap-12"
 		>
-			<div class="pointer-events-auto max-w-md md:col-start-2 md:row-start-2 md:max-w-none md:border-l md:px-6 md:py-4 max-xl:md:border-t xl:col-start-4 xl:row-start-1">
-				<BlockContent value={bio}></BlockContent>
+			<div class="relative z-1 md:min-h-[calc(27vw+3rem)] md:grow xl:min-h-72">
+				<div class="pointer-events-none text-center md:absolute md:inset-0 md:flex md:flex-col md:justify-center md:[container-type:size]">
+					<h1 class="sr-only">{resident.name}</h1>
+					<p lang="en" class="mb-3 font-serif text-xl">{resident.intro?.EN}</p>
+					<div class="relative">
+						<h2 lang="en" style:--question-size="max({questionSize})" style:--question-width="{questionLength / (1.95 * questionLines)}em" class="text-[12.5vw] leading-[0.9] font-bold tracking-tighter text-balance sm:text-[9.5vw] md:mx-auto md:max-w-(--question-width) md:text-(length:--question-size)">
+							{resident.question?.EN}
+						</h2>
+						{#if images.length}
+							<DraggableBox class="pointer-events-auto absolute inset-0 m-auto hidden size-fit border transition-[top] [--size:9vw] hover:top-40 hover:[--size:min(44vw,70dvh)] sm:block">
+								{@render rotatingImage()}
+							</DraggableBox>
+						{/if}
+					</div>
+				</div>
+				{#if images.length}
+					<div class="mt-6 flex h-[65vw] items-center justify-center sm:hidden">
+						<div class="border [--size:50vw]">{@render rotatingImage()}</div>
+					</div>
+				{/if}
 			</div>
 			<div
-				lang="en"
-				class="pointer-events-auto max-w-md max-xl:border-t max-sm:-mx-3 max-sm:max-w-none md:row-start-2 md:max-w-none xl:col-start-3 xl:row-start-1 xl:border-l"
+				class="pointer-events-none grid gap-8 font-mono text-xs leading-[1.4] md:-mx-8 md:grid-cols-2 md:gap-0 md:border-t xl:grid-cols-4"
 			>
-				{#each links as { _key, icon, label, href, isItalic, by }, idx (_key)}
-					<div class="relative flex gap-2 border-b py-2.5 last:border-b-0 leading-tight hover:bg-lightgrey max-sm:px-3 md:px-6">
-						{#if icon}<span class="font-sans text-lg leading-tight">{icon}</span>{/if}
-						<div>
-							<a
-								{href}
-								target="_blank"
-								rel="noopener noreferrer"
-								class="mr-1 after:absolute after:inset-0 {isItalic ? 'italic' : ''} {!icon
-									? ''
-									: idx % 2 === 0
-										? 'font-sans text-lg leading-tight tracking-[-0.01em]'
-										: 'font-serif text-[20.5px] leading-tight tracking-[-0.01em]'}">{label}</a
-							>
-							{#if by}
-								<span class="inline-block">{by.label}</span>
-							{/if}
+				<div class="pointer-events-auto max-w-md md:col-start-2 md:row-start-2 md:max-w-none md:border-l md:px-8 md:py-4 max-xl:md:border-t xl:col-start-4 xl:row-start-1">
+					<BlockContent value={bio}></BlockContent>
+				</div>
+				<div
+					lang="en"
+					class="pointer-events-auto max-w-md max-xl:border-t max-sm:-mx-3 max-sm:max-w-none md:row-start-2 md:max-w-none xl:col-start-3 xl:row-start-1 xl:border-l"
+				>
+					{#each links as { _key, icon, label, href, isItalic, by }, idx (_key)}
+						<div class="relative flex gap-2 border-b py-2.5 last:border-b-0 leading-tight hover:bg-lightgrey max-sm:px-3 md:px-8">
+							{#if icon}<span class="font-sans text-lg leading-tight">{icon}</span>{/if}
+							<div>
+								<a
+									{href}
+									target="_blank"
+									rel="noopener noreferrer"
+									class="mr-1 after:absolute after:inset-0 {isItalic ? 'italic' : ''} {!icon
+										? ''
+										: idx % 2 === 0
+											? 'font-sans text-lg leading-tight tracking-[-0.01em]'
+											: 'font-serif text-[20.5px] leading-tight tracking-[-0.01em]'}">{label}</a
+								>
+								{#if by}
+									<span class="inline-block">{by.label}</span>
+								{/if}
+							</div>
+						</div>
+					{/each}
+				</div>
+				{#if resident.formQuestions?.length}
+					<div
+						class="max-w-md max-sm:order-first md:col-span-2 md:col-start-1 md:row-start-1 md:max-w-none md:px-8 md:py-4"
+					>
+						<div class="grid gap-3 md:grid-cols-3 xl:grid-cols-2 xl:h-full xl:grid-rows-[auto_1fr]">
+							{#each resident.formQuestions as { _key, question, options } (_key)}
+								<div
+									class="pointer-events-auto border border-dashed p-4 not-hover:in-[.pink,.question]:bg-purple/50 xl:first:row-span-2"
+								>
+									<p class="mb-2">{translated(question)}</p>
+									<ul class="flex gap-x-4 gap-y-1 {options?.length > 2 ? 'flex-col' : ''}">
+										{#each options ?? [] as option (option._key)}
+											<li class="flex items-start gap-2">
+												<span aria-hidden="true" class="mt-0.5 size-2.5 shrink-0 border"></span>
+												{translated(option)}
+											</li>
+										{/each}
+									</ul>
+								</div>
+							{/each}
 						</div>
 					</div>
-				{/each}
+				{/if}
 			</div>
-			{#if resident.formQuestions?.length}
-				<div
-					class="max-w-md max-sm:order-first md:col-span-2 md:col-start-1 md:row-start-1 md:max-w-none md:px-6 md:py-4"
-				>
-					<div class="grid gap-3 md:grid-cols-3 xl:grid-cols-2 xl:h-full xl:grid-rows-[auto_1fr]">
-						{#each resident.formQuestions as { _key, question, options } (_key)}
-							<div
-								class="pointer-events-auto border border-dashed p-4 not-hover:in-[.pink,.question]:bg-purple/50 xl:first:row-span-2"
-							>
-								<p class="mb-2">{translated(question)}</p>
-								<ul class="flex gap-x-4 gap-y-1 {options?.length > 2 ? 'flex-col' : ''}">
-									{#each options ?? [] as option (option._key)}
-										<li class="flex items-start gap-2">
-											<span aria-hidden="true" class="mt-0.5 size-2.5 shrink-0 border"></span>
-											{translated(option)}
-										</li>
-									{/each}
-								</ul>
-							</div>
-						{/each}
-					</div>
-				</div>
-			{/if}
 		</div>
 	</div>
 </div>
