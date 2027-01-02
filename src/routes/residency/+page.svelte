@@ -111,7 +111,7 @@
 				class="pointer-events-auto max-w-md max-xl:border-t xl:col-start-3 xl:row-start-1 xl:max-w-none xl:border-l"
 			>
 				{#each links as { _key, icon, label, href, by }, idx (_key)}
-					<div class="relative flex gap-2 border-b py-2.5 leading-tight hover:bg-purple/50 xl:px-4">
+					<div class="relative flex gap-2 border-b py-2.5 last:border-b-0 leading-tight hover:bg-purple/50 xl:px-4">
 						{#if icon}<span class="font-sans text-lg leading-tight">{icon}</span>{/if}
 						<div>
 							<a
@@ -132,7 +132,7 @@
 									class="relative z-1 underline hover:no-underline">{by.label}</a
 								>
 							{:else if by}
-								{by.label}
+								<span class="inline-block">{by.label}</span>
 							{/if}
 						</div>
 					</div>
