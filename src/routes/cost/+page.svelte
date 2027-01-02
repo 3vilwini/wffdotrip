@@ -86,7 +86,7 @@
 				<span
 					class="mr-1 {isSans
 						? 'font-sans text-[22px]'
-						: 'font-serif text-2xl'} leading-tight tracking-[-0.01em]">{who}</span
+						: 'font-serif text-[25px]'} leading-tight tracking-[-0.01em]">{who}</span
 				>
 				<span class="font-mono text-xs">{work}</span>
 			{:else}
@@ -140,7 +140,7 @@
 						<div
 							class="{idx % 2 === 0
 								? 'font-sans text-[22px]'
-								: 'font-serif text-2xl'} mb-2 leading-tight tracking-[-0.01em] [&_p]:mr-1 [&_p]:inline"
+								: 'font-serif text-[25px]'} mb-2 leading-tight tracking-[-0.01em] [&_p]:mr-1 [&_p]:inline"
 						>
 							{icon}
 							<BlockContent value={[name]}></BlockContent>
