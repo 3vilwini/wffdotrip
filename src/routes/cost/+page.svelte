@@ -21,8 +21,6 @@
 			text
 		);
 
-	const withoutFlatFee = (pay) => (pay.includes('/') ? pay : pay.replace(/€.*/, '€'));
-
 	const linkOf = (blocks, name) => {
 		for (const { children = [], markDefs = [] } of blocks) {
 			const marks = children.find((child) => child.text.trim() === name)?.marks;
@@ -35,7 +33,7 @@
 		const blocks = section.description[siteState.language] ?? [];
 		return linesOf(blocks).map((line) => {
 			const parts = line.split('→').map((part) => part.trim());
-			const pay = isPay(parts.at(-1)) ? withoutFlatFee(parts.pop()) : '';
+			const pay = isPay(parts.at(-1)) ? parts.pop() : '';
 			const [work, who] = parts;
 			return { work, who, pay, href: linkOf(blocks, who) };
 		});
