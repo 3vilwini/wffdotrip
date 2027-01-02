@@ -48,6 +48,17 @@ export const navMenuItems = {
 	}
 };
 
+export const costSummary = {
+	[Language.EN]: (fees: number, yearly: number) =>
+		`This website costs ${fees}€, ${yearly}€ a year in recurring fees, and the labour of paid workers and volunteers.`,
+	[Language.FR]: (fees: number, yearly: number) =>
+		`Cette plateforme coûte ${fees}€, ${yearly}€ par an de frais récurrents, et le travail de personnes rémunérées et bénévoles.`,
+	[Language.IT]: (fees: number, yearly: number) =>
+		`Questo sito web costa ${fees}€, ${yearly}€ all’anno di spese ricorrenti e il lavoro di persone retribuite e volontarie.`,
+	[Language.NL]: (fees: number, yearly: number) =>
+		`Deze website kost ${fees}€, ${yearly}€ per jaar aan terugkerende kosten, en de arbeid van betaalde werkers en vrijwilligers.`
+};
+
 export const costColumns = [
 	{
 		[Language.EN]: 'Workers',

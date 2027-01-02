@@ -4,7 +4,7 @@
 	import Marquee from '$lib/components/index/Marquee.svelte';
 	import LogoBar from '$lib/components/index/LogoBar.svelte';
 	import MobileIndexHeader from '$lib/components/index/MobileIndexHeader.svelte';
-	import { costColumns } from '$lib/content/misc.js';
+	import { costColumns, costSummary } from '$lib/content/misc.js';
 	import { fly } from 'svelte/transition';
 	let { data } = $props();
 
@@ -44,6 +44,16 @@
 			.toSorted(byName)
 	);
 	let partners = $derived(data.costPage.sectionThree.toSorted(byName));
+
+	let pays = $derived(
+		data.costPage.sectionOne
+			.flatMap((section) => linesOf(section.description.EN))
+			.map((line) => line.split('→').at(-1).trim())
+	);
+	const totalOf = (pattern) =>
+		pays.reduce((total, pay) => total + Number(pay.match(pattern)?.[1] ?? 0), 0);
+	let fees = $derived(totalOf(/^(\d+)€\s*flat fee$/));
+	let yearly = $derived(totalOf(/^(\d+)€\s*\/\s*month$/) * 12 + totalOf(/^(\d+)€\s*\/\s*year$/));
 
 	const columns = [];
 	let reached = $state(-1);
@@ -100,11 +110,14 @@
 
 <LogoBar></LogoBar>
 
-<div in:fly={{ y: '100%', duration: 150 }} class="sm:pl-14">
+<div in:fly={{ y: '100%', duration: 150 }} class="sm:pl-14 lg:flex lg:min-h-[calc(100dvh-3.5rem)] lg:flex-col">
 	<div class="sticky top-0 z-10 bg-white sm:hidden">
 		<MobileIndexHeader></MobileIndexHeader>
 	</div>
-	<div class="grid sm:max-lg:border-b lg:min-h-[calc(100dvh-3.5rem)] lg:grid-cols-4">
+	<p class="border-b p-4 py-6 font-sans text-lg leading-tight lg:px-3">
+		{costSummary[siteState.language](fees, yearly)}
+	</p>
+	<div class="grid sm:max-lg:border-b lg:grow lg:grid-cols-4">
 		<div bind:this={columns[0]} class="flex min-w-0 flex-col lg:col-span-2">
 			{@render heading(0, '♡')}
 			<div class="grow">
