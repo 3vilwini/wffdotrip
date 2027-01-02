@@ -120,7 +120,7 @@
 			<div class="grow">
 				{#each tools as section}
 					<div class="sm:border-b sm:p-4 lg:px-3">
-						<div class="font-mono text-xs max-sm:border-b max-sm:px-4 max-sm:py-2 sm:mb-2">{section.title[siteState.language]}</div>
+						<div class="mb-2 font-mono text-xs max-sm:hidden">{section.title[siteState.language]}</div>
 						{#each toItems(section).toSorted(byName) as tool}
 							{@render line(tool, 'py-0.5')}
 						{/each}
