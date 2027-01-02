@@ -93,7 +93,7 @@
 			.filter((count) => count > 0)
 			.map(
 				(count) =>
-					`min(${(12.5 * count) / lines}vw, (100svh - ${descriptionHeight + 317}px) / ${count * 0.9})`
+					`min(${((count === lines ? 12.5 : 11.5) * count) / lines}vw, (100svh - ${descriptionHeight + 317}px) / ${count * 0.9})`
 			)
 			.join(', ');
 	});
