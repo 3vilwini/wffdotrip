@@ -61,35 +61,37 @@
 	<div class="sticky top-0 z-10 bg-white">
 		<MobileIndexHeader></MobileIndexHeader>
 	</div>
-	<div class="grid border-b lg:grid-cols-2">
-		<div bind:this={costSection} class="min-w-0">
+	<div class="grid border-b lg:grid-cols-3">
+		<div bind:this={costSection} class="min-w-0 lg:col-span-2">
 			{@render heading('cost', navMenuItems.cost[siteState.language])}
-			{#each data.costPage.sectionOne as section}
-				<div class="p-4 not-last:border-b lg:px-3">
-					<div class="mb-2 font-mono text-xs">{section.title[siteState.language]}</div>
-					{#each toItems(section, siteState.language) as { work, who, pay }}
-						<div class="flex items-baseline justify-between gap-4 py-0.5">
-							<div>
-								{#if who}
-									<span class="font-serif text-2xl leading-tight tracking-[-0.01em]">{who}</span>
-									<span class="font-mono text-xs">{work}</span>
-								{:else}
-									<span class="text-[22px] leading-tight tracking-[-0.01em]">{work}</span>
+			<div class="grid lg:grid-cols-2">
+				{#each data.costPage.sectionOne as section}
+					<div class="border-b p-4 lg:px-3 lg:last:odd:col-span-2 lg:not-last:odd:border-r">
+						<div class="mb-2 font-mono text-xs">{section.title[siteState.language]}</div>
+						{#each toItems(section, siteState.language) as { work, who, pay }}
+							<div class="flex items-baseline justify-between gap-4 py-0.5">
+								<div>
+									{#if who}
+										<span class="font-serif text-2xl leading-tight tracking-[-0.01em]">{who}</span>
+										<span class="font-mono text-xs">{work}</span>
+									{:else}
+										<span class="text-[22px] leading-tight tracking-[-0.01em]">{work}</span>
+									{/if}
+								</div>
+								{#if pay}
+									<span
+										class="rounded-full border px-2 py-1 font-mono text-xs leading-none whitespace-nowrap"
+									>
+										{pay}
+									</span>
 								{/if}
 							</div>
-							{#if pay}
-								<span
-									class="rounded-full border px-2 py-1 font-mono text-xs leading-none whitespace-nowrap"
-								>
-									{pay}
-								</span>
-							{/if}
-						</div>
-					{/each}
-				</div>
-			{/each}
+						{/each}
+					</div>
+				{/each}
+			</div>
 		</div>
-		<div bind:this={collectivesSection} class="min-w-0 max-lg:border-t lg:border-l">
+		<div bind:this={collectivesSection} class="min-w-0 lg:border-l">
 			{@render heading('collectives', miscLabels.whoRunsIt[siteState.language])}
 			<div class="grid gap-3 p-4 sm:max-lg:grid-cols-2 lg:px-3">
 				<div class="mb-1 font-mono text-xs sm:max-lg:col-span-2">

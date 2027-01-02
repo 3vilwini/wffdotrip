@@ -31,6 +31,7 @@
 	let showEditModal = $state(false);
 	let confirmingDelete = $state(false);
 	let isDeleting = $state(false);
+	let resetTimer;
 
 	afterNavigate(() => {
 		showEditModal = false;
@@ -326,7 +327,8 @@
 						}}
 						method="POST"
 						action="/dashboard?/delete"
-						onmouseleave={() => (confirmingDelete = false)}
+						onmouseenter={() => clearTimeout(resetTimer)}
+						onmouseleave={() => (resetTimer = setTimeout(() => (confirmingDelete = false), 2000))}
 						onfocusout={() => (confirmingDelete = false)}
 						class="relative flex"
 					>
