@@ -44,8 +44,6 @@
 	);
 	let partners = $derived(data.costPage.sectionThree.toSorted(byName));
 
-	const workerIcons = ['✿', '❉', '✦', '❀', '✶', '✽', '❃', '✷', '❁'];
-
 	const columns = [];
 	let reached = $state(-1);
 
@@ -71,7 +69,7 @@
 	</h2>
 {/snippet}
 
-{#snippet line({ work, who, pay }, className, isSans = false, icon = '')}
+{#snippet line({ work, who, pay }, className, isSans = false)}
 	{@const [amount, unit] = pay.match(/^(\d+€)\s*(.*)$/)?.slice(1) ?? ['', pay]}
 	<div
 		class="flex items-baseline justify-between gap-4 max-sm:items-center max-sm:border-b max-sm:p-4 max-sm:pt-3 max-sm:[--text-xs:10px] {className}"
@@ -81,7 +79,7 @@
 				<span
 					class="mr-1 {isSans
 						? 'font-sans text-lg'
-						: 'font-serif text-[20.5px]'} leading-tight tracking-[-0.01em]">{icon} {who}</span
+						: 'font-serif text-[20.5px]'} leading-tight tracking-[-0.01em]">{who}</span
 				>
 				<span class="font-mono text-xs max-sm:block">{work}</span>
 			{:else}
@@ -108,7 +106,7 @@
 			{@render heading(0, '♡')}
 			<div class="grow">
 				{#each workers as worker, idx}
-					{@render line(worker, 'border-b px-4 py-2.5 lg:px-3', idx % 2 === 0, workerIcons[idx % workerIcons.length])}
+					{@render line(worker, 'border-b px-4 py-2.5 lg:px-3', idx % 2 === 0)}
 				{/each}
 			</div>
 		</div>
