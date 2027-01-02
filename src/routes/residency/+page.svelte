@@ -81,7 +81,7 @@
 						{resident.question?.EN}
 					</h2>
 					{#if images.length}
-						<DraggableBox class="pointer-events-auto absolute inset-0 m-auto hidden h-fit w-[9vw] border sm:block">
+						<DraggableBox class="pointer-events-auto absolute inset-0 m-auto hidden h-fit w-[9vw] border transition-[width] hover:w-[22vw] sm:block">
 							{#each images as image, idx (image._key)}
 								<img
 									src={getThumbnailImg(image)}
