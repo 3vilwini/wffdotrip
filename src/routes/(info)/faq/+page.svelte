@@ -61,10 +61,7 @@
 
 {#snippet heading(key: string, icon = '♡')}
 	<h2
-		class="flex h-8 items-center overflow-hidden border-b whitespace-nowrap max-sm:sticky max-sm:top-16 max-sm:z-1 sm:has-[+:hover]:bg-lightgrey {reached ===
-		key
-			? 'max-sm:bg-lightgrey'
-			: 'max-sm:bg-white'}"
+		class="flex h-8 items-center overflow-hidden border-b whitespace-nowrap max-sm:sticky max-sm:top-16 max-sm:z-1 bg-lightgrey"
 	>
 		<Marquee title={navMenuItems[key][siteState.language]} {icon} isActive={reached === key}
 		></Marquee>

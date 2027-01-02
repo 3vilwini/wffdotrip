@@ -71,10 +71,7 @@
 
 {#snippet heading(index, icon)}
 	<h2
-		class="flex h-8 items-center overflow-hidden border-b font-mono text-xs whitespace-nowrap max-sm:sticky max-sm:top-16 max-sm:z-1 sm:has-[+:hover]:bg-lightgrey {reached ===
-		index
-			? 'max-sm:bg-lightgrey'
-			: 'max-sm:bg-white'}"
+		class="flex h-8 items-center overflow-hidden border-b font-mono text-xs whitespace-nowrap max-sm:sticky max-sm:top-16 max-sm:z-1 bg-lightgrey"
 	>
 		<Marquee title={costColumns[index][siteState.language]} {icon} isActive={reached === index}
 		></Marquee>

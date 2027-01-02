@@ -47,7 +47,7 @@
 	}
 
 	@media (width >= 40rem) {
-		:global(h2:has(+ :hover)) .still {
+		:global(h2:is(:hover, :has(+ :hover))) .still {
 			animation-play-state: running;
 		}
 	}
