@@ -11,7 +11,7 @@
 	import { resolve } from '$app/paths';
 
 	let { logoCollapse = null } = $props();
-	let logoScale = $derived(1 - 0.29 * (logoCollapse ?? 1));
+	let isTagShown = $derived(logoCollapse === null || logoCollapse === 1);
 
 	let showMobileLanguageMenu = $state(false);
 	let showMobileNavMenu = $state(false);
@@ -27,21 +27,19 @@
 	};
 </script>
 
-<div class="overflow-clip border-b {logoCollapse === null ? 'h-16' : 'h-32'}">
-	<div class="sticky top-0 flex items-center justify-between p-3">
+<div class="overflow-clip border-b {logoCollapse === null ? 'h-16' : 'h-26'}">
+	<div class="sticky top-0 flex h-16 items-center justify-between px-3">
 		<a href={resolve('/')} class="relative">
 			<img
 				src={logo2}
-				class="w-38 origin-top-left"
-				style:scale={logoScale / 0.71}
-				style:opacity={logoCollapse ?? 1}
+				class="w-44 sm:w-38"
+				style:clip-path={isTagShown ? null : 'inset(0 30% 0 0)'}
 			/>
-			{#if logoCollapse !== null && logoCollapse < 1}
+			{#if logoCollapse !== null}
 				<img
 					src={logo}
-					class="absolute top-0 left-0 w-60 max-w-none origin-top-left"
-					style:scale={logoScale}
-					style:clip-path="inset(0 0 {logoCollapse * 40}% 0)"
+					class="absolute top-0 left-0 w-[197px] max-w-none"
+					style:clip-path="inset(60% 0 0 0)"
 				/>
 			{/if}
 		</a>

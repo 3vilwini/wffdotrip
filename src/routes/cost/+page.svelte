@@ -93,9 +93,9 @@
 			<BlockContent value={data.costPage.sectionTwo[siteState.language]}></BlockContent>
 		</div>
 
-		<div class="flex flex-wrap justify-between gap-16 sm:gap-0">
+		<div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
 			{#each data.costPage.sectionThree as item, idx}
-				<div class="flex flex-col items-center sm:basis-1/5">
+				<div class="flex flex-col items-center border border-dashed p-4">
 					{#if item.title}
 						<div
 							class="{idx % 2 === 0

@@ -82,9 +82,9 @@
 	let listStart = $state();
 
 	let logoCollapse = $state(0);
-	let headerHeight = $derived(128 - 64 * logoCollapse);
+	let headerHeight = $derived(104 - 40 * logoCollapse);
 	const onscroll = () => {
-		logoCollapse = Math.min(Math.max(0, window.scrollY) / 64, 1);
+		logoCollapse = Math.min(Math.max(0, window.scrollY) / 40, 1);
 	};
 
 	const backToListStart = async () => {
@@ -95,7 +95,7 @@
 
 <svelte:window {onscroll} />
 
-<div class="sticky -top-16 z-10 bg-white sm:hidden">
+<div class="sticky -top-10 z-10 bg-white sm:hidden">
 	<MobileIndexHeader {logoCollapse}></MobileIndexHeader>
 </div>
 
