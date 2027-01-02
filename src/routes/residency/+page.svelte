@@ -11,7 +11,7 @@
 
 	let { data } = $props();
 	let resident = $derived(data.resident);
-	let images = $derived(resident.images?.filter((image) => image.asset).slice(0, 9) ?? []);
+	let images = $derived(resident.images?.filter((image) => image.asset).slice(0, 6) ?? []);
 	let lifted = $state([]);
 
 	const translated = (field) => field?.[siteState.language] ?? field?.EN;
@@ -99,7 +99,7 @@
 			{/if}
 			{#if images.length > 3}
 				<div class="pointer-events-auto relative order-first h-[65vw] sm:hidden">
-					{#each images.slice(3, 6) as image, index (image._key)}
+					{#each images.slice(3) as image, index (image._key)}
 						{@render picture(image, index + 3)}
 					{/each}
 				</div>
