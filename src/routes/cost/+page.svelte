@@ -22,21 +22,12 @@
 			text
 		);
 
-	const linkOf = (blocks, name) => {
-		for (const { children = [], markDefs = [] } of blocks) {
-			const marks = children.find((child) => child.text.trim() === name)?.marks;
-			const link = markDefs.find((mark) => marks?.includes(mark._key));
-			if (link) return link.href;
-		}
-	};
-
 	const toItems = (section) => {
-		const blocks = section.description[siteState.language] ?? [];
-		return linesOf(blocks).map((line) => {
+		return linesOf(section.description[siteState.language]).map((line) => {
 			const parts = line.split('→').map((part) => part.trim());
 			const pay = isPay(parts.at(-1)) ? parts.pop() : '';
 			const [work, who] = parts;
-			return { work, who, pay, href: linkOf(blocks, who) };
+			return { work, who, pay };
 		});
 	};
 
@@ -67,27 +58,18 @@
 
 {#snippet heading(index, icon)}
 	<h2
-		class="flex h-8 items-center overflow-hidden border-b font-mono text-xs whitespace-nowrap max-sm:sticky max-sm:top-16 max-sm:z-1 sm:justify-center {reached ===
+		class="flex h-8 items-center overflow-hidden border-b font-mono text-xs whitespace-nowrap max-sm:sticky max-sm:top-16 max-sm:z-1 sm:has-[+:hover]:bg-lightgrey {reached ===
 		index
 			? 'max-sm:bg-lightgrey'
 			: 'max-sm:bg-white'}"
 	>
-		<div class="contents sm:hidden">
-			<Marquee title={costColumns[index][siteState.language]} {icon} isActive={reached === index}
-			></Marquee>
-		</div>
-		<span class="max-sm:hidden">{costColumns[index][siteState.language]}</span>
+		<Marquee title={costColumns[index][siteState.language]} {icon} isActive={reached === index}
+		></Marquee>
 	</h2>
 {/snippet}
 
-{#snippet line({ work, who, pay, href }, className, isSans = false)}
-	<svelte:element
-		this={href ? 'a' : 'div'}
-		{href}
-		target={href && '_blank'}
-		rel={href && 'noopener noreferrer'}
-		class="flex items-baseline justify-between gap-4 {href ? 'hover:bg-lightgrey' : ''} {className}"
-	>
+{#snippet line({ work, who, pay }, className, isSans = false)}
+	<div class="flex items-baseline justify-between gap-4 {className}">
 		<div>
 			{#if who}
 				<span
@@ -107,7 +89,7 @@
 				{pay}
 			</span>
 		{/if}
-	</svelte:element>
+	</div>
 {/snippet}
 
 <div in:fly={{ y: '100%', duration: 150 }}>
@@ -115,26 +97,30 @@
 		<MobileIndexHeader></MobileIndexHeader>
 	</div>
 	<div class="grid max-lg:border-b lg:min-h-[calc(100dvh-7.5rem)] lg:grid-cols-4">
-		<div bind:this={columns[0]} class="min-w-0 lg:col-span-2">
+		<div bind:this={columns[0]} class="flex min-w-0 flex-col lg:col-span-2">
 			{@render heading(0, '♡')}
-			{#each workers as worker, idx}
-				{@render line(worker, 'border-b px-4 py-2.5 lg:px-3', idx % 2 === 0)}
-			{/each}
+			<div class="grow">
+				{#each workers as worker, idx}
+					{@render line(worker, 'border-b px-4 py-2.5 lg:px-3', idx % 2 === 0)}
+				{/each}
+			</div>
 		</div>
-		<div bind:this={columns[1]} class="min-w-0 lg:border-l">
+		<div bind:this={columns[1]} class="flex min-w-0 flex-col lg:border-l">
 			{@render heading(1, '꩜')}
-			{#each tools as section}
-				<div class="border-b p-4 lg:px-3">
-					<div class="mb-2 font-mono text-xs">{section.title[siteState.language]}</div>
-					{#each toItems(section).toSorted(byName) as tool}
-						{@render line(tool, 'py-0.5')}
-					{/each}
-				</div>
-			{/each}
+			<div class="grow">
+				{#each tools as section}
+					<div class="border-b p-4 lg:px-3">
+						<div class="mb-2 font-mono text-xs">{section.title[siteState.language]}</div>
+						{#each toItems(section).toSorted(byName) as tool}
+							{@render line(tool, 'py-0.5')}
+						{/each}
+					</div>
+				{/each}
+			</div>
 		</div>
-		<div bind:this={columns[2]} class="min-w-0 lg:border-l">
+		<div bind:this={columns[2]} class="flex min-w-0 flex-col lg:border-l">
 			{@render heading(2, '☆')}
-			<div class="grid gap-3 p-4 sm:max-lg:grid-cols-2 lg:px-3">
+			<div class="grid grow content-start gap-3 p-4 sm:max-lg:grid-cols-2 lg:px-3">
 				<div class="mb-1 font-mono text-xs sm:max-lg:col-span-2">
 					<BlockContent value={data.costPage.sectionTwo[siteState.language]}></BlockContent>
 				</div>
