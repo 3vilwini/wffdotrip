@@ -16,21 +16,20 @@
 			.map((line) => line.trim())
 			.filter(Boolean);
 
-	const isPay = (text) => /^\d+€|^pro bono$/.test(text);
+	const isPay = (text) =>
+		/^\d+€|^(pro bono|open source|system font|police système|font di sistema|systeemlettertype)$/.test(
+			text
+		);
 
 	const withoutFlatFee = (pay) => (pay.includes('/') ? pay : pay.replace(/€.*/, '€'));
 
-	const toItems = (section, language) => {
-		const lines = linesOf(section.description[language]);
-		if (!lines.some((line) => line.includes('→'))) return [{ who: lines.join(', ') }];
-
-		return lines.map((line) => {
+	const toItems = (section, language) =>
+		linesOf(section.description[language]).map((line) => {
 			const parts = line.split('→').map((part) => part.trim());
 			const pays = isPay(parts.at(-1)) ? [parts.pop()] : [];
 			const [work, who] = parts;
 			return { work: work === section.title[language] ? '' : work, who, pays };
 		});
-	};
 </script>
 
 {#snippet costItem({ work = '', who = '', pays = [] })}
