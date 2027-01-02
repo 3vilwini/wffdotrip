@@ -49,7 +49,6 @@
 	let pays = $derived(
 		data.costPage.sectionOne
 			.flatMap((section) => linesOf(section.description.EN))
-			.filter((line) => !line.startsWith('Residency'))
 			.map((line) => line.split('→').at(-1).trim())
 	);
 	const totalOf = (pattern) =>
