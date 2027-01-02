@@ -109,10 +109,10 @@
 			</div>
 			<div
 				lang="en"
-				class="pointer-events-auto max-w-md max-xl:border-t xl:col-start-3 xl:row-start-1 xl:max-w-none xl:border-l"
+				class="pointer-events-auto max-w-md max-xl:border-t max-sm:-mx-3 max-sm:max-w-none xl:col-start-3 xl:row-start-1 xl:max-w-none xl:border-l"
 			>
 				{#each links as { _key, icon, label, href, isItalic, by }, idx (_key)}
-					<div class="relative flex gap-2 border-b py-2.5 last:border-b-0 leading-tight hover:bg-purple/50 xl:px-4">
+					<div class="relative flex gap-2 border-b py-2.5 last:border-b-0 leading-tight hover:bg-purple/50 max-sm:px-3 xl:px-4">
 						{#if icon}<span class="font-sans text-lg leading-tight">{icon}</span>{/if}
 						<div>
 							<a
