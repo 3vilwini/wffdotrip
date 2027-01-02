@@ -48,6 +48,27 @@ export const navMenuItems = {
 	}
 };
 
+export const costColumns = [
+	{
+		[Language.EN]: 'Workers',
+		[Language.FR]: 'Travailleur·euses',
+		[Language.IT]: 'Lavoratorə',
+		[Language.NL]: 'Werkers'
+	},
+	{
+		[Language.EN]: 'Systems & services',
+		[Language.FR]: 'Systèmes & services',
+		[Language.IT]: 'Sistemi e servizi',
+		[Language.NL]: 'Systemen & diensten'
+	},
+	{
+		[Language.EN]: 'Platform partners',
+		[Language.FR]: 'Partenaires de la plateforme',
+		[Language.IT]: 'Partner della piattaforma',
+		[Language.NL]: 'Platformpartners'
+	}
+];
+
 export const fieldLabels = {
 	country: {
 		[Language.EN]: 'Country',
@@ -246,12 +267,6 @@ export const fieldLabels = {
 };
 
 export const miscLabels = {
-	whoRunsIt: {
-		[Language.EN]: 'Who runs it?',
-		[Language.FR]: 'Qui la gère ?',
-		[Language.IT]: 'Chi lo gestisce?',
-		[Language.NL]: 'Wie beheert de website?'
-	},
 	confirmDelete: {
 		[Language.EN]: 'Are you sure you want to delete this entry?',
 		[Language.FR]: 'Êtes-vous sûr·e de vouloir supprimer cette entrée ?',

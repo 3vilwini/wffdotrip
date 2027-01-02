@@ -2,7 +2,7 @@
 	import { siteState } from '$lib/states.svelte';
 	import BlockContent from '$lib/components/blockContent/BlockContent.svelte';
 	import MobileIndexHeader from '$lib/components/index/MobileIndexHeader.svelte';
-	import { miscLabels, navMenuItems } from '$lib/content/misc.js';
+	import { costColumns, navMenuItems } from '$lib/content/misc.js';
 	import { fly } from 'svelte/transition';
 	let { data } = $props();
 
@@ -31,14 +31,18 @@
 			return { work: work === section.title[language] ? '' : work, who, pay };
 		});
 
-	let costSection;
-	let collectivesSection;
-	let reached = $state('');
+	const systems = ['Infrastructure', 'Fonts'];
+	const isSystem = (section) => systems.includes(section.title.EN);
+	let costs = $derived([
+		data.costPage.sectionOne.filter((section) => !isSystem(section)),
+		data.costPage.sectionOne.filter(isSystem)
+	]);
 
-	const isReached = (section) => section.getBoundingClientRect().top <= 65;
+	const columns = [];
+	let reached = $state(-1);
+
 	const updateReached = () => {
-		if (isReached(collectivesSection)) reached = 'collectives';
-		else reached = isReached(costSection) ? 'cost' : '';
+		reached = columns.findLastIndex((column) => column.getBoundingClientRect().top <= 65);
 	};
 
 	$effect(updateReached);
@@ -46,14 +50,14 @@
 
 <svelte:window onscroll={updateReached} onresize={updateReached} />
 
-{#snippet heading(key, title)}
+{#snippet heading(index)}
 	<h2
 		class="flex h-8 items-center justify-center border-b font-mono text-xs max-sm:sticky max-sm:top-16 max-sm:z-1 {reached ===
-		key
+		index
 			? 'max-sm:bg-lightgrey'
 			: 'max-sm:bg-white'}"
 	>
-		{title}
+		{costColumns[index][siteState.language]}
 	</h2>
 {/snippet}
 
@@ -61,12 +65,15 @@
 	<div class="sticky top-0 z-10 bg-white">
 		<MobileIndexHeader></MobileIndexHeader>
 	</div>
+	<div class="flex items-center justify-center border-b px-3 py-8 font-mono text-xs sm:hidden">
+		{navMenuItems.cost[siteState.language]}
+	</div>
 	<div class="grid border-b lg:grid-cols-3">
-		<div bind:this={costSection} class="min-w-0 lg:col-span-2">
-			{@render heading('cost', navMenuItems.cost[siteState.language])}
-			<div class="grid lg:grid-cols-2">
-				{#each data.costPage.sectionOne as section}
-					<div class="border-b p-4 lg:px-3 lg:last:odd:col-span-2 lg:not-last:odd:border-r">
+		{#each costs as sections, index}
+			<div bind:this={columns[index]} class="min-w-0 lg:not-first:border-l">
+				{@render heading(index)}
+				{#each sections as section}
+					<div class="border-b p-4 lg:px-3">
 						<div class="mb-2 font-mono text-xs">{section.title[siteState.language]}</div>
 						{#each toItems(section, siteState.language) as { work, who, pay }}
 							<div class="flex items-baseline justify-between gap-4 py-0.5">
@@ -90,9 +97,9 @@
 					</div>
 				{/each}
 			</div>
-		</div>
-		<div bind:this={collectivesSection} class="min-w-0 lg:border-l">
-			{@render heading('collectives', miscLabels.whoRunsIt[siteState.language])}
+		{/each}
+		<div bind:this={columns[2]} class="min-w-0 lg:border-l">
+			{@render heading(2)}
 			<div class="grid gap-3 p-4 sm:max-lg:grid-cols-2 lg:px-3">
 				<div class="mb-1 font-mono text-xs sm:max-lg:col-span-2">
 					<BlockContent value={data.costPage.sectionTwo[siteState.language]}></BlockContent>
