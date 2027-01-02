@@ -1055,7 +1055,7 @@ export const workerTypeOptions = {
 			},
 			[WorkerType.GENERAL_DIRECTOR]: {
 				label: {
-					[Language.EN]: 'Managing director',
+					[Language.EN]: 'General director',
 					[Language.FR]: 'Directeur·ice général·e',
 					[Language.IT]: 'Direttorə generale',
 					[Language.NL]: 'Algemeen directeur'
