@@ -27,7 +27,11 @@
 	};
 </script>
 
-<div class="overflow-clip border-b {logoCollapse === null ? 'h-16' : 'h-26'}">
+<div
+	class="overflow-clip border-b {logoCollapse === null ? 'h-16' : 'h-26'} {isTagShown
+		? ''
+		: 'border-transparent'}"
+>
 	<div class="sticky top-0 flex h-16 items-center justify-between px-3">
 		<a href={resolve('/')} class="relative">
 			<img
