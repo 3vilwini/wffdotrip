@@ -11,6 +11,16 @@
 	const flowers = 'abfegd';
 	const starsAndLeaves = 'hXjhWq';
 
+	let projectSection;
+	let privacySection;
+	let reached = $state('');
+
+	const isReached = (section) => section.getBoundingClientRect().top <= 65;
+	const updateReached = () => {
+		if (isReached(privacySection)) reached = 'privacy';
+		else reached = isReached(projectSection) ? 'aboutTheProject' : '';
+	};
+
 	const textOf = (block) => block.children?.map((child) => child.text).join('') ?? '';
 
 	const withName = ([first, ...rest]) => {
@@ -45,9 +55,16 @@
 	});
 </script>
 
-{#snippet heading(text: string, icon = '♡')}
-	<h2 class="flex h-8 items-center overflow-hidden border-b whitespace-nowrap has-[+:hover]:bg-lightgrey">
-		<Marquee title={text} {icon}></Marquee>
+<svelte:window onscroll={updateReached} onresize={updateReached} />
+
+{#snippet heading(key: string, icon = '♡')}
+	<h2
+		class="flex h-8 items-center overflow-hidden border-b whitespace-nowrap max-sm:sticky max-sm:top-16 max-sm:z-1 sm:has-[+:hover]:bg-lightgrey {reached ===
+		key
+			? 'max-sm:bg-lightgrey'
+			: 'max-sm:bg-white'}"
+	>
+		<Marquee title={navMenuItems[key][siteState.language]} {icon}></Marquee>
 	</h2>
 {/snippet}
 
@@ -84,15 +101,19 @@
 </div>
 
 <div class="grid xl:grid-cols-3">
-	<div class="min-w-0 xl:col-span-2">
-		{@render heading(navMenuItems.aboutTheProject[siteState.language])}
+	<div bind:this={projectSection} class="min-w-0 xl:col-span-2">
+		{@render heading('aboutTheProject')}
 		<div class="grid gap-x-8 p-3 pt-6 sm:p-6 md:grid-cols-2 lg:pl-10">
 			{@render questions(faqPage.col2Questions, flowers)}
 			{@render questions(faqPage.col3Questions, flowers, faqPage.col2Questions.length)}
 		</div>
 	</div>
-	<div id="submissions-faq" class="min-w-0 max-xl:border-t max-sm:scroll-mt-16 xl:border-l">
-		{@render heading(navMenuItems.privacy[siteState.language], '꩜')}
+	<div
+		bind:this={privacySection}
+		id="submissions-faq"
+		class="min-w-0 max-xl:border-t max-sm:scroll-mt-16 xl:border-l"
+	>
+		{@render heading('privacy', '꩜')}
 		<div class="p-3 pt-6 sm:p-6 lg:max-xl:pl-10">
 			<div class="grid gap-x-8 md:max-xl:grid-cols-2">
 				{@render questions(faqPage.submissionsCol2Questions, starsAndLeaves, 0, true)}
