@@ -85,7 +85,7 @@
 			</div>
 			<div class="relative mt-6 h-[65vw] sm:hidden" data-bounds>
 				{#each images.slice(0, 3) as image, index (image._key)}
-					<EnlargingImage {image} position={data.positions[index]} class="w-40"></EnlargingImage>
+					<EnlargingImage {image} position={data.positions[index]} class="w-32"></EnlargingImage>
 				{/each}
 			</div>
 		</div>
@@ -146,7 +146,7 @@
 			{#if images.length > 3}
 				<div class="pointer-events-auto relative order-first h-[65vw] sm:hidden" data-bounds>
 					{#each images.slice(3) as image, index (image._key)}
-						<EnlargingImage {image} position={data.positions[index + 3]} class="w-40"></EnlargingImage>
+						<EnlargingImage {image} position={data.positions[index + 3]} class="w-32"></EnlargingImage>
 					{/each}
 				</div>
 			{/if}
