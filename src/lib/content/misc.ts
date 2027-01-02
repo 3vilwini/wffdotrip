@@ -50,7 +50,7 @@ export const navMenuItems = {
 
 export const costSummary = {
 	[Language.EN]: (fees: number, yearly: number) =>
-		`WORKFORFREE.RIP cost ${fees}€ to set up and costs ${yearly}€ per year to keep online, including paid and pro-bono labour, a quarterly residency fee, and a suite of free and low-cost tools. It is stewarded on a voluntary basis by the platform’s partners: worker-led collectives who take on the general maintenance, contextual adaptation, translation, entry validation and co-financing.`,
+		`WORKFORFREE.RIP cost ${fees}€ to set up and costs ${yearly}€ per year to keep online, including paid and pro-bono labour, a quarterly residency fee, and a suite of free and low-cost tools. It is stewarded on a voluntary basis by the platform’s partners: worker-led collectives who take on general maintenance, contextual adaptation, translation, entry validation and co-financing.`,
 	[Language.FR]: (fees: number, yearly: number) =>
 		`WORKFORFREE.RIP a coûté ${fees}€ à créer et coûte ${yearly}€ par an à maintenir en ligne, ce qui comprend du travail rémunéré et pro bono, une rémunération trimestrielle pour la résidence et une série d’outils gratuits ou peu coûteux. La plateforme est portée bénévolement par ses partenaires : des collectifs de travailleur·euses qui en assurent la maintenance générale, l’adaptation contextuelle, la traduction, la validation des entrées et le cofinancement.`,
 	[Language.IT]: (fees: number, yearly: number) =>
