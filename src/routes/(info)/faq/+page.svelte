@@ -92,7 +92,7 @@
 		</div>
 	</div>
 	<div id="submissions-faq" class="min-w-0 max-xl:border-t max-sm:scroll-mt-16 xl:border-l">
-		{@render heading(navMenuItems.privacy[siteState.language], '☆')}
+		{@render heading(navMenuItems.privacy[siteState.language], '꩜')}
 		<div class="p-3 pt-6 sm:p-6 lg:max-xl:pl-10">
 			<div class="grid gap-x-8 md:max-xl:grid-cols-2">
 				{@render questions(faqPage.submissionsCol2Questions, starsAndLeaves, 0, true)}
