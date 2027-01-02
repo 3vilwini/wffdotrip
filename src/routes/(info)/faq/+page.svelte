@@ -21,6 +21,8 @@
 		else reached = isReached(projectSection) ? 'aboutTheProject' : '';
 	};
 
+	$effect(updateReached);
+
 	const textOf = (block) => block.children?.map((child) => child.text).join('') ?? '';
 
 	const withName = ([first, ...rest]) => {
