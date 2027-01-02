@@ -2,7 +2,7 @@
 	import { siteState } from '$lib/states.svelte';
 	import BlockContent from '$lib/components/blockContent/BlockContent.svelte';
 	import MobileIndexHeader from '$lib/components/index/MobileIndexHeader.svelte';
-	import { costTotalLabels, navMenuItems } from '$lib/content/misc.js';
+	import { navMenuItems } from '$lib/content/misc.js';
 	import { fly } from 'svelte/transition';
 	let { data } = $props();
 
@@ -31,21 +31,6 @@
 			return { work: work === section.title[language] ? '' : work, who, pays };
 		});
 	};
-
-	const sumOf = (unit) =>
-		data.costPage.sectionOne
-			.flatMap((section) => toItems(section, 'EN'))
-			.flatMap((item) => item.pays ?? [])
-			.filter((pay) => pay.includes(unit))
-			.reduce((sum, pay) => sum + parseFloat(pay), 0);
-
-	let total = $derived({
-		work: costTotalLabels.total[siteState.language],
-		pays: [
-			`${sumOf('flat fee')}€ ${costTotalLabels.oneOff[siteState.language]}`,
-			`${sumOf('year') + sumOf('month') * 12}€ ${costTotalLabels.yearly[siteState.language]}`
-		]
-	});
 </script>
 
 {#snippet costItem({ work = '', who = '', pays = [] })}
@@ -83,11 +68,6 @@
 			</div>
 		</div>
 	{/each}
-	<div class="border-b bg-lightgrey p-4 lg:grid lg:grid-cols-[1fr_4fr] lg:px-3">
-		<div class="lg:col-start-2">
-			{@render costItem(total)}
-		</div>
-	</div>
 	<div class="mx-auto flex w-full max-w-[1500px] flex-col gap-16 p-3 pt-16 sm:p-16">
 		<div class="mx-auto max-w-3xl text-center font-mono text-xs">
 			<BlockContent value={data.costPage.sectionTwo[siteState.language]}></BlockContent>
