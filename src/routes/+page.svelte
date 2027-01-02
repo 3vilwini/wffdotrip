@@ -131,7 +131,7 @@
 		{#if data.resident?.question?.EN}
 			<p
 				lang="en"
-				class="absolute inset-x-0 top-10 z-1 hidden h-lvh overflow-x-clip bg-black px-3 pt-8 text-center text-[12.5vw] leading-[0.9] font-bold tracking-tighter text-balance text-lightgrey transition-[opacity,visibility] duration-500 after:fixed after:inset-x-0 after:bottom-0 after:-z-1 after:h-24 after:bg-black in-[.question]:block {isQuestionLeft
+				class="absolute inset-x-0 top-10 z-1 hidden h-lvh overflow-x-clip bg-black px-3 pt-8 text-center text-[12.5vw] leading-[0.9] font-bold tracking-tighter text-balance text-lightgrey transition-[opacity,visibility] duration-500 after:fixed after:inset-x-0 after:-bottom-24 after:-z-1 after:h-43 after:bg-white in-[.question]:block {isQuestionLeft
 					? 'invisible opacity-0'
 					: ''}"
 			>
@@ -212,12 +212,10 @@
 	</div>
 
 	<SubmitEntryButton
-		class="fixed inset-x-0 bottom-3 z-4 mx-auto w-max border border-dashed bg-clip-padding outline-none! max-w-[calc(100%-1.5rem)] px-3 py-2 sm:hidden {siteState.language ===
+		class="fixed inset-x-0 bottom-3 z-4 mx-auto w-max border border-dashed border-black bg-clip-padding outline-none! max-w-[calc(100%-1.5rem)] px-3 py-2 sm:hidden {siteState.language ===
 		Language.EN
 			? 'text-xl'
-			: 'text-base'} {questionWords.length && !isQuestionLeft
-			? 'border-white'
-			: 'border-black'}"
+			: 'text-base'}"
 	></SubmitEntryButton>
 
 	<div class="sm:hidden">
