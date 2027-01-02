@@ -39,7 +39,7 @@
 	});
 
 	const addRow = (row) => {
-		passQuestion();
+		isBannerDismissed = true;
 		selectedRowMobile = row;
 		if (selectedRows.length < 10) {
 			if (selectedRows.find((r) => r.id === row.id)) {
@@ -83,15 +83,16 @@
 	let listStart = $state();
 
 	let scrolled = $state(0);
-	let questionLength = $state(0);
-	let isQuestionLeft = $derived(scrolled >= questionLength);
-	let bannerDrop = $derived(questionLength ? Math.min(scrolled / questionLength, 1) : 0);
+	let bannerHeight = $state(0);
+	let bannerDrop = $derived(bannerHeight ? Math.min(scrolled / (bannerHeight - 104), 1) : 0);
+	let isBannerDismissed = $state(false);
+	let isBannerGone = $derived(isBannerDismissed || bannerDrop === 1);
 
 	let questionWords = $derived(data.resident?.question?.EN?.trim().split(/\s+/) ?? []);
 	let activeWord = $state(0);
 	$effect(() => {
 		if (
-			isQuestionLeft ||
+			isBannerGone ||
 			!questionWords.length ||
 			!matchMedia('(width < 40rem) and (prefers-reduced-motion: no-preference)').matches
 		)
@@ -102,46 +103,43 @@
 		}, 500);
 		return () => clearInterval(timer);
 	});
-	let logoCollapse = $derived(Math.min(Math.max(0, scrolled - questionLength) / 40, 1));
+	let logoCollapse = $derived(Math.min(scrolled / 40, 1));
 	let headerHeight = $derived(104 - 40 * logoCollapse);
 	const onscroll = () => {
 		scrolled = Math.max(0, window.scrollY);
-	};
-
-	const passQuestion = () => {
-		if (!isQuestionLeft) window.scrollTo({ top: questionLength });
+		if (!scrolled) isBannerDismissed = false;
 	};
 
 	const backToListStart = async () => {
+		isBannerDismissed = true;
 		await tick();
 		if (listStart.getBoundingClientRect().top < 0) listStart.scrollIntoView();
-		else passQuestion();
 	};
 </script>
 
 <svelte:window {onscroll} />
 
-<div class="max-sm:sticky max-sm:top-0 max-sm:min-h-dvh">
+<div
+	class="max-sm:relative max-sm:min-h-dvh max-sm:overflow-clip max-sm:in-[.question]:min-h-[calc(200lvh-6.5rem)]"
+>
 	{#if data.resident?.question?.EN}
 		<p
 			lang="en"
+			bind:offsetHeight={bannerHeight}
 			style:translate="0 {bannerDrop * 100}%"
-			class="question-banner fixed inset-x-0 top-26 z-6 hidden h-[calc(100lvh-6.5rem)] will-change-transform overflow-x-clip bg-white pb-[calc(100lvh-100svh+4rem)] text-center text-[9.6vw] leading-[0.9] font-bold tracking-tighter text-balance text-lightgrey max-sm:in-[.question]:flex {bannerDrop ===
-			1
+			class="question-banner fixed inset-x-0 top-26 z-6 hidden h-lvh items-center will-change-transform overflow-x-clip bg-black px-3 pb-[calc(100lvh-100svh+6.5rem)] text-center text-[9.6vw] leading-[0.9] font-bold tracking-tighter text-balance text-lightgrey max-sm:in-[.question]:flex {isBannerGone
 				? 'invisible'
 				: ''}"
 		>
-			<span class="flex w-full items-center bg-black px-3">
-				<span class="w-full">
-					{#each questionWords as word, idx}
-						<span
-							data-word={word}
-							class="relative inline-block {idx === activeWord
-								? 'text-transparent after:absolute after:-inset-x-4 after:top-0 after:font-serif after:text-[1.15em] after:leading-[0.71] after:font-normal after:tracking-tight after:whitespace-nowrap after:text-purple after:content-[attr(data-word)]'
-								: ''}">{word}</span
-						>{' '}
-					{/each}
-				</span>
+			<span class="w-full">
+				{#each questionWords as word, idx}
+					<span
+						data-word={word}
+						class="relative inline-block {idx === activeWord
+							? 'text-transparent after:absolute after:-inset-x-4 after:top-0 after:font-serif after:text-[1.15em] after:leading-[0.71] after:font-normal after:tracking-tight after:whitespace-nowrap after:text-purple after:content-[attr(data-word)]'
+							: ''}">{word}</span
+					>{' '}
+				{/each}
 			</span>
 		</p>
 	{/if}
@@ -164,7 +162,7 @@
 		<MobileFilterButton
 			isOpen={showMobileFilterPanel}
 			onclick={() => {
-				passQuestion();
+				isBannerDismissed = true;
 				showMobileFilterPanel = !showMobileFilterPanel;
 			}}
 		></MobileFilterButton>
@@ -240,19 +238,13 @@
 	</div>
 </div>
 
-{#if data.resident?.question?.EN}
-	<div
-		bind:clientHeight={questionLength}
-		class="hidden h-[calc(100svh-6.5rem)] max-sm:in-[.question]:block"
-	></div>
-{/if}
-
 <style>
 	@supports (animation-timeline: scroll()) {
 		.question-banner {
+			position: absolute;
 			animation: banner-drop linear both;
 			animation-timeline: scroll(root);
-			animation-range: 0 calc(100svh - 6.5rem);
+			animation-range: 0 calc(100lvh - 6.5rem);
 		}
 	}
 
@@ -261,7 +253,7 @@
 			translate: 0 0;
 		}
 		to {
-			translate: 0 100%;
+			translate: 0 calc(200lvh - 13rem);
 		}
 	}
 </style>
