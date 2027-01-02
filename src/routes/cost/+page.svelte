@@ -54,7 +54,10 @@
 	const totalOf = (pattern) =>
 		pays.reduce((total, pay) => total + Number(pay.match(pattern)?.[1] ?? 0), 0);
 	let fees = $derived(totalOf(/^(\d+)€\s*flat fee$/));
-	let yearly = $derived(totalOf(/^(\d+)€\s*\/\s*month$/) * 12 + totalOf(/^(\d+)€\s*\/\s*year$/));
+	const residencyFees = 3000;
+	let yearly = $derived(
+		totalOf(/^(\d+)€\s*\/\s*month$/) * 12 + totalOf(/^(\d+)€\s*\/\s*year$/) + residencyFees
+	);
 
 	const columns = [];
 	let reached = $state(-1);
@@ -117,7 +120,10 @@
 		<MobileIndexHeader></MobileIndexHeader>
 	</div>
 	<p class="border-b px-3 py-6 font-sans text-lg leading-tight sm:px-6 lg:pl-10">
-		{costSummary[siteState.language](fees, yearly)}
+		{#each costSummary[siteState.language](fees, yearly).split(/(\d+€)/) as part, idx}
+			{#if idx % 2}<span class="font-serif text-[20.5px] leading-none tracking-[-0.01em]">{part}</span
+				>{:else}{part}{/if}
+		{/each}
 	</p>
 	<div class="grid sm:max-lg:border-b lg:grow lg:grid-cols-3 lg:grid-rows-[auto_1fr]">
 		<div bind:this={columns[0]} class="flex min-w-0 flex-col lg:col-span-2">
