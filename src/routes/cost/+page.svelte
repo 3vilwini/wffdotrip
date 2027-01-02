@@ -18,7 +18,7 @@
 			.filter(Boolean);
 
 	const isPay = (text) =>
-		/^\d+€|^(pro bono|open source|system font|police système|font di sistema|systeemlettertype)$/.test(
+		/^\d+€|^(free|gratuit|gratuito|gratis|pro bono|open source|system font|police système|font di sistema|systeemlettertype)$/.test(
 			text
 		);
 
