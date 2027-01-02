@@ -89,11 +89,11 @@
 	let descriptionHeight = $state(110);
 	let questionSize = $derived.by(() => {
 		const lines = Math.ceil((data.resident?.question?.EN?.length ?? 0) / 15);
-		return [lines, lines - 1, lines - 2, lines - 3]
+		return [lines - 1, lines - 2, lines - 3]
 			.filter((count) => count > 0)
 			.map(
 				(count) =>
-					`min(${((count === lines ? 12.5 : 11.5) * count) / lines}vw, (100svh - ${descriptionHeight + 317}px) / ${count * 0.9})`
+					`min(${(11.5 * count) / lines}vw, (100svh - ${descriptionHeight + 317}px) / ${count * 0.9})`
 			)
 			.join(', ');
 	});
