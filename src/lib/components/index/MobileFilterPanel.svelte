@@ -102,7 +102,7 @@
 				</div>
 			</div>
 			<div>
-				<div class="mb-4 font-sans text-[19px] leading-none">
+				<div class="mb-4 font-sans text-[21px] leading-none">
 					{indexHeaderLabels.worker[siteState.language]}
 				</div>
 				<div class="flex flex-col gap-2">
@@ -124,7 +124,7 @@
 				</div>
 			</div>
 			<div>
-				<div class="mb-4 font-sans text-[19px] leading-none">
+				<div class="mb-4 font-sans text-[21px] leading-none">
 					{indexHeaderLabels.contract[siteState.language]}
 				</div>
 				<div class="flex flex-col gap-2">

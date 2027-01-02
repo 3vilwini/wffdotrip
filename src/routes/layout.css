@@ -32,6 +32,8 @@
 @media (width < 40rem) {
 	:root {
 		--text-xs: 11px;
+		--text-xl: 22px;
+		--text-2xl: 26px;
 	}
 }
 

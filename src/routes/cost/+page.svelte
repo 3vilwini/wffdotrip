@@ -82,7 +82,7 @@
 										<span class="font-serif text-2xl leading-tight tracking-[-0.01em]">{who}</span>
 										<span class="font-mono text-xs">{work}</span>
 									{:else}
-										<span class="text-[22px] leading-tight tracking-[-0.01em]">{work}</span>
+										<span class="text-[22px] max-sm:text-[24px] leading-tight tracking-[-0.01em]">{work}</span>
 									{/if}
 								</div>
 								{#if pay}
@@ -105,23 +105,24 @@
 					<BlockContent value={data.costPage.sectionTwo[siteState.language]}></BlockContent>
 				</div>
 				{#each data.costPage.sectionThree as item, idx}
+					{@const [name, ...about] = withoutBlankEnd(item.description[siteState.language])}
 					<div
 						class="relative border border-dashed p-4 hover:bg-purple/50 [&_a]:no-underline [&_a]:after:absolute [&_a]:after:inset-0 [&_p]:static"
 					>
 						<div
 							class="{idx % 2 === 0
-								? 'font-sans text-[22px]'
-								: 'font-serif text-2xl'} mb-2 leading-8 tracking-[-0.01em]"
+								? 'font-sans text-[22px] max-sm:text-[24px]'
+								: 'font-serif text-2xl'} tracking-[-0.01em]"
 						>
-							{item.title[siteState.language]}
+							<BlockContent value={[name]}></BlockContent>
 						</div>
+						<div class="mb-4 font-mono text-xs">{item.title[siteState.language]}</div>
 						<div
 							class="font-mono text-xs leading-[1.4] {item.sponsors?.length
 								? '[&>p:last-of-type]:inline'
 								: ''}"
 						>
-							<BlockContent value={withoutBlankEnd(item.description[siteState.language])}
-							></BlockContent>
+							<BlockContent value={about}></BlockContent>
 							{#if item.sponsors?.length}
 								<span>
 									{item.sponsors

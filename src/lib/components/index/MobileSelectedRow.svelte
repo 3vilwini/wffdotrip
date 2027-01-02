@@ -27,7 +27,7 @@
 {#if row}
 	<div
 		in:slide={{ duration: 150 }}
-		class="fixed bottom-0 z-20 max-h-[calc(100dvh-55px)] w-full overflow-auto border-t bg-lightgrey"
+		class="fixed bottom-0 z-20 max-h-[calc(100dvh-55px)] w-full overflow-auto border-t bg-lightgrey [--text-lg:20px]"
 	>
 		<div class="flex flex-col pb-12">
 			<div class="flex min-h-14 flex-col">
@@ -58,7 +58,7 @@
 				<div class="flex grow flex-col gap-6 px-4 py-2">
 					<div>
 						{#if row.year}
-							<div class="text-[17.25px]">{row.year}</div>
+							<div class="text-[19.25px]">{row.year}</div>
 						{/if}
 						<div class="font-mono text-xs">
 							{#if row.job_title}
@@ -121,7 +121,7 @@
 
 					<div>
 						{#if row.contract_type}
-							<div class="text-[17.25px] tracking-[-0.01em]">
+							<div class="text-[19.25px] tracking-[-0.01em]">
 								{contractTypeOptions[row.contract_type.value][siteState.language]}
 							</div>
 						{/if}

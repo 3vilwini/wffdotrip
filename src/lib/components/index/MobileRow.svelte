@@ -9,7 +9,7 @@
 	let { row, onclick } = $props();
 </script>
 
-<div {onclick} class="flex cursor-pointer items-center gap-x-4 border-b p-4 pt-3 [--text-xs:10px] hover:bg-lightgrey">
+<div {onclick} class="flex cursor-pointer items-center gap-x-4 border-b p-4 pt-3 [--text-2xl:24px] [--text-xs:10px] hover:bg-lightgrey">
 	<div class="flex grow flex-col gap-0.25">
 		{#if row.country}
 			<div class="mb-1 flex shrink-0 items-center gap-x-2">
