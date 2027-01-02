@@ -17,12 +17,13 @@
 	let inlineImages = $derived([...images, ...images.slice(0, 4)]);
 	let gap = $derived(words.length / (inlineImages.length + 1));
 
-	const translated = (field) => field?.[siteState.language] ?? field?.EN;
-
-	let text = $derived(translated(resident.text) ?? []);
-	let bio = $derived(text.filter((block) => !block.markDefs?.length));
+	let bio = $derived(
+		(resident.text?.[siteState.language] ?? resident.text?.EN)?.filter(
+			(block) => !block.markDefs?.length
+		)
+	);
 	let links = $derived(
-		text
+		(resident.text?.EN ?? [])
 			.filter((block) => block.markDefs?.length)
 			.map(({ _key, children, markDefs }) => {
 				const spans = children.map(({ text: label, marks }) => ({
@@ -79,7 +80,7 @@
 		<div class="xl:grow">
 			<div class="pointer-events-none relative z-1 text-center">
 				<h1 class="sr-only">{resident.name}</h1>
-				<p class="mb-3 font-serif text-xl">{translated(resident.intro)}</p>
+				<p lang="en" class="mb-3 font-serif text-xl">{resident.intro?.EN}</p>
 				<h2 lang="en" class="text-[12.5vw] leading-[0.9] font-bold tracking-tighter text-balance sm:text-[9.5vw] lg:text-[6.8vw]">
 					{#each words as word, idx (idx)}
 						{@const index = inlineImages.findIndex((_, i) => Math.round((i + 1) * gap) === idx + 1)}
@@ -109,6 +110,7 @@
 				<BlockContent value={bio}></BlockContent>
 			</div>
 			<div
+				lang="en"
 				class="pointer-events-auto max-w-md max-xl:border-t xl:col-start-3 xl:row-start-1 xl:max-w-none xl:border-l"
 			>
 				{#each links as { _key, icon, label, href, isItalic, by }, idx (_key)}
@@ -134,6 +136,7 @@
 			</div>
 			{#if resident.formQuestions?.length}
 				<div
+					lang="en"
 					class="max-w-md max-sm:order-first xl:col-span-2 xl:col-start-1 xl:row-start-1 xl:max-w-none xl:p-4"
 				>
 					<div class="grid gap-3 xl:grid-cols-2 xl:h-full xl:grid-rows-[auto_1fr]">
@@ -141,12 +144,12 @@
 							<DraggableBox
 								class="pointer-events-auto border border-dashed bg-purple/50 p-4 hover:bg-transparent xl:first:row-span-2"
 							>
-								<p class="mb-2">{translated(question)}</p>
+								<p class="mb-2">{question?.EN}</p>
 								<ul class="flex gap-x-4 gap-y-1 {options?.length > 2 ? 'flex-col' : ''}">
 									{#each options ?? [] as option (option._key)}
 										<li class="flex items-start gap-2">
 											<span aria-hidden="true" class="mt-0.5 size-2.5 shrink-0 border"></span>
-											{translated(option)}
+											{option.EN}
 										</li>
 									{/each}
 								</ul>
