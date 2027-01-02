@@ -61,7 +61,9 @@
 								// formButtonPrimary:
 								// 	'!self-end !text-black !rounded-none !bg-transparent ![appearence:none]  !text-xs  !border-none !shadow-none !rounded-none !w-min !p-0 hover:underline',
 								headerTitle: '!text-xl sm:!text-2xl !font-normal !text-left !text-black',
-								headerSubtitle: linkFailed ? '!hidden' : '!text-left',
+								headerSubtitle: linkFailed
+									? '!hidden'
+									: '!text-xs !mt-4 !font-mono !text-left !text-black',
 								verificationLinkStatusIconBox: '!hidden',
 								verificationLinkStatusText: '!hidden',
 								formHeader: '!text-lg',

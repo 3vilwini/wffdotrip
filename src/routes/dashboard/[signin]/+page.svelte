@@ -32,7 +32,7 @@
 				footer: '!hidden',
 				header: '!font-mono !text-xs',
 				headerTitle: '!text-xs !font-normal !text-black',
-				headerSubtitle: linkFailed ? '!hidden' : '',
+				headerSubtitle: linkFailed ? '!hidden' : '!text-xs !mt-4 !text-black',
 				verificationLinkStatusIconBox: '!hidden',
 				verificationLinkStatusText: '!hidden',
 				formHeader: '!text-xs',
