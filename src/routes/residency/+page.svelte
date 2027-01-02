@@ -1,7 +1,6 @@
 <script lang="ts">
 	import logo2 from '$lib/assets/logo2.png';
 	import DraggableBox from '$lib/components/DraggableBox.svelte';
-	import EnlargingImage from '$lib/components/EnlargingImage.svelte';
 	import BlockContent from '$lib/components/blockContent/BlockContent.svelte';
 	import CurrentResidentBanner from '$lib/components/index/CurrentResidentBanner.svelte';
 	import MobileIndexHeader from '$lib/components/index/MobileIndexHeader.svelte';
@@ -24,11 +23,7 @@
 
 	let activeImage = $state(0);
 	$effect(() => {
-		if (
-			!images.length ||
-			!matchMedia('(width >= 40rem) and (prefers-reduced-motion: no-preference)').matches
-		)
-			return;
+		if (!images.length || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 		const timer = setInterval(() => (activeImage = (activeImage + 1) % images.length), 500);
 		return () => clearInterval(timer);
 	});
@@ -50,6 +45,17 @@
 			})
 	);
 </script>
+
+{#snippet rotatingImage()}
+	{#each images as image, idx (image._key)}
+		<img
+			src={getThumbnailImg(image)}
+			alt={image.alt ?? ''}
+			draggable="false"
+			class="w-full {idx === activeImage ? '' : 'hidden'}"
+		/>
+	{/each}
+{/snippet}
 
 <div class="sticky top-0 z-10 bg-white sm:hidden">
 	<MobileIndexHeader></MobileIndexHeader>
@@ -90,23 +96,16 @@
 					</h2>
 					{#if images.length}
 						<DraggableBox class="pointer-events-auto absolute inset-0 m-auto hidden h-fit w-[9vw] border transition-[width] hover:w-[22vw] sm:block">
-							{#each images as image, idx (image._key)}
-								<img
-									src={getThumbnailImg(image)}
-									alt={image.alt ?? ''}
-									draggable="false"
-									class="w-full {idx === activeImage ? '' : 'hidden'}"
-								/>
-							{/each}
+							{@render rotatingImage()}
 						</DraggableBox>
 					{/if}
 				</div>
 			</div>
-			<div class="relative mt-6 h-[65vw] sm:hidden" data-bounds>
-				{#each images.slice(0, 3) as image, index (image._key)}
-					<EnlargingImage {image} position={data.positions[index]} class="w-32"></EnlargingImage>
-				{/each}
-			</div>
+			{#if images.length}
+				<div class="mt-6 flex h-[65vw] items-center justify-center sm:hidden">
+					<div class="w-[48vw] border">{@render rotatingImage()}</div>
+				</div>
+			{/if}
 		</div>
 		<div
 			class="pointer-events-none grid gap-8 font-mono text-xs leading-[1.4] md:-mx-6 md:grid-cols-2 md:gap-0 md:border-t xl:grid-cols-4"
@@ -160,13 +159,6 @@
 							</div>
 						{/each}
 					</div>
-				</div>
-			{/if}
-			{#if images.length > 3}
-				<div class="pointer-events-auto relative order-first h-[65vw] sm:hidden" data-bounds>
-					{#each images.slice(3) as image, index (image._key)}
-						<EnlargingImage {image} position={data.positions[index + 3]} class="w-32"></EnlargingImage>
-					{/each}
 				</div>
 			{/if}
 		</div>
