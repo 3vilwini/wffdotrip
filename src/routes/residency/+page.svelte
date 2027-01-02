@@ -119,7 +119,7 @@
 								target="_blank"
 								rel="noopener noreferrer"
 								class="mr-1 after:absolute after:inset-0 {!icon
-									? 'underline'
+									? ''
 									: idx % 2 === 0
 										? 'font-sans text-lg leading-tight tracking-[-0.01em]'
 										: 'font-serif text-[20.5px] leading-tight tracking-[-0.01em]'}">{label}</a
