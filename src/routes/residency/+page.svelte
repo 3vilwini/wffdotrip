@@ -57,7 +57,7 @@
 	class="relative isolate flex flex-col gap-8 overflow-x-clip p-3 pt-12 sm:p-6 sm:pt-12 sm:pl-20 lg:pr-20 xl:pb-0"
 >
 	<div
-		class="relative flex flex-col gap-8 xl:min-h-[calc(100dvh-6.5rem)] xl:gap-4 xl:pb-3"
+		class="relative flex flex-col gap-8 xl:min-h-[calc(100dvh-6.5rem)] xl:gap-4"
 		data-bounds
 	>
 		<div class="xl:grow">
@@ -87,20 +87,20 @@
 			</div>
 		</div>
 		<div
-			class="pointer-events-none grid gap-8 font-mono text-xs leading-[1.4] xl:min-h-80 xl:grid-cols-3 xl:gap-6"
+			class="pointer-events-none grid gap-8 font-mono text-xs leading-[1.4] xl:-mx-6 xl:min-h-80 xl:grid-cols-4 xl:gap-0 xl:border-t"
 		>
 			<div
-				class="pointer-events-auto max-w-md xl:col-start-3 xl:mb-8 xl:self-end [&_a:not([href*='are.na'])]:font-sans [&_a:not([href*='are.na'])]:text-lg [&_a:not([href*='are.na'])]:no-underline sm:[&_a:not([href*='are.na'])]:text-sm"
+				class="pointer-events-auto max-w-md xl:col-start-4 xl:max-w-none xl:p-4 [&_a:not([href*='are.na'])]:font-sans [&_a:not([href*='are.na'])]:text-lg [&_a:not([href*='are.na'])]:no-underline sm:[&_a:not([href*='are.na'])]:text-sm"
 			>
 				<BlockContent value={translated(resident.text)}></BlockContent>
 			</div>
 			{#if resident.formQuestions?.length}
 				<div
-					class="grid max-w-md gap-3 max-sm:order-first xl:col-span-2 xl:col-start-1 xl:row-start-1 xl:mb-8 xl:max-w-none xl:grid-cols-3 xl:items-start xl:self-end"
+					class="grid max-w-md gap-3 max-sm:order-first xl:col-span-3 xl:col-start-1 xl:row-start-1 xl:max-w-none xl:grid-cols-3 xl:gap-0"
 				>
 					{#each resident.formQuestions as { _key, question, options } (_key)}
 						<DraggableBox
-							class="pointer-events-auto border border-dashed bg-purple/50 p-4 hover:bg-transparent"
+							class="border border-dashed bg-purple/50 p-4 hover:bg-transparent max-xl:pointer-events-auto xl:border-0 xl:border-r xl:border-solid xl:bg-transparent"
 						>
 							<p class="mb-2">{translated(question)}</p>
 							<ul class="flex gap-x-4 gap-y-1 {options?.length > 2 ? 'flex-col' : ''}">
