@@ -27,6 +27,7 @@
 			.map(({ _key, children, markDefs }) => {
 				const spans = children.map(({ text: label, marks }) => ({
 					label: label.trim(),
+					isItalic: marks?.includes('em'),
 					href: markDefs.find((mark) => marks?.includes(mark._key))?.href
 				}));
 				const first = spans.findIndex((span) => span.href);
@@ -110,7 +111,7 @@
 			<div
 				class="pointer-events-auto max-w-md max-xl:border-t xl:col-start-3 xl:row-start-1 xl:max-w-none xl:border-l"
 			>
-				{#each links as { _key, icon, label, href, by }, idx (_key)}
+				{#each links as { _key, icon, label, href, isItalic, by }, idx (_key)}
 					<div class="relative flex gap-2 border-b py-2.5 last:border-b-0 leading-tight hover:bg-purple/50 xl:px-4">
 						{#if icon}<span class="font-sans text-lg leading-tight">{icon}</span>{/if}
 						<div>
@@ -118,7 +119,7 @@
 								{href}
 								target="_blank"
 								rel="noopener noreferrer"
-								class="mr-1 after:absolute after:inset-0 {!icon
+								class="mr-1 after:absolute after:inset-0 {isItalic ? 'italic' : ''} {!icon
 									? ''
 									: idx % 2 === 0
 										? 'font-sans text-lg leading-tight tracking-[-0.01em]'
