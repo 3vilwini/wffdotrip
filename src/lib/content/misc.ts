@@ -246,6 +246,12 @@ export const fieldLabels = {
 };
 
 export const miscLabels = {
+	whoRunsIt: {
+		[Language.EN]: 'Who runs it?',
+		[Language.FR]: 'Qui la gère ?',
+		[Language.IT]: 'Chi lo gestisce?',
+		[Language.NL]: 'Wie beheert de website?'
+	},
 	confirmDelete: {
 		[Language.EN]: 'Are you sure you want to delete this entry?',
 		[Language.FR]: 'Êtes-vous sûr·e de vouloir supprimer cette entrée ?',

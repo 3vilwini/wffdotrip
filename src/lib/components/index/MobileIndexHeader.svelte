@@ -1,13 +1,10 @@
 <script lang="ts">
-	import { siteState } from '$lib/states.svelte';
 	import logo from '$lib/assets/logo.png';
 	import logo2 from '$lib/assets/logo2.png';
 	import MobileLanguageSelector from './MobileLanguageSelector.svelte';
 	import MobileLanguageMenu from './MobileLanguageMenu.svelte';
 	import MobileNavSelector from './MobileNavSelector.svelte';
 	import MobileNavMenu from './MobileNavMenu.svelte';
-	import { navMenuItems } from '$lib/content/misc';
-	import { page } from '$app/state';
 	import { resolve } from '$app/paths';
 
 	let { logoCollapse = null } = $props();
@@ -43,13 +40,6 @@
 				/>
 			{/if}
 		</a>
-		<div
-			class="font-mono text-xs leading-[1.4] {page.url.pathname === '/cost'
-				? 'hidden sm:flex'
-				: 'hidden'}"
-		>
-			{navMenuItems.cost[siteState.language]}
-		</div>
 		<div class="flex items-center justify-end gap-4 sm:w-38 sm:opacity-0 sm:pointer-events-none">
 			<div onclick={toggleLanguageMenu}>
 				<MobileLanguageSelector bind:showMobileLanguageMenu></MobileLanguageSelector>
