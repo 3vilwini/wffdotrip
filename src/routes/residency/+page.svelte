@@ -13,13 +13,17 @@
 	let resident = $derived(data.resident);
 	let images = $derived(resident.images?.filter((image) => image.asset).slice(0, 6) ?? []);
 
-	let questionSize = $derived.by(() => {
-		const sizes = [2, 3, 4, 5, 6].map((lines) => {
-			const width = (195 * lines) / (resident.question?.EN?.length || 1);
-			return `min(${width}cqw, (100cqh - 3rem) / ${0.9 * lines + 0.1})`;
-		});
-		return `max(${sizes.join(', ')})`;
-	});
+	let questionLength = $derived(resident.question?.EN?.length || 1);
+	let questionLines = $derived(Math.ceil(questionLength / 25));
+	let questionSize = $derived(
+		[0, 1, 2]
+			.map((extra) => questionLines + extra)
+			.map(
+				(lines) =>
+					`min(${(195 * lines) / questionLength}cqw, (100cqh - 3rem) / ${0.9 * lines + 0.1})`
+			)
+			.join(', ')
+	);
 
 	let activeImage = $state(0);
 	$effect(() => {
@@ -86,12 +90,12 @@
 	<div
 		class="relative flex flex-col gap-8 md:min-h-[calc(100dvh-6.5rem)] md:gap-12"
 	>
-		<div class="relative z-1 md:min-h-72 md:grow">
+		<div class="relative z-1 md:min-h-[calc(27vw+3rem)] md:grow xl:min-h-72">
 			<div class="pointer-events-none text-center md:absolute md:inset-0 md:flex md:flex-col md:justify-center md:[container-type:size]">
 				<h1 class="sr-only">{resident.name}</h1>
 				<p lang="en" class="mb-3 font-serif text-xl">{resident.intro?.EN}</p>
 				<div class="relative">
-					<h2 lang="en" style:--question-size={questionSize} class="text-[12.5vw] leading-[0.9] font-bold tracking-tighter text-balance sm:text-[9.5vw] md:text-(length:--question-size)">
+					<h2 lang="en" style:--question-size="max({questionSize})" style:--question-width="{questionLength / (1.95 * questionLines)}em" class="text-[12.5vw] leading-[0.9] font-bold tracking-tighter text-balance sm:text-[9.5vw] md:mx-auto md:max-w-(--question-width) md:text-(length:--question-size)">
 						{resident.question?.EN}
 					</h2>
 					{#if images.length}
