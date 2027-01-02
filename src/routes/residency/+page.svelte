@@ -1,5 +1,6 @@
 <script lang="ts">
 	import logo2 from '$lib/assets/logo2.png';
+	import DraggableBox from '$lib/components/DraggableBox.svelte';
 	import EnlargingImage from '$lib/components/EnlargingImage.svelte';
 	import BlockContent from '$lib/components/blockContent/BlockContent.svelte';
 	import CurrentResidentBanner from '$lib/components/index/CurrentResidentBanner.svelte';
@@ -7,10 +8,22 @@
 	import SubmitEntryButton from '$lib/components/index/SubmitEntryButton.svelte';
 	import { resolve } from '$app/paths';
 	import { siteState } from '$lib/states.svelte';
+	import { getThumbnailImg } from '$lib/sanity';
 
 	let { data } = $props();
 	let resident = $derived(data.resident);
 	let images = $derived(resident.images?.filter((image) => image.asset).slice(0, 6) ?? []);
+
+	let activeImage = $state(0);
+	$effect(() => {
+		if (
+			!images.length ||
+			!matchMedia('(width >= 40rem) and (prefers-reduced-motion: no-preference)').matches
+		)
+			return;
+		const timer = setInterval(() => (activeImage = (activeImage + 1) % images.length), 500);
+		return () => clearInterval(timer);
+	});
 
 	const translated = (field) => field?.[siteState.language] ?? field?.EN;
 
@@ -56,6 +69,18 @@
 <div
 	class="relative isolate flex flex-col gap-8 overflow-x-clip p-3 pt-12 sm:p-6 sm:pt-12 sm:pl-20 lg:pr-20 xl:pb-0"
 >
+	{#if images.length}
+		<DraggableBox class="absolute top-6 right-6 z-2 hidden w-[9vw] border sm:block lg:right-20">
+			{#each images as image, idx (image._key)}
+				<img
+					src={getThumbnailImg(image)}
+					alt={image.alt ?? ''}
+					draggable="false"
+					class="w-full {idx === activeImage ? '' : 'hidden'}"
+				/>
+			{/each}
+		</DraggableBox>
+	{/if}
 	<div
 		class="relative flex flex-col gap-8 xl:min-h-[calc(100dvh-6.5rem)] xl:gap-4"
 	>
