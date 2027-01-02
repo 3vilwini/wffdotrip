@@ -48,7 +48,8 @@
 	let reached = $state(-1);
 
 	const updateReached = () => {
-		reached = columns.findLastIndex((column) => column.getBoundingClientRect().top <= 65);
+		const tops = columns.map((column) => column.getBoundingClientRect().top);
+		reached = tops.indexOf(Math.max(...tops.filter((top) => top <= 65)));
 	};
 
 	$effect(updateReached);
@@ -69,7 +70,10 @@
 {/snippet}
 
 {#snippet line({ work, who, pay }, className, isSans = false)}
-	<div class="flex items-baseline justify-between gap-4 {className}">
+	{@const [amount, unit] = pay.match(/^(\d+€)\s*(.*)$/)?.slice(1) ?? ['', pay]}
+	<div
+		class="flex items-baseline justify-between gap-4 max-sm:items-center max-sm:border-b max-sm:p-4 max-sm:pt-3 max-sm:[--text-xs:10px] {className}"
+	>
 		<div>
 			{#if who}
 				<span
@@ -77,16 +81,17 @@
 						? 'font-sans text-lg'
 						: 'font-serif text-[20.5px]'} leading-tight tracking-[-0.01em]">{who}</span
 				>
-				<span class="font-mono text-xs">{work}</span>
+				<span class="font-mono text-xs max-sm:block">{work}</span>
 			{:else}
 				<span class="text-lg leading-tight tracking-[-0.01em]">{work}</span>
 			{/if}
 		</div>
 		{#if pay}
 			<span
-				class="rounded-full border px-2 py-1 font-mono text-xs leading-none whitespace-nowrap"
+				class="rounded-full border px-2 py-1 font-mono text-xs leading-none whitespace-nowrap max-sm:flex max-sm:flex-col max-sm:items-center max-sm:rounded-none max-sm:border-dashed max-sm:leading-normal"
 			>
-				{pay}
+				{#if amount}<span class="max-sm:font-sans max-sm:text-base">{amount}</span>{/if}
+				{unit}
 			</span>
 		{/if}
 	</div>
@@ -96,7 +101,7 @@
 	<div class="sticky top-0 z-10 bg-white">
 		<MobileIndexHeader></MobileIndexHeader>
 	</div>
-	<div class="grid max-lg:border-b lg:min-h-[calc(100dvh-7.5rem)] lg:grid-cols-4">
+	<div class="grid sm:max-lg:border-b lg:min-h-[calc(100dvh-7.5rem)] lg:grid-cols-4">
 		<div bind:this={columns[0]} class="flex min-w-0 flex-col lg:col-span-2">
 			{@render heading(0, '♡')}
 			<div class="grow">
@@ -109,8 +114,8 @@
 			{@render heading(1, '꩜')}
 			<div class="grow">
 				{#each tools as section}
-					<div class="border-b p-4 lg:px-3">
-						<div class="mb-2 font-mono text-xs">{section.title[siteState.language]}</div>
+					<div class="sm:border-b sm:p-4 lg:px-3">
+						<div class="font-mono text-xs max-sm:border-b max-sm:px-4 max-sm:py-2 sm:mb-2">{section.title[siteState.language]}</div>
 						{#each toItems(section).toSorted(byName) as tool}
 							{@render line(tool, 'py-0.5')}
 						{/each}
@@ -118,7 +123,10 @@
 				{/each}
 			</div>
 		</div>
-		<div bind:this={columns[2]} class="flex min-w-0 flex-col lg:border-l">
+		<div
+			bind:this={columns[2]}
+			class="flex min-w-0 flex-col max-sm:order-first max-sm:border-b lg:border-l"
+		>
 			{@render heading(2, '☆')}
 			<div class="grid grow content-start gap-3 p-4 sm:max-lg:grid-cols-2 lg:px-3">
 				<div class="mb-1 font-mono text-xs sm:max-lg:col-span-2">
