@@ -8,27 +8,27 @@
 <div class="w-full">
 	<a
 		href={resolve("/faq")}
-		class="flex cursor-pointer items-center justify-center border-b border-dashed border-white bg-black px-4 py-2.5 text-base text-white"
+		class="flex cursor-pointer items-center justify-center border-b border-dashed border-white bg-black px-4 py-2.5 text-xl text-white"
 	>
 		{navMenuItems.aboutTheProject[siteState.language]}
 	</a>
 	{#if page.data.resident}
 		<a
 			href={resolve('/residency')}
-			class="flex cursor-pointer items-center justify-center border-b border-dashed border-white bg-black px-4 py-2.5 text-base text-white"
+			class="flex cursor-pointer items-center justify-center border-b border-dashed border-white bg-black px-4 py-2.5 text-xl text-white"
 		>
 			{miscLabels.currentResident[siteState.language]}
 		</a>
 	{/if}
 	<a
 		href="{resolve('/faq')}#submissions-faq"
-		class="flex cursor-pointer items-center justify-center border-b border-dashed border-white bg-black px-4 py-2.5 text-base text-white"
+		class="flex cursor-pointer items-center justify-center border-b border-dashed border-white bg-black px-4 py-2.5 text-xl text-white"
 	>
 		{navMenuItems.privacy[siteState.language]}
 	</a>
 	<a
 		href={resolve("/cost")}
-		class="flex cursor-pointer items-center justify-center border-b border-dashed border-white bg-black px-4 py-2.5 text-base text-white"
+		class="flex cursor-pointer items-center justify-center border-b border-dashed border-white bg-black px-4 py-2.5 text-xl text-white"
 	>
 		{navMenuItems.cost[siteState.language]}
 	</a>

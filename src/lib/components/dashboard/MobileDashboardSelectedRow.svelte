@@ -24,7 +24,7 @@
 </script>
 
 {#if row}
-	<div class="flex flex-col [--text-lg:20px]">
+	<div class="flex flex-col [--text-lg:22px]">
 		<div class="flex items-start justify-between p-3">
 			<div class="flex items-center gap-2">
 				<div class="flex w-6 justify-center text-center font-yarndings text-2xl leading-7.5">
@@ -41,7 +41,7 @@
 		<div class="flex grow flex-col gap-6 p-3 pb-12">
 			<div>
 				{#if row.year}
-					<div class="text-[19.25px]">{row.year}</div>
+					<div class="text-lg">{row.year}</div>
 				{/if}
 				<div class="font-mono text-xs">
 					{#if row.job_title}
@@ -100,7 +100,7 @@
 
 			<div>
 				{#if row.contract_type}
-					<div class="text-[19.25px] tracking-[-0.01em]">
+					<div class="text-lg tracking-[-0.01em]">
 						{contractTypeOptions[row.contract_type.value][siteState.language]}
 					</div>
 				{/if}

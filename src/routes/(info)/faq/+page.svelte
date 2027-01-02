@@ -92,7 +92,7 @@
 </div>
 
 <div
-	class="grid gap-8 border-b p-3 pb-8 text-base sm:p-6 sm:text-lg md:grid-cols-2 lg:pl-10 [&_em]:not-italic [&_p]:leading-tight [&_strong]:font-normal"
+	class="grid gap-8 border-b p-3 pb-8 text-lg sm:p-6 md:grid-cols-2 lg:pl-10 [&_em]:not-italic [&_p]:leading-tight [&_strong]:font-normal"
 >
 	<div class="font-sans [&_em]:font-serif">
 		<BlockContent value={intro.index}></BlockContent>

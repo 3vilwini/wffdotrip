@@ -81,7 +81,7 @@
 				<span class="mr-1 font-serif text-2xl leading-tight tracking-[-0.01em]">{who}</span>
 				<span class="font-mono text-xs">{work}</span>
 			{:else}
-				<span class="text-[22px] max-sm:text-[24px] leading-tight tracking-[-0.01em]">{work}</span>
+				<span class="text-[22px] leading-tight tracking-[-0.01em]">{work}</span>
 			{/if}
 		</div>
 		{#if pay}
@@ -130,7 +130,7 @@
 					>
 						<div
 							class="{idx % 2 === 0
-								? 'font-sans text-[22px] max-sm:text-[24px]'
+								? 'font-sans text-[22px]'
 								: 'font-serif text-2xl'} mb-2 leading-tight tracking-[-0.01em] [&_p]:mr-1 [&_p]:inline"
 						>
 							{icon}
