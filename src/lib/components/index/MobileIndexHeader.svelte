@@ -38,7 +38,7 @@
 			{#if logoCollapse !== null}
 				<img
 					src={logo}
-					class="absolute top-0 left-0 w-[197px] max-w-none"
+					class="absolute -top-2.75 left-0 w-59 max-w-none"
 					style:clip-path="inset(60% 0 0 0)"
 				/>
 			{/if}
