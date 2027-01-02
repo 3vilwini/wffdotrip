@@ -50,7 +50,7 @@ export const navMenuItems = {
 
 export const costSummary = {
 	[Language.EN]: (fees: number, yearly: number) =>
-		`This website cost ${fees}€ to set up and costs ${yearly}€ a year to keep online, including paid and pro-bono labour, a quarterly residency fee, and a suite of free and low-cost tools. It is stewarded on a voluntary basis by the platform’s partners: worker-led collectives who take on its general maintenance, contextual adaptation, translation, entry validation and co-financing.`,
+		`This website cost ${fees}€ to set up and costs ${yearly}€ a year to keep online, including paid and pro-bono labour, a quarterly residency fee, and a suite of free and low-cost tools. It is stewarded on a voluntary basis by the platform’s partners: worker-led collectives who take on the general maintenance, contextual adaptation, translation, entry validation and co-financing.`,
 	[Language.FR]: (fees: number, yearly: number) =>
 		`La création de cette plateforme a coûté ${fees}€ et son maintien en ligne coûte ${yearly}€ par an, ce qui comprend du travail rémunéré et pro bono, une rémunération trimestrielle pour la résidence et une série d’outils gratuits ou peu coûteux. Elle est portée bénévolement par ses partenaires : des collectifs de travailleur·euses qui en assurent la maintenance générale, l’adaptation contextuelle, la traduction, la validation des entrées et le cofinancement.`,
 	[Language.IT]: (fees: number, yearly: number) =>
