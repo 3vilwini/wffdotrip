@@ -147,18 +147,24 @@
 			<p
 				lang="en"
 				style:--question-size="max({questionSize})"
-				class="absolute inset-x-0 top-22.25 z-1 hidden h-lvh overflow-x-clip bg-black px-3 pt-8 text-center text-(length:--question-size) leading-[0.9] font-bold tracking-tighter text-balance text-lightgrey transition-[opacity,visibility] duration-500 after:fixed after:inset-x-0 after:-bottom-24 after:-z-1 after:h-43 after:bg-white in-[.question]:block {isQuestionLeft
-					? 'invisible opacity-0'
-					: ''}"
+				class="absolute inset-x-0 top-22.25 z-1 hidden h-lvh overflow-x-clip bg-black px-3 pt-8 text-center text-(length:--question-size) leading-[0.9] font-bold tracking-tighter text-balance text-lightgrey transition-[clip-path,visibility] duration-500 motion-reduce:transition-none after:fixed after:inset-x-0 after:-bottom-24 after:-z-1 after:h-43 after:bg-white in-[.question]:block {isQuestionLeft
+					? 'invisible [clip-path:inset(0_0_100%)]'
+					: '[clip-path:inset(0)]'}"
 			>
-				{#each questionWords as word, idx}
-					<span
-						data-word={word}
-						class="relative inline-block {idx === activeWord
-							? 'text-transparent after:absolute after:-inset-x-4 after:top-0 after:font-serif after:text-[1.15em] after:leading-[0.71] after:font-normal after:tracking-tight after:whitespace-nowrap after:text-purple after:content-[attr(data-word)]'
-							: ''}">{word}</span
-					>{' '}
-				{/each}
+				<span
+					class="block transition-transform duration-500 motion-reduce:transition-none {isQuestionLeft
+						? '-translate-y-[100lvh]'
+						: ''}"
+				>
+					{#each questionWords as word, idx}
+						<span
+							data-word={word}
+							class="relative inline-block {idx === activeWord
+								? 'text-transparent after:absolute after:-inset-x-4 after:top-0 after:font-serif after:text-[1.15em] after:leading-[0.71] after:font-normal after:tracking-tight after:whitespace-nowrap after:text-purple after:content-[attr(data-word)]'
+								: ''}">{word}</span
+						>{' '}
+					{/each}
+				</span>
 			</p>
 		{/if}
 		<MobileCountryButtons {countries} onclick={(country) => filterPanel.toggleCountry(country)}
