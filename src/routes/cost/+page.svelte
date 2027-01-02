@@ -118,10 +118,9 @@
 	<div class="sticky top-0 z-10 bg-white sm:hidden">
 		<MobileIndexHeader></MobileIndexHeader>
 	</div>
-	<p class="border-b px-3 py-6 font-sans text-lg leading-tight sm:px-6">
+	<p class="border-b px-3 py-6 font-serif text-[20.5px] leading-tight tracking-[-0.01em] sm:px-6">
 		{#each costSummary[siteState.language](fees, yearly).split(/(\d+€|WORKFORFREE\.RIP)/) as part, idx}
-			{#if idx % 2}<span class="font-serif text-[20.5px] leading-none tracking-[-0.01em]">{part}</span
-				>{:else}{part}{/if}
+			{#if idx % 2}<span class="font-sans text-lg leading-none">{part}</span>{:else}{part}{/if}
 		{/each}
 	</p>
 	<div class="grid sm:max-lg:border-b lg:grow lg:grid-cols-3 lg:grid-rows-[auto_1fr]">
