@@ -118,7 +118,7 @@
 	<div class="sticky top-0 z-10 bg-white sm:hidden">
 		<MobileIndexHeader></MobileIndexHeader>
 	</div>
-	<p class="border-b px-3 py-6 font-serif text-[20.5px] leading-tight tracking-[-0.01em] sm:px-6">
+	<p class="border-b px-3 py-6 font-serif text-[20.5px] leading-tight tracking-[-0.01em] sm:px-6 lg:px-8">
 		{#each costSummary[siteState.language](fees, yearly).split(/(\d+€|WORKFORFREE\.RIP)/) as part, idx}
 			{#if idx % 2}<span class="font-sans text-lg leading-none">{part}</span>{:else}{part}{/if}
 		{/each}
@@ -128,7 +128,7 @@
 			{@render heading(0, '♡')}
 			<div class="grow">
 				{#each workers as worker, idx}
-					{@render line(worker, 'border-b py-2.5 sm:px-6', idx % 2 === 0)}
+					{@render line(worker, 'border-b py-2.5 sm:px-6 lg:px-8', idx % 2 === 0)}
 				{/each}
 			</div>
 		</div>
@@ -139,7 +139,7 @@
 			{@render heading(1, '꩜')}
 			<div class="grow sm:grid sm:grid-cols-2 sm:max-lg:border-b">
 				{#each tools as section}
-					<div class="sm:px-6 sm:py-4 sm:not-first:border-l">
+					<div class="sm:px-6 lg:px-8 sm:py-4 sm:not-first:border-l">
 						<div class="mb-2 font-mono text-xs max-sm:hidden">{section.title[siteState.language]}</div>
 						{#each toItems(section).toSorted(byName) as tool}
 							{@render line(tool, 'py-0.5')}
@@ -153,7 +153,7 @@
 			class="flex min-w-0 flex-col max-sm:order-first max-sm:border-b lg:col-start-3 lg:row-span-2 lg:row-start-1 lg:border-l"
 		>
 			{@render heading(2, '☆')}
-			<div class="grid grow content-start gap-3 p-3 sm:p-6 sm:max-lg:grid-cols-2">
+			<div class="grid grow content-start gap-3 p-3 sm:p-6 lg:px-8 sm:max-lg:grid-cols-2">
 				{#each partners as item, idx}
 					{@const [name, ...about] = withoutBlankEnd(item.description[siteState.language])}
 					{@const [icon, ...country] = item.title[siteState.language].split(' ')}

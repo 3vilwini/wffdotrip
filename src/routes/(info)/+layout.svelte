@@ -7,7 +7,7 @@
 </script>
 
 <div class="flex w-full">
-	<div class="z-10 hidden bg-white lg:block [&_button]:-translate-x-[38.5px]">
+	<div class="z-10 hidden bg-white lg:block">
 		<IndexSidebar indexPage={data.indexPage} numRowsPerCountry={data.numRowsPerCountry}
 		></IndexSidebar>
 	</div>
