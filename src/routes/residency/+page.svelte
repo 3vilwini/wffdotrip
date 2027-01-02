@@ -14,7 +14,8 @@
 	let images = $derived(resident.images?.filter((image) => image.asset).slice(0, 6) ?? []);
 	let lifted = $state([]);
 	let words = $derived(resident.question?.EN?.split(/\s+/) ?? []);
-	let gap = $derived(words.length / (images.length + 1));
+	let inlineImages = $derived([...images, ...images.slice(0, 4)]);
+	let gap = $derived(words.length / (inlineImages.length + 1));
 
 	const translated = (field) => field?.[siteState.language] ?? field?.EN;
 </script>
@@ -65,14 +66,14 @@
 				<p class="mb-3 font-serif text-xl">{translated(resident.intro)}</p>
 				<h2 lang="en" class="text-[12.5vw] leading-[0.9] font-bold tracking-tighter text-balance sm:text-[9.5vw] lg:text-[6.8vw]">
 					{#each words as word, idx (idx)}
-						{@const index = images.findIndex((_, i) => Math.round((i + 1) * gap) === idx + 1)}
+						{@const index = inlineImages.findIndex((_, i) => Math.round((i + 1) * gap) === idx + 1)}
 						{word}
 						{#if index >= 0}
 							<span
 								class="pointer-events-auto relative hidden h-[0.72em] sm:inline-block"
-								style:aspect-ratio={images[index].asset._ref.split('-')[2].replace('x', '/')}
+								style:aspect-ratio={inlineImages[index].asset._ref.split('-')[2].replace('x', '/')}
 							>
-								{@render picture(images[index], index, undefined, 'w-full')}
+								{@render picture(inlineImages[index], index, undefined, 'w-full')}
 							</span>
 							{' '}
 						{/if}
