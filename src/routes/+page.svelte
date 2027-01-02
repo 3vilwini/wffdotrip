@@ -126,7 +126,7 @@
 		<p
 			lang="en"
 			style:translate="0 {bannerDrop * 100}%"
-			class="question-banner fixed inset-x-0 top-26 z-6 hidden h-[calc(100lvh-6.5rem)] will-change-transform items-center overflow-x-clip bg-black px-3 pb-[calc(100lvh-100svh)] text-center text-[9.6vw] leading-[0.9] font-bold tracking-tighter text-balance text-lightgrey max-sm:in-[.question]:flex {bannerDrop ===
+			class="question-banner fixed inset-x-0 top-26 z-6 hidden h-[calc(100lvh-6.5rem)] will-change-transform items-center overflow-x-clip border-b-[length:calc(100lvh-100svh+4rem)] border-white bg-black px-3 text-center text-[9.6vw] leading-[0.9] font-bold tracking-tighter text-balance text-lightgrey max-sm:in-[.question]:flex {bannerDrop ===
 			1
 				? 'invisible'
 				: ''}"
