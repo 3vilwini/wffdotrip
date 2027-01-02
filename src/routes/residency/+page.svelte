@@ -80,8 +80,8 @@
 	<div
 		class="relative flex flex-col gap-8 md:min-h-[calc(100dvh-6.5rem)] md:gap-12"
 	>
-		<div class="relative z-1 md:flex md:min-h-72 md:grow md:flex-col md:justify-center md:[container-type:size]">
-			<div class="pointer-events-none text-center">
+		<div class="relative z-1 md:min-h-72 md:grow">
+			<div class="pointer-events-none text-center md:absolute md:inset-0 md:flex md:flex-col md:justify-center md:[container-type:size]">
 				<h1 class="sr-only">{resident.name}</h1>
 				<p lang="en" class="mb-3 font-serif text-xl">{resident.intro?.EN}</p>
 				<div class="relative">
