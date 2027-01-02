@@ -101,7 +101,7 @@
 		<div
 			class="pointer-events-none grid gap-8 font-mono text-xs leading-[1.4] md:-mx-6 md:grid-cols-2 md:gap-0 md:border-t xl:grid-cols-4"
 		>
-			<div class="pointer-events-auto max-w-md md:col-start-2 md:row-start-2 md:max-w-none md:border-l md:p-4 max-xl:md:border-t xl:col-start-4 xl:row-start-1">
+			<div class="pointer-events-auto max-w-md md:col-start-2 md:row-start-2 md:max-w-none md:border-l md:px-6 md:py-4 max-xl:md:border-t xl:col-start-4 xl:row-start-1">
 				<BlockContent value={bio}></BlockContent>
 			</div>
 			<div
@@ -109,7 +109,7 @@
 				class="pointer-events-auto max-w-md max-xl:border-t max-sm:-mx-3 max-sm:max-w-none md:row-start-2 md:max-w-none xl:col-start-3 xl:row-start-1 xl:border-l"
 			>
 				{#each links as { _key, icon, label, href, isItalic, by }, idx (_key)}
-					<div class="relative flex gap-2 border-b py-2.5 last:border-b-0 leading-tight hover:bg-lightgrey max-sm:px-3 md:px-4">
+					<div class="relative flex gap-2 border-b py-2.5 last:border-b-0 leading-tight hover:bg-lightgrey max-sm:px-3 md:px-6">
 						{#if icon}<span class="font-sans text-lg leading-tight">{icon}</span>{/if}
 						<div>
 							<a
@@ -131,7 +131,7 @@
 			</div>
 			{#if resident.formQuestions?.length}
 				<div
-					class="max-w-md max-sm:order-first md:col-span-2 md:col-start-1 md:row-start-1 md:max-w-none md:p-4"
+					class="max-w-md max-sm:order-first md:col-span-2 md:col-start-1 md:row-start-1 md:max-w-none md:px-6 md:py-4"
 				>
 					<div class="grid gap-3 md:grid-cols-3 xl:grid-cols-2 xl:h-full xl:grid-rows-[auto_1fr]">
 						{#each resident.formQuestions as { _key, question, options } (_key)}
