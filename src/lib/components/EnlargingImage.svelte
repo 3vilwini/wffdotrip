@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { getImgUrl, getThumbnailImg } from '$lib/sanity';
 
-	let { image, position = { x: 50, y: 50 }, class: className = '' } = $props();
+	let { image, position, class: className = '' } = $props();
 	let large = $state(null);
 	let isFullLoaded = $state(false);
 

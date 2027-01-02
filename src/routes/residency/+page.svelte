@@ -11,9 +11,6 @@
 	let { data } = $props();
 	let resident = $derived(data.resident);
 	let images = $derived(resident.images?.filter((image) => image.asset).slice(0, 6) ?? []);
-	let words = $derived(resident.question?.EN?.split(/\s+/) ?? []);
-	let inlineImages = $derived([...images, ...images.slice(0, 4)]);
-	let gap = $derived(words.length / (inlineImages.length + 1));
 
 	const translated = (field) => field?.[siteState.language] ?? field?.EN;
 
@@ -61,26 +58,13 @@
 >
 	<div
 		class="relative flex flex-col gap-8 xl:min-h-[calc(100dvh-6.5rem)] xl:gap-4"
-		data-bounds
 	>
 		<div class="xl:grow">
 			<div class="pointer-events-none relative z-1 text-center">
 				<h1 class="sr-only">{resident.name}</h1>
 				<p lang="en" class="mb-3 font-serif text-xl">{resident.intro?.EN}</p>
 				<h2 lang="en" class="text-[12.5vw] leading-[0.9] font-bold tracking-tighter text-balance sm:text-[9.5vw] lg:text-[6.8vw]">
-					{#each words as word, idx (idx)}
-						{@const index = inlineImages.findIndex((_, i) => Math.round((i + 1) * gap) === idx + 1)}
-						{word}
-						{#if index >= 0}
-							<span
-								class="pointer-events-auto relative hidden h-[0.72em] sm:inline-block"
-								style:aspect-ratio={inlineImages[index].asset._ref.split('-')[2].replace('x', '/')}
-							>
-								<EnlargingImage image={inlineImages[index]} class="w-full"></EnlargingImage>
-							</span>
-							{' '}
-						{/if}
-					{/each}
+					{resident.question?.EN}
 				</h2>
 			</div>
 			<div class="relative mt-6 h-[65vw] sm:hidden" data-bounds>
