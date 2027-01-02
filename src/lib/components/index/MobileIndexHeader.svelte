@@ -9,6 +9,7 @@
 	import { navMenuItems } from '$lib/content/misc';
 	import { page } from '$app/state';
 	import { resolve } from '$app/paths';
+	import { fly } from 'svelte/transition';
 
 	let { logoCollapse = null } = $props();
 	let isTagShown = $derived(logoCollapse === null || logoCollapse === 1);
@@ -35,12 +36,15 @@
 	<div class="sticky top-0 flex h-16 items-center justify-between px-3">
 		<a href={resolve('/')} class="relative">
 			<img src={logo2} class="w-44 max-sm:[clip-path:inset(0_30%_0_0)] sm:w-38" />
-			{#if isTagShown}
-				<img
-					src={logo}
-					class="absolute -top-15 -left-13 w-59 max-w-none [clip-path:inset(69%_0_0_78%)] sm:hidden"
-				/>
-			{/if}
+			<div class="absolute inset-y-0 left-[70%] w-16 overflow-clip sm:hidden">
+				{#if isTagShown}
+					<img
+						transition:fly={{ x: -64, duration: 250, opacity: 1 }}
+						src={logo}
+						class="absolute -top-15 -left-43.75 w-59 max-w-none [clip-path:inset(69%_0_0_78%)]"
+					/>
+				{/if}
+			</div>
 			{#if logoCollapse !== null}
 				<img
 					src={logo}
