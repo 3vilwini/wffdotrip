@@ -7,6 +7,7 @@
 	import MobileIndexHeader from '$lib/components/index/MobileIndexHeader.svelte';
 	import SubmitEntryButton from '$lib/components/index/SubmitEntryButton.svelte';
 	import { resolve } from '$app/paths';
+	import { miscLabels } from '$lib/content/misc';
 	import { siteState } from '$lib/states.svelte';
 
 	let { data } = $props();
@@ -18,6 +19,10 @@
 	let gap = $derived(words.length / (inlineImages.length + 1));
 
 	const translated = (field) => field?.[siteState.language] ?? field?.EN;
+
+	let text = $derived(translated(resident.text) ?? []);
+	let bio = $derived(text.filter((block) => !block.markDefs?.length));
+	let links = $derived(text.filter((block) => block.markDefs?.length));
 </script>
 
 {#snippet picture(image, index, position, className)}
@@ -28,6 +33,10 @@
 		zIndex={lifted.indexOf(index) + 2}
 		onlift={() => (lifted = [...lifted.filter((i) => i !== index), index])}
 	></DraggableImage>
+{/snippet}
+
+{#snippet heading(label)}
+	<h3 class="mb-4 hidden font-sans text-xl xl:block">{translated(label)}</h3>
 {/snippet}
 
 <div class="sticky top-0 z-10 bg-white sm:hidden">
@@ -89,30 +98,37 @@
 		<div
 			class="pointer-events-none grid gap-8 font-mono text-xs leading-[1.4] xl:-mx-6 xl:min-h-80 xl:grid-cols-4 xl:gap-0 xl:border-t"
 		>
+			<div class="pointer-events-auto max-w-md xl:col-start-4 xl:max-w-none xl:border-l xl:p-4">
+				<BlockContent value={bio}></BlockContent>
+			</div>
 			<div
-				class="pointer-events-auto max-w-md xl:col-start-4 xl:max-w-none xl:p-4 [&_a:not([href*='are.na'])]:font-sans [&_a:not([href*='are.na'])]:text-lg [&_a:not([href*='are.na'])]:no-underline sm:[&_a:not([href*='are.na'])]:text-sm"
+				class="pointer-events-auto max-w-md xl:col-start-3 xl:row-start-1 xl:border-l xl:p-4 [&_a:not([href*='are.na'])]:font-sans [&_a:not([href*='are.na'])]:text-lg [&_a:not([href*='are.na'])]:no-underline sm:[&_a:not([href*='are.na'])]:text-sm"
 			>
-				<BlockContent value={translated(resident.text)}></BlockContent>
+				{@render heading(miscLabels.resources)}
+				<BlockContent value={links}></BlockContent>
 			</div>
 			{#if resident.formQuestions?.length}
 				<div
-					class="grid max-w-md gap-3 max-sm:order-first xl:col-span-3 xl:col-start-1 xl:row-start-1 xl:max-w-none xl:grid-cols-3 xl:gap-0"
+					class="max-w-md max-sm:order-first xl:col-span-2 xl:col-start-1 xl:row-start-1 xl:max-w-none xl:p-4"
 				>
-					{#each resident.formQuestions as { _key, question, options } (_key)}
-						<DraggableBox
-							class="border border-dashed bg-purple/50 p-4 hover:bg-transparent max-xl:pointer-events-auto xl:border-0 xl:border-r xl:border-solid xl:bg-transparent"
-						>
-							<p class="mb-2">{translated(question)}</p>
-							<ul class="flex gap-x-4 gap-y-1 {options?.length > 2 ? 'flex-col' : ''}">
-								{#each options ?? [] as option (option._key)}
-									<li class="flex items-start gap-2">
-										<span aria-hidden="true" class="mt-0.5 size-2.5 shrink-0 border"></span>
-										{translated(option)}
-									</li>
-								{/each}
-							</ul>
-						</DraggableBox>
-					{/each}
+					{@render heading(miscLabels.formQuestions)}
+					<div class="grid gap-3 xl:grid-cols-2 xl:grid-rows-[auto_1fr] xl:items-start">
+						{#each resident.formQuestions as { _key, question, options } (_key)}
+							<DraggableBox
+								class="pointer-events-auto border border-dashed bg-purple/50 p-4 hover:bg-transparent xl:first:row-span-2"
+							>
+								<p class="mb-2">{translated(question)}</p>
+								<ul class="flex gap-x-4 gap-y-1 {options?.length > 2 ? 'flex-col' : ''}">
+									{#each options ?? [] as option (option._key)}
+										<li class="flex items-start gap-2">
+											<span aria-hidden="true" class="mt-0.5 size-2.5 shrink-0 border"></span>
+											{translated(option)}
+										</li>
+									{/each}
+								</ul>
+							</DraggableBox>
+						{/each}
+					</div>
 				</div>
 			{/if}
 			{#if images.length > 3}
