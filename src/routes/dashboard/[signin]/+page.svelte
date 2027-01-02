@@ -33,6 +33,8 @@
 				header: '!font-mono !text-xs',
 				headerTitle: '!text-xs !font-normal !text-black',
 				headerSubtitle: linkFailed ? '!hidden' : '',
+				verificationLinkStatusIconBox: '!hidden',
+				verificationLinkStatusText: '!hidden',
 				formHeader: '!text-xs',
 				formHeaderSubtitle: '!text-xs !mt-4 !text-black',
 				identityPreview: '!border !p-2 !mt-4 !text-xs !text-black',
