@@ -81,7 +81,7 @@
 {#snippet line({ work, who, pay }, className, isSans = false)}
 	{@const [amount, unit] = pay.match(/^(\d+€)\s*(.*)$/)?.slice(1) ?? ['', pay]}
 	<div
-		class="flex items-baseline justify-between gap-4 max-sm:items-center max-sm:border-b max-sm:p-4 max-sm:pt-3 max-sm:[--text-xs:10px] {className}"
+		class="flex items-baseline justify-between gap-4 max-sm:items-center max-sm:border-b max-sm:p-3 max-sm:[--text-xs:10px] {className}"
 	>
 		<div>
 			{#if who}
@@ -116,7 +116,7 @@
 	<div class="sticky top-0 z-10 bg-white sm:hidden">
 		<MobileIndexHeader></MobileIndexHeader>
 	</div>
-	<p class="border-b p-4 py-6 font-sans text-lg leading-tight lg:px-3">
+	<p class="border-b px-3 py-6 font-sans text-lg leading-tight sm:px-6 lg:pl-10">
 		{costSummary[siteState.language](fees, yearly)}
 	</p>
 	<div class="grid sm:max-lg:border-b lg:grow lg:grid-cols-3 lg:grid-rows-[auto_1fr]">
@@ -124,7 +124,7 @@
 			{@render heading(0, '♡')}
 			<div class="grow">
 				{#each workers as worker, idx}
-					{@render line(worker, 'border-b px-4 py-2.5 lg:px-3', idx % 2 === 0)}
+					{@render line(worker, 'border-b py-2.5 sm:px-6 lg:pr-3 lg:pl-10', idx % 2 === 0)}
 				{/each}
 			</div>
 		</div>
@@ -135,7 +135,7 @@
 			{@render heading(1, '꩜')}
 			<div class="grow sm:grid sm:grid-cols-2 sm:max-lg:border-b">
 				{#each tools as section}
-					<div class="sm:p-4 sm:not-first:border-l lg:px-3">
+					<div class="sm:p-4 sm:first:pl-6 sm:last:pr-6 sm:not-first:border-l lg:first:pl-10 lg:last:pr-3">
 						<div class="mb-2 font-mono text-xs max-sm:hidden">{section.title[siteState.language]}</div>
 						{#each toItems(section).toSorted(byName) as tool}
 							{@render line(tool, 'py-0.5')}
@@ -149,7 +149,7 @@
 			class="flex min-w-0 flex-col max-sm:order-first max-sm:border-b lg:col-start-3 lg:row-span-2 lg:row-start-1 lg:border-l"
 		>
 			{@render heading(2, '☆')}
-			<div class="grid grow content-start gap-3 p-4 sm:max-lg:grid-cols-2 lg:px-3">
+			<div class="grid grow content-start gap-3 p-3 sm:max-lg:grid-cols-2 sm:max-lg:p-6 lg:py-4">
 				{#each partners as item, idx}
 					{@const [name, ...about] = withoutBlankEnd(item.description[siteState.language])}
 					{@const [icon, ...country] = item.title[siteState.language].split(' ')}

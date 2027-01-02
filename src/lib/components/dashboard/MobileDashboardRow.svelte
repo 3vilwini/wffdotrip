@@ -163,7 +163,11 @@
 	{/if}
 </div>
 
-<div class="fixed -bottom-px left-0 w-full bg-lightgrey">
+<div
+	class="fixed -bottom-px left-0 w-full bg-lightgrey transition-[visibility] {showExpandedEntry
+		? ''
+		: 'invisible'}"
+>
 	<div
 		class="z-30 {showExpandedEntry
 			? 'h-[calc(100dvh-62px)]'
