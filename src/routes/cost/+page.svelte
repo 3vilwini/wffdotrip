@@ -100,7 +100,7 @@
 	<div class="sticky top-0 z-10 bg-white">
 		<MobileIndexHeader></MobileIndexHeader>
 	</div>
-	<div class="grid border-b lg:grid-cols-3">
+	<div class="grid max-lg:border-b lg:min-h-[calc(100dvh-7.5rem)] lg:grid-cols-3">
 		<div bind:this={columns[0]} class="min-w-0">
 			{@render heading(0)}
 			{#each workers as worker}
