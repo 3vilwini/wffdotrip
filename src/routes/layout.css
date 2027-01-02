@@ -29,6 +29,12 @@
 	--text-xs: 10px;
 }
 
+@media (width < 40rem) {
+	:root {
+		--text-xs: 12px;
+	}
+}
+
 .light {
 	--color-black: #1a1a1a;
 	--color-white: #f8f8f8;
