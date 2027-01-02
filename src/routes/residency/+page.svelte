@@ -136,7 +136,7 @@
 					<div class="grid gap-3 md:grid-cols-3 xl:grid-cols-2 xl:h-full xl:grid-rows-[auto_1fr]">
 						{#each resident.formQuestions as { _key, question, options } (_key)}
 							<div
-								class="pointer-events-auto border border-dashed p-4 not-hover:bg-lightgrey not-hover:in-[.pink,.question]:bg-purple/50 xl:first:row-span-2"
+								class="pointer-events-auto border border-dashed p-4 not-hover:in-[.pink,.question]:bg-purple/50 xl:first:row-span-2"
 							>
 								<p class="mb-2">{translated(question)}</p>
 								<ul class="flex gap-x-4 gap-y-1 {options?.length > 2 ? 'flex-col' : ''}">
