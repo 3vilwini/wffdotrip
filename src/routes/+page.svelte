@@ -131,7 +131,7 @@
 		{#if data.resident?.question?.EN}
 			<p
 				lang="en"
-				class="absolute inset-x-0 top-10 z-1 hidden h-dvh bg-white px-3 pt-8 text-center text-[12.5vw] leading-[0.9] font-bold tracking-tighter text-balance text-purple transition-[opacity,visibility] duration-500 in-[.question]:block {isQuestionLeft
+				class="absolute inset-x-0 top-10 z-1 hidden h-dvh bg-black px-3 pt-8 text-center text-[12.5vw] leading-[0.9] font-bold tracking-tighter text-balance text-purple transition-[opacity,visibility] duration-500 in-[.question]:block {isQuestionLeft
 					? 'invisible opacity-0'
 					: ''}"
 			>
@@ -139,7 +139,7 @@
 					<span
 						data-word={word}
 						class="relative inline-block {idx === activeWord
-							? 'text-transparent after:absolute after:-inset-x-4 after:top-0 after:font-serif after:text-[1.15em] after:leading-[0.71] after:font-normal after:tracking-tight after:whitespace-nowrap after:text-black after:content-[attr(data-word)]'
+							? 'text-transparent after:absolute after:-inset-x-4 after:top-0 after:font-serif after:text-[1.15em] after:leading-[0.71] after:font-normal after:tracking-tight after:whitespace-nowrap after:text-lightgrey after:content-[attr(data-word)]'
 							: ''}">{word}</span
 					>{' '}
 				{/each}
@@ -215,7 +215,7 @@
 		class="fixed bottom-3 left-1/2 z-4 w-max max-w-[calc(100%-1.5rem)] -translate-x-1/2 px-3 py-2 sm:hidden {siteState.language ===
 		Language.EN
 			? 'text-xl'
-			: 'text-base'}"
+			: 'text-base'} {questionWords.length && !isQuestionLeft ? 'outline-white!' : ''}"
 	></SubmitEntryButton>
 
 	<div class="sm:hidden">
