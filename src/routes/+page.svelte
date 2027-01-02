@@ -126,20 +126,22 @@
 		<p
 			lang="en"
 			style:translate="0 {bannerDrop * 100}%"
-			class="question-banner fixed inset-x-0 top-26 z-6 hidden h-[calc(100lvh-6.5rem)] will-change-transform items-center overflow-x-clip border-b-[length:calc(100lvh-100svh+4rem)] border-white bg-black px-3 text-center text-[9.6vw] leading-[0.9] font-bold tracking-tighter text-balance text-lightgrey max-sm:in-[.question]:flex {bannerDrop ===
+			class="question-banner fixed inset-x-0 top-26 z-6 hidden h-[calc(100lvh-6.5rem)] will-change-transform overflow-x-clip bg-white pb-[calc(100lvh-100svh+4rem)] text-center text-[9.6vw] leading-[0.9] font-bold tracking-tighter text-balance text-lightgrey max-sm:in-[.question]:flex {bannerDrop ===
 			1
 				? 'invisible'
 				: ''}"
 		>
-			<span class="w-full">
-				{#each questionWords as word, idx}
-					<span
-						data-word={word}
-						class="relative inline-block {idx === activeWord
-							? 'text-transparent after:absolute after:-inset-x-4 after:top-0 after:font-serif after:text-[1.15em] after:leading-[0.71] after:font-normal after:tracking-tight after:whitespace-nowrap after:text-purple after:content-[attr(data-word)]'
-							: ''}">{word}</span
-					>{' '}
-				{/each}
+			<span class="flex w-full items-center bg-black px-3">
+				<span class="w-full">
+					{#each questionWords as word, idx}
+						<span
+							data-word={word}
+							class="relative inline-block {idx === activeWord
+								? 'text-transparent after:absolute after:-inset-x-4 after:top-0 after:font-serif after:text-[1.15em] after:leading-[0.71] after:font-normal after:tracking-tight after:whitespace-nowrap after:text-purple after:content-[attr(data-word)]'
+								: ''}">{word}</span
+						>{' '}
+					{/each}
+				</span>
 			</span>
 		</p>
 	{/if}
