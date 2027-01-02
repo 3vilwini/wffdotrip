@@ -14,15 +14,16 @@ const spots = [
 ];
 
 const phoneSpots = [
-	[2, 4],
-	[50, 2],
-	[98, 6],
-	[16, 52],
-	[84, 48],
-	[34, 98],
-	[72, 98],
-	[2, 98],
-	[50, 50]
+	[
+		[6, 6],
+		[94, 3],
+		[46, 97]
+	],
+	[
+		[50, 3],
+		[6, 94],
+		[94, 97]
+	]
 ];
 
 const scatter = (spots: number[][], count = 0) =>
@@ -41,6 +42,6 @@ export const load = (async ({ parent }) => {
 	return {
 		resident,
 		positions: scatter(spots, resident.images?.length),
-		phonePositions: scatter(phoneSpots, resident.images?.length)
+		phonePositions: phoneSpots.flatMap((group) => scatter(group, group.length))
 	};
 }) satisfies PageServerLoad;

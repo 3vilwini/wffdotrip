@@ -17,6 +17,16 @@
 	const translated = (field) => field?.[siteState.language] ?? field?.EN;
 </script>
 
+{#snippet picture(image, index)}
+	<DraggableImage
+		{image}
+		position={data.positions[index]}
+		phonePosition={data.phonePositions[index]}
+		zIndex={lifted.indexOf(index) + 2}
+		onlift={() => (lifted = [...lifted.filter((i) => i !== index), index])}
+	></DraggableImage>
+{/snippet}
+
 <div class="sticky top-0 z-10 bg-white sm:hidden">
 	<MobileIndexHeader></MobileIndexHeader>
 </div>
@@ -52,15 +62,9 @@
 					{resident.question?.EN}
 				</h2>
 			</div>
-			<div class="relative mt-6 h-[85vw] sm:absolute sm:inset-x-0 sm:top-10 sm:bottom-0 sm:mt-0 sm:h-auto">
+			<div class="relative mt-6 h-[65vw] max-sm:[&>:nth-child(n+4)]:hidden sm:absolute sm:inset-x-0 sm:top-10 sm:bottom-0 sm:mt-0 sm:h-auto">
 				{#each images as image, index (image._key)}
-					<DraggableImage
-						{image}
-						position={data.positions[index]}
-						phonePosition={data.phonePositions[index]}
-						zIndex={lifted.indexOf(index) + 2}
-						onlift={() => (lifted = [...lifted.filter((i) => i !== index), index])}
-					></DraggableImage>
+					{@render picture(image, index)}
 				{/each}
 			</div>
 		</div>
@@ -90,6 +94,13 @@
 								{/each}
 							</ul>
 						</DraggableBox>
+					{/each}
+				</div>
+			{/if}
+			{#if images.length > 3}
+				<div class="pointer-events-auto relative order-first h-[65vw] sm:hidden">
+					{#each images.slice(3, 6) as image, index (image._key)}
+						{@render picture(image, index + 3)}
 					{/each}
 				</div>
 			{/if}

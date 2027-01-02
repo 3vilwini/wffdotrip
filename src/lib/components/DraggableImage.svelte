@@ -2,7 +2,7 @@
 	import { createDrag } from '$lib/drag.svelte';
 	import { getImgUrl, getThumbnailImg } from '$lib/sanity';
 
-	let { image, position, phonePosition, zIndex, onlift } = $props();
+	let { image, position, phonePosition = position, zIndex, onlift } = $props();
 	const { drag, start, move, stop } = createDrag();
 	let large = $state(null);
 	let isFullLoaded = $state(false);
@@ -66,7 +66,7 @@
 	style:z-index={large ? 20 : zIndex}
 	style:width={large && `${large.width}px`}
 	style:aspect-ratio="{uploadedW} / {uploadedH}"
-	class="absolute top-(--y) left-(--x) w-32 max-w-none [transform:translate(calc(-1*var(--x)),calc(-1*var(--y)))] border [--x:var(--phone-x)] [--y:var(--phone-y)] sm:[--x:var(--desktop-x)] sm:[--y:var(--desktop-y)] select-none sm:w-28 {drag.isDragging
+	class="absolute top-(--y) left-(--x) w-40 max-w-none [transform:translate(calc(-1*var(--x)),calc(-1*var(--y)))] border [--x:var(--phone-x)] [--y:var(--phone-y)] sm:[--x:var(--desktop-x)] sm:[--y:var(--desktop-y)] select-none sm:w-28 {drag.isDragging
 		? 'cursor-grabbing'
 		: 'cursor-grab transition-[width,translate]'}"
 	{onpointerdown}
