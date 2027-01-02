@@ -2,6 +2,7 @@
 	import { siteState } from '$lib/states.svelte';
 	import BlockContent from '$lib/components/blockContent/BlockContent.svelte';
 	import Marquee from '$lib/components/index/Marquee.svelte';
+	import CurrentResidentBanner from '$lib/components/index/CurrentResidentBanner.svelte';
 	import LogoBar from '$lib/components/index/LogoBar.svelte';
 	import MobileIndexHeader from '$lib/components/index/MobileIndexHeader.svelte';
 	import { costColumns, costSummary } from '$lib/content/misc.js';
@@ -110,14 +111,18 @@
 
 <LogoBar></LogoBar>
 
-<div in:fly={{ y: '100%', duration: 150 }} class="sm:pl-14 lg:flex lg:min-h-[calc(100dvh-3.5rem)] lg:flex-col">
+<div class="hidden lg:block">
+	<CurrentResidentBanner></CurrentResidentBanner>
+</div>
+
+<div in:fly={{ y: '100%', duration: 150 }} class="sm:pl-14 lg:pr-14 lg:flex lg:min-h-[calc(100dvh-3.5rem)] lg:flex-col">
 	<div class="sticky top-0 z-10 bg-white sm:hidden">
 		<MobileIndexHeader></MobileIndexHeader>
 	</div>
 	<p class="border-b p-4 py-6 font-sans text-lg leading-tight lg:px-3">
 		{costSummary[siteState.language](fees, yearly)}
 	</p>
-	<div class="grid sm:max-lg:border-b lg:grow lg:grid-cols-4">
+	<div class="grid sm:max-lg:border-b lg:grow lg:grid-cols-3 lg:grid-rows-[auto_1fr]">
 		<div bind:this={columns[0]} class="flex min-w-0 flex-col lg:col-span-2">
 			{@render heading(0, '♡')}
 			<div class="grow">
@@ -128,12 +133,12 @@
 		</div>
 		<div
 			bind:this={columns[1]}
-			class="flex min-w-0 flex-col max-sm:min-h-[calc(100dvh-4rem)] lg:border-l"
+			class="flex min-w-0 flex-col max-sm:min-h-[calc(100dvh-4rem)] lg:col-span-2"
 		>
 			{@render heading(1, '꩜')}
-			<div class="grow">
+			<div class="grow sm:grid sm:grid-cols-2 sm:max-lg:border-b">
 				{#each tools as section}
-					<div class="sm:border-b sm:p-4 lg:px-3">
+					<div class="sm:p-4 sm:not-first:border-l lg:px-3">
 						<div class="mb-2 font-mono text-xs max-sm:hidden">{section.title[siteState.language]}</div>
 						{#each toItems(section).toSorted(byName) as tool}
 							{@render line(tool, 'py-0.5')}
@@ -144,7 +149,7 @@
 		</div>
 		<div
 			bind:this={columns[2]}
-			class="flex min-w-0 flex-col max-sm:order-first max-sm:border-b lg:border-l"
+			class="flex min-w-0 flex-col max-sm:order-first max-sm:border-b lg:col-start-3 lg:row-span-2 lg:row-start-1 lg:border-l"
 		>
 			{@render heading(2, '☆')}
 			<div class="grid grow content-start gap-3 p-4 sm:max-lg:grid-cols-2 lg:px-3">
