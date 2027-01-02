@@ -7,9 +7,9 @@
 	let { class: className = '' } = $props();
 
 	const options = {
-		question: { label: miscLabels.questionMode, swatch: 'pink bg-purple' },
-		pink: { label: miscLabels.pinkMode, swatch: 'pink bg-white' },
-		light: { label: miscLabels.lightMode, swatch: 'pink bg-[#f8f8f8]' }
+		question: { label: miscLabels.questionMode, swatch: 'bg-purple' },
+		pink: { label: miscLabels.pinkMode, swatch: 'bg-[#eed0da]' },
+		light: { label: miscLabels.lightMode, swatch: 'bg-[#f8f8f8]' }
 	};
 
 	onMount(() => {
