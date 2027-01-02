@@ -74,7 +74,7 @@
 		</div>
 		<button
 			onclick={() => (collapsed = !collapsed)}
-			class="absolute top-[calc(50dvh-2.5rem)] right-[0.5px] z-10 translate-x-1/2 cursor-pointer border border-dashed"
+			class="absolute top-[calc(50dvh-2.5rem)] -right-12.75 z-10 -translate-x-6.5 cursor-pointer border border-dashed"
 		>
 			<DoubleArrowButton flip={collapsed}></DoubleArrowButton>
 		</button>
