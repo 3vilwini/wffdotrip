@@ -119,12 +119,12 @@
 						<div class="mb-4 font-mono text-xs">{item.title[siteState.language]}</div>
 						<div
 							class="font-mono text-xs leading-[1.4] {item.sponsors?.length
-								? '[&>p:last-of-type]:inline'
+								? '[&>p]:mb-2! [&>p:last-of-type]:inline [&>p:last-of-type]:italic'
 								: ''}"
 						>
 							<BlockContent value={about}></BlockContent>
 							{#if item.sponsors?.length}
-								<span>
+								<span class="italic">
 									{item.sponsors
 										.map((sponsor) => (sponsor[siteState.language] ?? sponsor.EN).trim())
 										.join(', ')}
