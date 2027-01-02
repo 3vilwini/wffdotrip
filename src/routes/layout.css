@@ -45,7 +45,7 @@
 .pink,
 .question {
 	--color-black: #d13732;
-	--color-white: #eed0da;
+	--color-white: #ffcece;
 	--color-lightgrey: #a4e8d5;
 	--color-grey: #dd7d82;
 	color: var(--color-black);
