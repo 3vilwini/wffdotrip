@@ -48,6 +48,27 @@ export const navMenuItems = {
 	}
 };
 
+export const costTotalLabels = {
+	total: {
+		[Language.EN]: 'Total',
+		[Language.FR]: 'Total',
+		[Language.IT]: 'Totale',
+		[Language.NL]: 'Totaal'
+	},
+	oneOff: {
+		[Language.EN]: 'one-off',
+		[Language.FR]: 'frais uniques',
+		[Language.IT]: 'una tantum',
+		[Language.NL]: 'eenmalig'
+	},
+	yearly: {
+		[Language.EN]: '/ year',
+		[Language.FR]: '/ an',
+		[Language.IT]: '/ anno',
+		[Language.NL]: '/ jaar'
+	}
+};
+
 export const fieldLabels = {
 	country: {
 		[Language.EN]: 'Country',
