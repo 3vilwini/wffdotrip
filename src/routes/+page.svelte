@@ -86,13 +86,15 @@
 	let banner = $state();
 	let bannerDrop = $state(0);
 	let isBannerDragged = $state(false);
+	let bannerDuration = $state(400);
 	let isBannerGone = $derived(bannerDrop === 1);
+	let isBannerResting = $derived(bannerDrop === 0);
 
 	let questionWords = $derived(data.resident?.question?.EN?.trim().split(/\s+/) ?? []);
 	let activeWord = $state(0);
 	$effect(() => {
 		if (
-			isBannerGone ||
+			!isBannerResting ||
 			!questionWords.length ||
 			!matchMedia('(width < 40rem) and (prefers-reduced-motion: no-preference)').matches
 		)
@@ -111,35 +113,47 @@
 	};
 
 	const dropBanner = () => {
+		if (isBannerGone) return;
 		isBannerDragged = false;
+		bannerDuration = 400;
 		bannerDrop = 1;
 	};
 
 	let lastTouchY = null;
-	let isSwipingUp = true;
+	let lastTouchTime = 0;
+	let swipeSpeed = 0;
+	const bannerTravel = () => window.innerHeight - 104;
 
 	const moveBanner = (event, distance) => {
 		const canMove = distance > 0 ? bannerDrop < 1 : bannerDrop > 0;
 		if (!canMove || !banner?.offsetHeight || selectedRowMobile || showMobileFilterPanel) return;
 		if (event.cancelable) event.preventDefault();
 		isBannerDragged = true;
-		isSwipingUp = distance > 0;
-		bannerDrop = Math.min(Math.max(bannerDrop + distance / (window.innerHeight - 104), 0), 1);
+		bannerDrop = Math.min(Math.max(bannerDrop + distance / bannerTravel(), 0), 1);
 	};
 
 	const onTouchStart = (event) => {
 		lastTouchY = event.touches[0].clientY;
+		lastTouchTime = event.timeStamp;
+		swipeSpeed = 0;
 	};
 	const onTouchMove = (event) => {
 		if (lastTouchY === null || event.touches.length > 1) return;
 		const touchY = event.touches[0].clientY;
-		moveBanner(event, lastTouchY - touchY);
+		const distance = lastTouchY - touchY;
+		const elapsed = Math.max(event.timeStamp - lastTouchTime, 1);
+		moveBanner(event, distance);
+		swipeSpeed = swipeSpeed * 0.3 + (distance / elapsed) * 0.7;
 		lastTouchY = touchY;
+		lastTouchTime = event.timeStamp;
 	};
 	const onTouchEnd = () => {
 		if (!isBannerDragged) return;
+		const target = swipeSpeed < 0 ? 0 : 1;
+		const remaining = Math.abs(target - bannerDrop) * bannerTravel();
+		bannerDuration = Math.min(Math.max((3 * remaining) / Math.abs(swipeSpeed), 200), 700);
 		isBannerDragged = false;
-		bannerDrop = isSwipingUp ? 1 : 0;
+		bannerDrop = target;
 	};
 	const onWheel = (event) => moveBanner(event, event.deltaY);
 
@@ -172,10 +186,11 @@
 		<p
 			lang="en"
 			bind:this={banner}
+			style:transition-duration="{bannerDuration}ms"
 			style:translate="0 calc((100lvh - 6.5rem) * {bannerDrop})"
 			class="absolute inset-x-0 top-26 z-6 hidden h-lvh items-center will-change-transform overflow-x-clip bg-black px-3 pb-[calc(100lvh-100svh+6.5rem)] text-center text-[9.6vw] leading-[0.9] font-bold tracking-tighter text-balance text-lightgrey max-sm:in-[.question]:flex {isBannerDragged
 				? ''
-				: 'transition-[translate,visibility] duration-300 ease-out'} {isBannerGone ? 'invisible' : ''}"
+				: 'transition-[translate,visibility] ease-[cubic-bezier(0.2,0.6,0.35,1)]'} {isBannerGone ? 'invisible' : ''}"
 		>
 			<span class="w-full">
 				{#each questionWords as word, idx}
