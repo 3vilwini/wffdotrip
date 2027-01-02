@@ -18,31 +18,28 @@
 
 	const isPay = (text) => /^\d+€|^pro bono$/.test(text);
 
-	const toRows = (section, language) => {
-		const title = section.title[language];
-		const lines = linesOf(section.description[language]);
-		if (!lines.some((line) => line.includes('→'))) return [{ title, who: lines.join(', ') }];
+	const withoutFlatFee = (pay) => (pay.includes('/') ? pay : pay.replace(/€.*/, '€'));
 
-		return lines.map((line, idx) => {
+	const toItems = (section, language) => {
+		const lines = linesOf(section.description[language]);
+		if (!lines.some((line) => line.includes('→'))) return [{ who: lines.join(', ') }];
+
+		return lines.map((line) => {
 			const parts = line.split('→').map((part) => part.trim());
 			const pays = isPay(parts.at(-1)) ? [parts.pop()] : [];
 			const [work, who] = parts;
-			return { title: idx === 0 ? title : '', work: work === title ? '' : work, who, pays };
+			return { work: work === section.title[language] ? '' : work, who, pays };
 		});
 	};
 
-	let rows = $derived(
-		data.costPage.sectionOne.flatMap((section) => toRows(section, siteState.language))
-	);
-
 	const sumOf = (unit) =>
 		data.costPage.sectionOne
-			.flatMap((section) => toRows(section, 'EN'))
-			.flatMap((row) => row.pays ?? [])
+			.flatMap((section) => toItems(section, 'EN'))
+			.flatMap((item) => item.pays ?? [])
 			.filter((pay) => pay.includes(unit))
 			.reduce((sum, pay) => sum + parseFloat(pay), 0);
 
-	let totalRow = $derived({
+	let total = $derived({
 		work: costTotalLabels.total[siteState.language],
 		pays: [
 			`${sumOf('flat fee')}€ ${costTotalLabels.oneOff[siteState.language]}`,
@@ -51,22 +48,21 @@
 	});
 </script>
 
-{#snippet costRow({ title = '', work = '', who = '', pays = [] }, className = '')}
-	<div
-		class="flex items-center justify-between gap-x-4 border-b p-4 pt-3 lg:grid lg:grid-cols-[1fr_1.5fr_1.5fr_1fr] lg:items-baseline lg:px-3 lg:py-1.5 {className}"
-	>
-		<div class="lg:contents">
-			<div class="font-mono text-xs">{title}</div>
-			<div class="text-[17.25px] leading-tight tracking-[-0.01em]">{work}</div>
-			<div class="font-serif text-lg leading-tight tracking-[-0.01em]">{who}</div>
-		</div>
-		<div class="flex shrink-0 flex-col items-end gap-1 lg:flex-row lg:justify-end">
-			{#each pays as pay}
-				<div class="rounded-full border px-2 py-1 font-mono text-[9px] whitespace-nowrap">
-					{pay}
-				</div>
-			{/each}
-		</div>
+{#snippet costItem({ work = '', who = '', pays = [] })}
+	<div>
+		{#if who}
+			<span class="font-serif text-2xl leading-tight tracking-[-0.01em]">{who}</span>
+			<span class="font-mono text-xs">{work}</span>
+		{:else}
+			<span class="text-[22px] leading-tight tracking-[-0.01em]">{work}</span>
+		{/if}
+		{#each pays as pay}
+			<span
+				class="ml-1 inline-block rounded-full border px-2 py-1 align-middle font-mono text-xs leading-none whitespace-nowrap"
+			>
+				{pay}
+			</span>
+		{/each}
 	</div>
 {/snippet}
 
@@ -77,11 +73,20 @@
 	<div class="flex items-center justify-center border-b px-3 py-8 font-mono text-xs sm:hidden">
 		{navMenuItems.cost[siteState.language]}
 	</div>
-	<div>
-		{#each rows as row}
-			{@render costRow(row)}
-		{/each}
-		{@render costRow(totalRow, 'bg-lightgrey')}
+	{#each data.costPage.sectionOne as section}
+		<div class="border-b p-4 lg:grid lg:grid-cols-[1fr_4fr] lg:items-baseline lg:px-3">
+			<div class="mb-2 font-mono text-xs lg:mb-0">{section.title[siteState.language]}</div>
+			<div class="flex flex-wrap items-baseline gap-x-8 gap-y-2">
+				{#each toItems(section, siteState.language) as item}
+					{@render costItem({ ...item, pays: item.pays?.map(withoutFlatFee) })}
+				{/each}
+			</div>
+		</div>
+	{/each}
+	<div class="border-b bg-lightgrey p-4 lg:grid lg:grid-cols-[1fr_4fr] lg:px-3">
+		<div class="lg:col-start-2">
+			{@render costItem(total)}
+		</div>
 	</div>
 	<div class="mx-auto flex w-full max-w-[1500px] flex-col gap-16 p-3 pt-16 sm:p-16">
 		<div class="mx-auto max-w-3xl text-center font-mono text-xs">
