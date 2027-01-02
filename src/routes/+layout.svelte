@@ -44,6 +44,7 @@
 
 <svelte:head>
 	<link rel="icon" href={data?.siteMetadata?.favicon?.url ? data.siteMetadata.favicon.url : ''} />
+	<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 	<title>{data?.siteMetadata?.siteTitle ? data.siteMetadata.siteTitle : defaultTitle}</title>
 	<meta
 		name="description"
