@@ -94,7 +94,10 @@
 			!matchMedia('(width < 40rem) and (prefers-reduced-motion: no-preference)').matches
 		)
 			return;
-		const timer = setInterval(() => (activeWord = (activeWord + 1) % questionWords.length), 500);
+		const timer = setInterval(() => {
+			const others = questionWords.map((_, idx) => idx).filter((idx) => idx !== activeWord);
+			activeWord = others[Math.floor(Math.random() * others.length)] ?? 0;
+		}, 500);
 		return () => clearInterval(timer);
 	});
 	let logoCollapse = $derived(Math.min(Math.max(0, scrolled - questionLength) / 40, 1));
@@ -136,7 +139,7 @@
 					<span
 						data-word={word}
 						class="relative inline-block {idx === activeWord
-							? 'text-transparent after:absolute after:inset-0 after:font-serif after:text-black after:content-[attr(data-word)]'
+							? 'text-transparent after:absolute after:inset-0 after:font-serif after:font-normal after:text-black after:content-[attr(data-word)]'
 							: ''}">{word}</span
 					>{' '}
 				{/each}
