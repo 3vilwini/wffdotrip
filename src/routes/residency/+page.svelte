@@ -7,7 +7,6 @@
 	import MobileIndexHeader from '$lib/components/index/MobileIndexHeader.svelte';
 	import SubmitEntryButton from '$lib/components/index/SubmitEntryButton.svelte';
 	import { resolve } from '$app/paths';
-	import { miscLabels } from '$lib/content/misc';
 	import { siteState } from '$lib/states.svelte';
 
 	let { data } = $props();
@@ -22,7 +21,14 @@
 
 	let text = $derived(translated(resident.text) ?? []);
 	let bio = $derived(text.filter((block) => !block.markDefs?.length));
-	let links = $derived(text.filter((block) => block.markDefs?.length));
+	let links = $derived(
+		text.flatMap(({ children, markDefs }) =>
+			children.flatMap(({ text: label, marks }, idx) => {
+				const link = markDefs?.find(({ _key }) => marks?.includes(_key));
+				return link ? [{ label, href: link.href, icon: children[idx - 1]?.text.trim() }] : [];
+			})
+		)
+	);
 </script>
 
 {#snippet picture(image, index, position, className)}
@@ -33,10 +39,6 @@
 		zIndex={lifted.indexOf(index) + 2}
 		onlift={() => (lifted = [...lifted.filter((i) => i !== index), index])}
 	></DraggableImage>
-{/snippet}
-
-{#snippet heading(label)}
-	<h3 class="mb-4 hidden font-sans text-xl xl:block">{translated(label)}</h3>
 {/snippet}
 
 <div class="sticky top-0 z-10 bg-white sm:hidden">
@@ -102,16 +104,28 @@
 				<BlockContent value={bio}></BlockContent>
 			</div>
 			<div
-				class="pointer-events-auto max-w-md xl:col-start-3 xl:row-start-1 xl:border-l xl:p-4 [&_a:not([href*='are.na'])]:font-sans [&_a:not([href*='are.na'])]:text-lg [&_a:not([href*='are.na'])]:no-underline sm:[&_a:not([href*='are.na'])]:text-sm"
+				class="pointer-events-auto max-w-md max-xl:border-t xl:col-start-3 xl:row-start-1 xl:max-w-none xl:border-l"
 			>
-				{@render heading(miscLabels.resources)}
-				<BlockContent value={links}></BlockContent>
+				{#each links as { label, href, icon }, idx (href)}
+					<a
+						{href}
+						target="_blank"
+						rel="noopener noreferrer"
+						class="flex gap-2 border-b py-2.5 leading-tight hover:bg-purple/50 xl:px-4 {!icon
+							? 'underline'
+							: idx % 2 === 0
+								? 'font-sans text-lg tracking-[-0.01em]'
+								: 'font-serif text-[20.5px] tracking-[-0.01em]'}"
+					>
+						{#if icon}<span>{icon}</span>{/if}
+						{label}
+					</a>
+				{/each}
 			</div>
 			{#if resident.formQuestions?.length}
 				<div
 					class="max-w-md max-sm:order-first xl:col-span-2 xl:col-start-1 xl:row-start-1 xl:max-w-none xl:p-4"
 				>
-					{@render heading(miscLabels.formQuestions)}
 					<div class="grid gap-3 xl:grid-cols-2 xl:grid-rows-[auto_1fr] xl:items-start">
 						{#each resident.formQuestions as { _key, question, options } (_key)}
 							<DraggableBox

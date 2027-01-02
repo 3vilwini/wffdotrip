@@ -520,18 +520,6 @@ export const miscLabels = {
 		[Language.IT]: 'In residenza',
 		[Language.NL]: 'Huidige resident'
 	},
-	formQuestions: {
-		[Language.EN]: 'Form questions',
-		[Language.FR]: 'Questions du formulaire',
-		[Language.IT]: 'Domande del modulo',
-		[Language.NL]: 'Formuliervragen'
-	},
-	resources: {
-		[Language.EN]: 'Resources',
-		[Language.FR]: 'Ressources',
-		[Language.IT]: 'Risorse',
-		[Language.NL]: 'Bronnen'
-	},
 	currentlyInBeta: {
 		[Language.EN]: '♡ currently in private beta ♡ by workers for workers ♡',
 		[Language.FR]: '♡ currently in private beta ♡ by workers for workers ♡',
