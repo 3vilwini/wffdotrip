@@ -85,25 +85,23 @@
 	/>
 </svelte:head>
 
-<div class={page.url.pathname === '/residency' ? 'pink min-h-dvh bg-white' : ''}>
-	<ClerkProvider localization={clerkLabels[siteState.language]}>
-		<div onclickcapture={leaveQuestion} class="pb-16 sm:pb-13.75">
-			{@render children()}
-		</div>
-	</ClerkProvider>
+<ClerkProvider localization={clerkLabels[siteState.language]}>
+	<div onclickcapture={leaveQuestion} class="pb-16 sm:pb-13.75">
+		{@render children()}
+	</div>
+</ClerkProvider>
 
-	{#if questionShown}
-		<div
-			class="pointer-events-none fixed top-32 right-6 left-20 z-10 hidden text-center sm:in-[.question]:block lg:right-20"
+{#if questionShown}
+	<div
+		class="pointer-events-none fixed top-32 right-6 left-20 z-10 hidden text-center sm:in-[.question]:block lg:right-20"
+	>
+		<p
+			lang="en"
+			class="text-[11vw] leading-[0.9] font-bold tracking-tighter text-balance text-purple lg:text-[7.8vw]"
 		>
-			<p
-				lang="en"
-				class="text-[11vw] leading-[0.9] font-bold tracking-tighter text-balance text-purple lg:text-[7.8vw]"
-			>
-				{data.resident.question.EN}
-			</p>
-		</div>
-	{/if}
+			{data.resident.question.EN}
+		</p>
+	</div>
+{/if}
 
-	<SiteFooter></SiteFooter>
-</div>
+<SiteFooter></SiteFooter>
