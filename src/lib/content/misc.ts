@@ -56,10 +56,10 @@ export const costColumns = [
 		[Language.NL]: 'Werkers'
 	},
 	{
-		[Language.EN]: 'Systems & services',
-		[Language.FR]: 'Systèmes & services',
-		[Language.IT]: 'Sistemi e servizi',
-		[Language.NL]: 'Systemen & diensten'
+		[Language.EN]: 'Tools',
+		[Language.FR]: 'Outils',
+		[Language.IT]: 'Strumenti',
+		[Language.NL]: 'Tools'
 	},
 	{
 		[Language.EN]: 'Platform partners',

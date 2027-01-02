@@ -31,11 +31,11 @@
 			return { work: work === section.title[language] ? '' : work, who, pay };
 		});
 
-	const systems = ['Infrastructure', 'Fonts'];
-	const isSystem = (section) => systems.includes(section.title.EN);
+	const tools = ['Infrastructure', 'Fonts'];
+	const isTool = (section) => tools.includes(section.title.EN);
 	let costs = $derived([
-		data.costPage.sectionOne.filter((section) => !isSystem(section)),
-		data.costPage.sectionOne.filter(isSystem)
+		data.costPage.sectionOne.filter((section) => !isTool(section)),
+		data.costPage.sectionOne.filter(isTool)
 	]);
 
 	const columns = [];
