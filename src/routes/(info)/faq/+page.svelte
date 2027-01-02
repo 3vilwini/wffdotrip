@@ -61,7 +61,7 @@
 
 {#snippet heading(key: string, icon = '♡')}
 	<h2
-		class="flex h-8 items-center overflow-hidden border-b whitespace-nowrap max-sm:sticky max-sm:top-16 max-sm:z-1 bg-lightgrey"
+		class="flex h-8 shrink-0 items-center overflow-hidden border-b whitespace-nowrap max-sm:sticky max-sm:top-16 max-sm:z-1 bg-lightgrey"
 	>
 		<Marquee title={navMenuItems[key][siteState.language]} {icon} isActive={reached === key}
 		></Marquee>
@@ -85,51 +85,53 @@
 	</div>
 {/snippet}
 
-<div class="hidden px-6 pb-6 sm:block lg:hidden">
-	<BlockContent value={intro.opening}></BlockContent>
-</div>
-
-<div
-	class="grid gap-8 border-b p-3 pb-8 text-lg sm:p-6 md:grid-cols-2 [&_em]:not-italic [&_p]:leading-tight [&_strong]:font-normal"
->
-	<div class="font-sans [&_em]:font-serif">
-		<BlockContent value={intro.index}></BlockContent>
+<div class="xl:flex xl:h-[calc(100dvh-3.5rem)] xl:flex-col">
+	<div class="hidden px-6 pb-6 sm:block lg:hidden">
+		<BlockContent value={intro.opening}></BlockContent>
 	</div>
-	<div class="font-serif [&_em]:font-sans">
-		<BlockContent value={intro.residency}></BlockContent>
-	</div>
-</div>
 
-<div class="grid xl:grid-cols-3">
-	<div bind:this={projectSection} class="min-w-0 xl:col-span-2">
-		{@render heading('aboutTheProject')}
-		<div class="grid gap-x-8 p-3 pt-6 sm:p-6 md:grid-cols-2">
-			{@render questions(faqPage.col2Questions, flowers)}
-			{@render questions(faqPage.col3Questions, flowers, faqPage.col2Questions.length)}
+	<div
+		class="grid gap-8 border-b p-3 pb-8 text-lg sm:p-6 md:grid-cols-2 [&_em]:not-italic [&_p]:leading-tight [&_strong]:font-normal"
+	>
+		<div class="font-sans [&_em]:font-serif">
+			<BlockContent value={intro.index}></BlockContent>
+		</div>
+		<div class="font-serif [&_em]:font-sans">
+			<BlockContent value={intro.residency}></BlockContent>
 		</div>
 	</div>
-	<div
-		bind:this={privacySection}
-		id="submissions-faq"
-		class="min-w-0 max-xl:border-t max-sm:scroll-mt-16 xl:border-l"
-	>
-		{@render heading('privacy', '꩜')}
-		<div class="p-3 pt-6 sm:p-6">
-			<div class="grid gap-x-8 md:max-xl:grid-cols-2">
-				{@render questions(faqPage.submissionsCol2Questions, starsAndLeaves, 0, true)}
-				{@render questions(
-					faqPage.submissionsCol3Questions,
-					starsAndLeaves,
-					faqPage.submissionsCol2Questions.length,
-					true
-				)}
+
+	<div class="grid xl:min-h-64 xl:grow xl:grid-cols-3 xl:grid-rows-1">
+		<div bind:this={projectSection} class="min-w-0 xl:col-span-2 xl:flex xl:flex-col">
+			{@render heading('aboutTheProject')}
+			<div class="grid gap-x-8 p-3 pt-6 sm:p-6 md:grid-cols-2 xl:overflow-y-auto">
+				{@render questions(faqPage.col2Questions, flowers)}
+				{@render questions(faqPage.col3Questions, flowers, faqPage.col2Questions.length)}
 			</div>
-			<a
-				id="privacy-policy"
-				href="/privacy"
-				class="font-sans text-xl leading-[1.2] underline hover:no-underline"
-				>{faqPage.privacyPolicyHeader[siteState.language]} &rightarrow;&#xFE0E;</a
-			>
+		</div>
+		<div
+			bind:this={privacySection}
+			id="submissions-faq"
+			class="min-w-0 max-xl:border-t max-sm:scroll-mt-16 xl:flex xl:flex-col xl:border-l"
+		>
+			{@render heading('privacy', '꩜')}
+			<div class="p-3 pt-6 sm:p-6 xl:overflow-y-auto">
+				<div class="grid gap-x-8 md:max-xl:grid-cols-2">
+					{@render questions(faqPage.submissionsCol2Questions, starsAndLeaves, 0, true)}
+					{@render questions(
+						faqPage.submissionsCol3Questions,
+						starsAndLeaves,
+						faqPage.submissionsCol2Questions.length,
+						true
+					)}
+				</div>
+				<a
+					id="privacy-policy"
+					href="/privacy"
+					class="font-sans text-xl leading-[1.2] underline hover:no-underline"
+					>{faqPage.privacyPolicyHeader[siteState.language]} &rightarrow;&#xFE0E;</a
+				>
+			</div>
 		</div>
 	</div>
 </div>
