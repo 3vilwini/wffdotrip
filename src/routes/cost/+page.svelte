@@ -2,7 +2,7 @@
 	import { siteState } from '$lib/states.svelte';
 	import BlockContent from '$lib/components/blockContent/BlockContent.svelte';
 	import MobileIndexHeader from '$lib/components/index/MobileIndexHeader.svelte';
-	import { costColumns, navMenuItems } from '$lib/content/misc.js';
+	import { costColumns } from '$lib/content/misc.js';
 	import { fly } from 'svelte/transition';
 	let { data } = $props();
 
@@ -23,13 +23,23 @@
 
 	const withoutFlatFee = (pay) => (pay.includes('/') ? pay : pay.replace(/€.*/, '€'));
 
-	const toItems = (section) =>
-		linesOf(section.description[siteState.language]).map((line) => {
+	const linkOf = (blocks, name) => {
+		for (const { children = [], markDefs = [] } of blocks) {
+			const marks = children.find((child) => child.text.trim() === name)?.marks;
+			const link = markDefs.find((mark) => marks?.includes(mark._key));
+			if (link) return link.href;
+		}
+	};
+
+	const toItems = (section) => {
+		const blocks = section.description[siteState.language] ?? [];
+		return linesOf(blocks).map((line) => {
 			const parts = line.split('→').map((part) => part.trim());
 			const pay = isPay(parts.at(-1)) ? withoutFlatFee(parts.pop()) : '';
 			const [work, who] = parts;
-			return { work, who, pay };
+			return { work, who, pay, href: linkOf(blocks, who) };
 		});
+	};
 
 	const isTool = (section) => ['Infrastructure', 'Fonts'].includes(section.title.EN);
 	let tools = $derived(data.costPage.sectionOne.filter(isTool));
@@ -60,8 +70,14 @@
 	</h2>
 {/snippet}
 
-{#snippet line({ work, who, pay }, className)}
-	<div class="flex items-baseline justify-between gap-4 {className}">
+{#snippet line({ work, who, pay, href }, className)}
+	<svelte:element
+		this={href ? 'a' : 'div'}
+		{href}
+		target={href && '_blank'}
+		rel={href && 'noopener noreferrer'}
+		class="flex items-baseline justify-between gap-4 {href ? 'hover:bg-lightgrey' : ''} {className}"
+	>
 		<div>
 			{#if who}
 				<span class="mr-1 font-serif text-2xl leading-tight tracking-[-0.01em]">{who}</span>
@@ -77,15 +93,12 @@
 				{pay}
 			</span>
 		{/if}
-	</div>
+	</svelte:element>
 {/snippet}
 
 <div in:fly={{ y: '100%', duration: 150 }}>
 	<div class="sticky top-0 z-10 bg-white">
 		<MobileIndexHeader></MobileIndexHeader>
-	</div>
-	<div class="flex items-center justify-center border-b px-3 py-8 font-mono text-xs sm:hidden">
-		{navMenuItems.cost[siteState.language]}
 	</div>
 	<div class="grid border-b lg:grid-cols-3">
 		<div bind:this={columns[0]} class="min-w-0">

@@ -1,9 +1,8 @@
 <script lang="ts">
 	import { siteState } from '$lib/states.svelte';
-	import { navMenuItems } from '$lib/content/misc';
+	import { miscLabels, navMenuItems } from '$lib/content/misc';
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
-	import ThemeToggle from '../ThemeToggle.svelte';
 </script>
 
 <div class="w-full">
@@ -18,7 +17,7 @@
 			href={resolve('/residency')}
 			class="flex cursor-pointer items-center justify-center border-b border-dashed border-white bg-black px-4 py-2.5 text-base text-white"
 		>
-			{navMenuItems.residency[siteState.language]}
+			{miscLabels.currentResident[siteState.language]}
 		</a>
 	{/if}
 	<a
@@ -33,7 +32,4 @@
 	>
 		{navMenuItems.cost[siteState.language]}
 	</a>
-	<ThemeToggle
-		class="flex w-full items-center justify-center border-b border-dashed border-white bg-black px-4 py-2.5 text-base text-white"
-	></ThemeToggle>
 </div>

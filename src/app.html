@@ -5,7 +5,9 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<script>
 			try {
-				document.documentElement.classList.add(localStorage.getItem('theme') || 'question');
+				document.documentElement.classList.add(
+					(matchMedia('(width >= 40rem)').matches && localStorage.getItem('theme')) || 'question'
+				);
 			} catch {}
 		</script>
 		%sveltekit.head%

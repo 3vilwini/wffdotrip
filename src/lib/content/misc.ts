@@ -34,12 +34,6 @@ export const navMenuItems = {
 		[Language.IT]: 'Il progetto',
 		[Language.NL]: 'Over het project'
 	},
-	residency: {
-		[Language.EN]: 'Residency',
-		[Language.FR]: 'Résidence',
-		[Language.IT]: 'Residenza',
-		[Language.NL]: 'Residency'
-	},
 	privacy: {
 		[Language.EN]: 'Privacy & data',
 		[Language.FR]: 'Confidentialité & données',

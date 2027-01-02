@@ -22,10 +22,12 @@
 	);
 
 	const leaveQuestion = () => {
-		if (!questionShown || siteState.theme !== 'question') return;
-		if (page.url.pathname === '/' && window.matchMedia('(width < 40rem)').matches)
-			siteState.questionPicked = false;
-		else showTheme('pink');
+		if (
+			questionShown &&
+			siteState.theme === 'question' &&
+			window.matchMedia('(width >= 40rem)').matches
+		)
+			showTheme('pink');
 	};
 
 	onMount(() => {
@@ -92,14 +94,11 @@
 
 	{#if questionShown}
 		<div
-			class="pointer-events-none fixed inset-x-3 top-92 z-3 hidden text-center {page.url
-				.pathname === '/'
-				? 'sm:in-[.question]:block'
-				: 'in-[.question]:block'} sm:top-32 sm:z-10 sm:right-6 sm:left-20 lg:right-20"
+			class="pointer-events-none fixed top-32 right-6 left-20 z-10 hidden text-center sm:in-[.question]:block lg:right-20"
 		>
 			<p
 				lang="en"
-				class="text-[14vw] leading-[0.9] font-bold tracking-tighter text-balance text-purple sm:text-[11vw] lg:text-[7.8vw]"
+				class="text-[11vw] leading-[0.9] font-bold tracking-tighter text-balance text-purple lg:text-[7.8vw]"
 			>
 				{data.resident.question.EN}
 			</p>

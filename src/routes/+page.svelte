@@ -83,16 +83,12 @@
 
 	let scrolled = $state(0);
 	let questionLength = $state(0);
-	let questionOpacity = $derived(questionLength ? Math.max(0, 1 - scrolled / questionLength) : 1);
+	let isQuestionLeft = $derived(scrolled > questionLength / 4);
 	let logoCollapse = $derived(Math.min(Math.max(0, scrolled - questionLength) / 40, 1));
 	let headerHeight = $derived(104 - 40 * logoCollapse);
 	const onscroll = () => {
 		scrolled = Math.max(0, window.scrollY);
 	};
-
-	$effect(() => {
-		if (siteState.questionPicked && questionLength) window.scrollTo(0, 0);
-	});
 
 	const backToListStart = async () => {
 		await tick();
@@ -119,10 +115,9 @@
 		{#if data.resident?.question?.EN}
 			<p
 				lang="en"
-				style:opacity={questionOpacity}
-				class="absolute inset-x-0 top-10 z-1 hidden h-dvh bg-white px-3 pt-8 text-center text-[12.5vw] leading-[0.9] font-bold tracking-tighter text-balance text-purple in-[.question]:block {questionOpacity
-					? ''
-					: 'invisible'}"
+				class="absolute inset-x-0 top-10 z-1 hidden h-dvh bg-white px-3 pt-8 text-center text-[12.5vw] leading-[0.9] font-bold tracking-tighter text-balance text-purple transition-[opacity,visibility] duration-500 in-[.question]:block {isQuestionLeft
+					? 'invisible opacity-0'
+					: ''}"
 			>
 				{data.resident.question.EN}
 			</p>
@@ -208,6 +203,6 @@
 {#if data.resident?.question?.EN}
 	<div
 		bind:clientHeight={questionLength}
-		class="hidden h-[50svh] max-sm:in-[.question]:block"
+		class="hidden h-[25svh] max-sm:in-[.question]:block"
 	></div>
 {/if}
