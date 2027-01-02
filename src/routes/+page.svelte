@@ -8,7 +8,7 @@
 	import CurrentResidentBanner from '$lib/components/index/CurrentResidentBanner.svelte';
 	import IndexHeader from '$lib/components/index/IndexHeader.svelte';
 	import SelectedRow from '$lib/components/index/SelectedRow.svelte';
-	import { filteredResultsState, Language, siteState } from '$lib/states.svelte';
+	import { filteredResultsState, Language, showTheme, siteState } from '$lib/states.svelte';
 	import { sortRows } from '$lib/sortRows';
 	import MobileIndexHeader from '$lib/components/index/MobileIndexHeader.svelte';
 	import BlockContent from '$lib/components/blockContent/BlockContent.svelte';
@@ -87,13 +87,27 @@
 		logoCollapse = Math.min(Math.max(0, window.scrollY) / 40, 1);
 	};
 
+	const leaveQuestion = () => {
+		if (
+			siteState.theme === 'question' &&
+			window.scrollY > 0 &&
+			window.matchMedia('(width < 40rem)').matches
+		)
+			showTheme('pink');
+	};
+
 	const backToListStart = async () => {
 		await tick();
 		if (listStart.getBoundingClientRect().top < 0) listStart.scrollIntoView();
 	};
 </script>
 
-<svelte:window {onscroll} />
+<svelte:window
+	onscroll={() => {
+		onscroll();
+		leaveQuestion();
+	}}
+/>
 
 <div class="sticky -top-10 z-10 bg-white sm:hidden">
 	<MobileIndexHeader {logoCollapse}></MobileIndexHeader>
@@ -108,6 +122,20 @@
 <div bind:this={listStart} class="scroll-mt-16 sm:hidden"></div>
 <div class="sticky top-16 z-4 bg-white sm:hidden">
 	<MobileResidentBanner></MobileResidentBanner>
+	{#if data.resident?.question?.EN}
+		<div
+			class="absolute inset-x-0 top-10 z-1 grid grid-rows-[0fr] transition-[grid-template-rows] duration-500 in-[.question]:grid-rows-[1fr]"
+		>
+			<div class="flex flex-col justify-end overflow-hidden">
+				<p
+					lang="en"
+					class="h-dvh shrink-0 bg-white px-3 pt-8 text-center text-[12.5vw] leading-[0.9] font-bold tracking-tighter text-balance text-purple"
+				>
+					{data.resident.question.EN}
+				</p>
+			</div>
+		</div>
+	{/if}
 	<MobileCountryButtons {countries} onclick={(country) => filterPanel.toggleCountry(country)}
 	></MobileCountryButtons>
 	<MobileFilterButton
@@ -175,7 +203,7 @@
 </div>
 
 <SubmitEntryButton
-	class="fixed bottom-3 left-1/2 w-max max-w-[calc(100%-1.5rem)] -translate-x-1/2 px-3 py-2 sm:hidden {siteState.language ===
+	class="fixed bottom-3 left-1/2 z-4 w-max max-w-[calc(100%-1.5rem)] -translate-x-1/2 px-3 py-2 sm:hidden {siteState.language ===
 	Language.EN
 		? 'text-xl'
 		: 'text-base'}"

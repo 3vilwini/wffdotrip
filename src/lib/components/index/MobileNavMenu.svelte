@@ -2,6 +2,7 @@
 	import { siteState } from '$lib/states.svelte';
 	import { navMenuItems } from '$lib/content/misc';
 	import { resolve } from '$app/paths';
+	import { page } from '$app/state';
 	import ThemeToggle from '../ThemeToggle.svelte';
 </script>
 
@@ -12,6 +13,14 @@
 	>
 		{navMenuItems.aboutTheProject[siteState.language]}
 	</a>
+	{#if page.data.resident}
+		<a
+			href={resolve('/residency')}
+			class="flex cursor-pointer items-center justify-center border-b border-dashed border-white bg-black px-4 py-2.5 text-base text-white"
+		>
+			{navMenuItems.residency[siteState.language]}
+		</a>
+	{/if}
 	<a
 		href="{resolve('/faq')}#submissions-faq"
 		class="flex cursor-pointer items-center justify-center border-b border-dashed border-white bg-black px-4 py-2.5 text-base text-white"

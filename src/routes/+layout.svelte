@@ -89,7 +89,10 @@
 
 	{#if questionShown}
 		<div
-			class="pointer-events-none fixed inset-x-3 top-92 z-3 hidden text-center in-[.question]:block sm:top-32 sm:z-10 sm:right-6 sm:left-20 lg:right-20"
+			class="pointer-events-none fixed inset-x-3 top-92 z-3 hidden text-center {page.url
+				.pathname === '/'
+				? 'sm:in-[.question]:block'
+				: 'in-[.question]:block'} sm:top-32 sm:z-10 sm:right-6 sm:left-20 lg:right-20"
 		>
 			<p
 				lang="en"
