@@ -7,8 +7,8 @@
 
 	const options = {
 		question: { label: miscLabels.questionMode, swatch: 'bg-purple' },
-		pink: { label: miscLabels.pinkMode, swatch: 'bg-[#eed0da]' },
-		light: { label: miscLabels.lightMode, swatch: 'bg-[#f8f8f8]' }
+		pink: { label: miscLabels.pinkMode, title: 'the white pube', swatch: 'bg-[#eed0da]' },
+		light: { label: miscLabels.lightMode, title: 'white is not neutral', swatch: 'bg-[#f8f8f8]' }
 	};
 
 	onMount(() => {
@@ -18,9 +18,10 @@
 </script>
 
 <div class="flex gap-6 {className}">
-	{#each Object.entries(options) as [theme, { label, swatch }]}
+	{#each Object.entries(options) as [theme, { label, title, swatch }]}
 		<button
 			onclick={() => setTheme(theme)}
+			{title}
 			aria-label={label[siteState.language]}
 			aria-pressed={siteState.theme === theme}
 			class="cursor-pointer rounded-full border p-0.75 transition {siteState.theme === theme
