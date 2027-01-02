@@ -7,7 +7,7 @@
 	{#each Object.entries(languageOptions) as [key, value] (key)}
 		<div
 			onclick={() => setLanguage(key as Language)}
-			class="cursor-pointer border-b border-white border-dashed bg-black px-4 py-2.5 flex justify-center items-center text-xl text-white"
+			class="cursor-pointer border-b border-white border-dashed bg-black px-4 py-2.5 flex justify-center items-center text-lg text-white even:font-serif"
 		>
 			{value}
 		</div>
