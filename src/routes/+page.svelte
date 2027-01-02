@@ -39,6 +39,7 @@
 	});
 
 	const addRow = (row) => {
+		passQuestion();
 		selectedRowMobile = row;
 		if (selectedRows.length < 10) {
 			if (selectedRows.find((r) => r.id === row.id)) {
@@ -83,20 +84,9 @@
 
 	let scrolled = $state(0);
 	let questionLength = $state(0);
-	let isQuestionLeft = $derived(scrolled > questionLength / 4);
+	let isQuestionLeft = $derived(scrolled >= questionLength);
 
 	let questionWords = $derived(data.resident?.question?.EN?.trim().split(/\s+/) ?? []);
-	let descriptionHeight = $state(110);
-	let questionSize = $derived.by(() => {
-		const lines = Math.ceil((data.resident?.question?.EN?.length ?? 0) / 15);
-		return [lines - 1, lines - 2, lines - 3]
-			.filter((count) => count > 0)
-			.map(
-				(count) =>
-					`min(${(11.5 * count) / lines}vw, (100svh - ${descriptionHeight + 317}px) / ${count * 0.9})`
-			)
-			.join(', ');
-	});
 	let activeWord = $state(0);
 	$effect(() => {
 		if (
@@ -117,24 +107,43 @@
 		scrolled = Math.max(0, window.scrollY);
 	};
 
+	const passQuestion = () => {
+		if (!isQuestionLeft) window.scrollTo({ top: questionLength });
+	};
+
 	const backToListStart = async () => {
 		await tick();
 		if (listStart.getBoundingClientRect().top < 0) listStart.scrollIntoView();
-		else if (!isQuestionLeft) window.scrollTo({ top: questionLength });
+		else passQuestion();
 	};
 </script>
 
 <svelte:window {onscroll} />
+
+{#if data.resident?.question?.EN}
+	<p
+		lang="en"
+		class="absolute inset-x-0 top-0 z-20 hidden h-svh items-center overflow-x-clip bg-black px-3 text-center text-[9.6vw] leading-[0.9] font-bold tracking-tighter text-balance text-lightgrey max-sm:in-[.question]:flex"
+	>
+		<span class="w-full">
+			{#each questionWords as word, idx}
+				<span
+					data-word={word}
+					class="relative inline-block {idx === activeWord
+						? 'text-transparent after:absolute after:-inset-x-4 after:top-0 after:font-serif after:text-[1.15em] after:leading-[0.71] after:font-normal after:tracking-tight after:whitespace-nowrap after:text-purple after:content-[attr(data-word)]'
+						: ''}">{word}</span
+				>{' '}
+			{/each}
+		</span>
+	</p>
+{/if}
 
 <div class="max-sm:sticky max-sm:top-0 max-sm:min-h-dvh">
 	<div class="sticky -top-10 z-10 bg-white sm:hidden">
 		<MobileIndexHeader {logoCollapse}></MobileIndexHeader>
 	</div>
 
-	<div
-		bind:offsetHeight={descriptionHeight}
-		class="border-b p-4 font-mono text-xs leading-[1.3] sm:hidden"
-	>
+	<div class="border-b p-4 font-mono text-xs leading-[1.3] sm:hidden">
 		<a href="/faq">
 			<BlockContent value={data.indexPage.siteDescription[siteState.language]}></BlockContent>
 		</a>
@@ -143,35 +152,14 @@
 	<div bind:this={listStart} class="scroll-mt-16 sm:hidden"></div>
 	<div class="sticky top-16 z-4 bg-white sm:hidden">
 		<MobileResidentBanner></MobileResidentBanner>
-		{#if data.resident?.question?.EN}
-			<p
-				lang="en"
-				style:--question-size="max({questionSize})"
-				class="absolute inset-x-0 top-22.25 z-1 hidden h-lvh overflow-x-clip bg-black px-3 pt-8 text-center text-(length:--question-size) leading-[0.9] font-bold tracking-tighter text-balance text-lightgrey transition-[clip-path,visibility] duration-500 motion-reduce:transition-none after:fixed after:inset-x-0 after:-bottom-24 after:-z-1 after:h-43 after:bg-white in-[.question]:block {isQuestionLeft
-					? 'invisible [clip-path:inset(0_0_100%)]'
-					: '[clip-path:inset(0)]'}"
-			>
-				<span
-					class="block transition-transform duration-500 motion-reduce:transition-none {isQuestionLeft
-						? '-translate-y-[100lvh]'
-						: ''}"
-				>
-					{#each questionWords as word, idx}
-						<span
-							data-word={word}
-							class="relative inline-block {idx === activeWord
-								? 'text-transparent after:absolute after:-inset-x-4 after:top-0 after:font-serif after:text-[1.15em] after:leading-[0.71] after:font-normal after:tracking-tight after:whitespace-nowrap after:text-purple after:content-[attr(data-word)]'
-								: ''}">{word}</span
-						>{' '}
-					{/each}
-				</span>
-			</p>
-		{/if}
 		<MobileCountryButtons {countries} onclick={(country) => filterPanel.toggleCountry(country)}
 		></MobileCountryButtons>
 		<MobileFilterButton
 			isOpen={showMobileFilterPanel}
-			onclick={() => (showMobileFilterPanel = !showMobileFilterPanel)}
+			onclick={() => {
+				passQuestion();
+				showMobileFilterPanel = !showMobileFilterPanel;
+			}}
 		></MobileFilterButton>
 	</div>
 
@@ -248,6 +236,6 @@
 {#if data.resident?.question?.EN}
 	<div
 		bind:clientHeight={questionLength}
-		class="hidden h-[25svh] max-sm:in-[.question]:block"
+		class="hidden h-svh max-sm:in-[.question]:block"
 	></div>
 {/if}
