@@ -46,17 +46,16 @@
 	);
 	let partners = $derived(data.costPage.sectionThree.toSorted(byName));
 
-	let pays = $derived(
-		data.costPage.sectionOne
-			.flatMap((section) => linesOf(section.description.EN))
-			.map((line) => line.split('→').at(-1).trim())
+	let costLines = $derived(
+		data.costPage.sectionOne.flatMap((section) => linesOf(section.description.EN))
 	);
 	const totalOf = (pattern) =>
-		pays.reduce((total, pay) => total + Number(pay.match(pattern)?.[1] ?? 0), 0);
-	let fees = $derived(totalOf(/^(\d+)€\s*flat fee$/));
-	const residencyFees = 3000;
+		costLines.reduce((total, line) => total + Number(line.match(pattern)?.[1] ?? 0), 0);
+	let fees = $derived(totalOf(/^(?!Residency).*→\s*(\d+)€\s*flat fee$/));
 	let yearly = $derived(
-		totalOf(/^(\d+)€\s*\/\s*month$/) * 12 + totalOf(/^(\d+)€\s*\/\s*year$/) + residencyFees
+		totalOf(/^Residency.*→\s*(\d+)€\s*flat fee$/) * 4 +
+			totalOf(/→\s*(\d+)€\s*\/\s*month$/) * 12 +
+			totalOf(/→\s*(\d+)€\s*\/\s*year$/)
 	);
 
 	const columns = [];
