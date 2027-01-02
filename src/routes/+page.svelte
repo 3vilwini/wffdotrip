@@ -173,7 +173,7 @@
 
 	<div class="relative grow">
 		<div class="sticky top-0 z-1 hidden bg-white sm:block">
-			<IndexHeader></IndexHeader>
+			<IndexHeader {rows}></IndexHeader>
 		</div>
 		<div bind:clientWidth={rowContainerW} class="flex flex-col">
 			{#each rows as row}

@@ -6,6 +6,20 @@
 	import FilterPanel from './FilterPanel.svelte';
 	import DoubleArrowButton from './DoubleArrowButton.svelte';
 
+	let { rows } = $props();
+
+	const simplify = (name) =>
+		name
+			.normalize('NFD')
+			.replace(/[^\p{L}\p{N}]/gu, '')
+			.toLowerCase();
+	let counts = $derived({
+		worker: rows.length,
+		employer: new Set(
+			rows.map((row) => (row.employer_name ? simplify(row.employer_name) : row.id))
+		).size
+	});
+
 	const nudgeFrom = { EN: 640, IT: 900 };
 	let nudge = $derived(siteState.indexW > nudgeFrom[siteState.language] ? 'translate-x-12' : '');
 
@@ -32,7 +46,9 @@
 				viewBox="0 0 10 10"
 				fill="none"
 				stroke="currentColor"
-				class="absolute top-1/2 left-full ml-2 size-2.5 -translate-y-1/2 {(
+				class="absolute top-1/2 left-full {counts[key]
+					? 'ml-9'
+					: 'ml-2'} size-2.5 -translate-y-1/2 {(
 					isHovered ? isNextDescending(key) : siteState.sortDescending
 				)
 					? 'rotate-180'
@@ -42,6 +58,9 @@
 			</svg>
 		{/if}
 		{indexHeaderLabels[key][siteState.language]}
+		{#if counts[key]}
+			<span class="inline-block w-0 font-mono text-xs tracking-normal">{counts[key]}</span>
+		{/if}
 	</button>
 {/snippet}
 
