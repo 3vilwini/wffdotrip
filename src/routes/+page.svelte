@@ -132,7 +132,8 @@
 		{#if data.resident?.question?.EN}
 			<p
 				lang="en"
-				class="absolute inset-x-0 top-22.25 z-1 hidden h-lvh overflow-x-clip bg-black px-3 pt-8 text-center text-[12.5vw] leading-[0.9] font-bold tracking-tighter text-balance text-lightgrey transition-[opacity,visibility] duration-500 after:fixed after:inset-x-0 after:-bottom-24 after:-z-1 after:h-43 after:bg-white in-[.question]:block {isQuestionLeft
+				style:--question-lines={Math.ceil(data.resident.question.EN.length / 15)}
+				class="absolute inset-x-0 top-22.25 z-1 hidden h-lvh overflow-x-clip bg-black px-3 pt-8 text-center text-[length:min(12.5vw,(100svh-27rem)/(var(--question-lines)*0.9))] leading-[0.9] font-bold tracking-tighter text-balance text-lightgrey transition-[opacity,visibility] duration-500 after:fixed after:inset-x-0 after:-bottom-24 after:-z-1 after:h-43 after:bg-white in-[.question]:block {isQuestionLeft
 					? 'invisible opacity-0'
 					: ''}"
 			>
