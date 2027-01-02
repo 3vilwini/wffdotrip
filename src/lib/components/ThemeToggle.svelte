@@ -7,7 +7,7 @@
 
 	const options = {
 		question: { label: miscLabels.questionMode, title: 'chaos mode', swatch: 'bg-purple' },
-		pink: { label: miscLabels.pinkMode, title: 'the white pube', swatch: 'bg-[#ffcece]' },
+		pink: { label: miscLabels.pinkMode, title: 'the white pube', swatch: 'bg-[#ffd7d6]' },
 		light: { label: miscLabels.lightMode, title: 'white is not neutral', swatch: 'bg-[#f8f8f8]' }
 	};
 

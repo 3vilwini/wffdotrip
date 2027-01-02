@@ -44,10 +44,10 @@
 
 .pink,
 .question {
-	--color-black: #fc1b00;
-	--color-white: #ffcece;
+	--color-black: #eb1a00;
+	--color-white: #ffd7d6;
 	--color-lightgrey: #a4e8d5;
-	--color-grey: #fd6c5d;
+	--color-grey: #f46f60;
 	color: var(--color-black);
 }
 
