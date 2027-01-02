@@ -124,14 +124,7 @@
 										? 'font-sans text-lg leading-tight tracking-[-0.01em]'
 										: 'font-serif text-[20.5px] leading-tight tracking-[-0.01em]'}">{label}</a
 							>
-							{#if by?.href}
-								<a
-									href={by.href}
-									target="_blank"
-									rel="noopener noreferrer"
-									class="relative z-1 underline hover:no-underline">{by.label}</a
-								>
-							{:else if by}
+							{#if by}
 								<span class="inline-block">{by.label}</span>
 							{/if}
 						</div>
