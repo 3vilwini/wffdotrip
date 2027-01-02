@@ -212,10 +212,12 @@
 	</div>
 
 	<SubmitEntryButton
-		class="fixed inset-x-0 bottom-3 z-4 mx-auto w-max max-w-[calc(100%-1.5rem)] px-3 py-2 sm:hidden {siteState.language ===
+		class="fixed inset-x-0 bottom-3 z-4 mx-auto w-max border border-dashed bg-clip-padding outline-none! max-w-[calc(100%-1.5rem)] px-3 py-2 sm:hidden {siteState.language ===
 		Language.EN
 			? 'text-xl'
-			: 'text-base'} {questionWords.length && !isQuestionLeft ? 'outline-white!' : ''}"
+			: 'text-base'} {questionWords.length && !isQuestionLeft
+			? 'border-white'
+			: 'border-black'}"
 	></SubmitEntryButton>
 
 	<div class="sm:hidden">
