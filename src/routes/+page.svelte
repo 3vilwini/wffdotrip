@@ -8,7 +8,7 @@
 	import CurrentResidentBanner from '$lib/components/index/CurrentResidentBanner.svelte';
 	import IndexHeader from '$lib/components/index/IndexHeader.svelte';
 	import SelectedRow from '$lib/components/index/SelectedRow.svelte';
-	import { filteredResultsState, Language, showTheme, siteState } from '$lib/states.svelte';
+	import { filteredResultsState, Language, siteState } from '$lib/states.svelte';
 	import { sortRows } from '$lib/sortRows';
 	import MobileIndexHeader from '$lib/components/index/MobileIndexHeader.svelte';
 	import BlockContent from '$lib/components/blockContent/BlockContent.svelte';
@@ -81,20 +81,18 @@
 	let filterPanel = $state();
 	let listStart = $state();
 
-	let logoCollapse = $state(0);
+	let scrolled = $state(0);
+	let questionLength = $state(0);
+	let questionOpacity = $derived(questionLength ? Math.max(0, 1 - scrolled / questionLength) : 1);
+	let logoCollapse = $derived(Math.min(Math.max(0, scrolled - questionLength) / 40, 1));
 	let headerHeight = $derived(104 - 40 * logoCollapse);
 	const onscroll = () => {
-		logoCollapse = Math.min(Math.max(0, window.scrollY) / 40, 1);
+		scrolled = Math.max(0, window.scrollY);
 	};
 
-	const leaveQuestion = () => {
-		if (
-			siteState.theme === 'question' &&
-			window.scrollY > 0 &&
-			window.matchMedia('(width < 40rem)').matches
-		)
-			showTheme('pink');
-	};
+	$effect(() => {
+		if (siteState.questionPicked && questionLength) window.scrollTo(0, 0);
+	});
 
 	const backToListStart = async () => {
 		await tick();
@@ -102,113 +100,114 @@
 	};
 </script>
 
-<svelte:window
-	onscroll={() => {
-		onscroll();
-		leaveQuestion();
-	}}
-/>
+<svelte:window {onscroll} />
 
-<div class="sticky -top-10 z-10 bg-white sm:hidden">
-	<MobileIndexHeader {logoCollapse}></MobileIndexHeader>
-</div>
+<div class="max-sm:sticky max-sm:top-0 max-sm:min-h-dvh">
+	<div class="sticky -top-10 z-10 bg-white sm:hidden">
+		<MobileIndexHeader {logoCollapse}></MobileIndexHeader>
+	</div>
 
-<div class="border-b p-4 font-mono text-xs leading-[1.3] sm:hidden">
-	<a href="/faq">
-		<BlockContent value={data.indexPage.siteDescription[siteState.language]}></BlockContent>
-	</a>
-</div>
+	<div class="border-b p-4 font-mono text-xs leading-[1.3] sm:hidden">
+		<a href="/faq">
+			<BlockContent value={data.indexPage.siteDescription[siteState.language]}></BlockContent>
+		</a>
+	</div>
 
-<div bind:this={listStart} class="scroll-mt-16 sm:hidden"></div>
-<div class="sticky top-16 z-4 bg-white sm:hidden">
-	<MobileResidentBanner></MobileResidentBanner>
-	{#if data.resident?.question?.EN}
-		<div
-			class="absolute inset-x-0 top-10 z-1 grid grid-rows-[0fr] transition-[grid-template-rows] duration-500 in-[.question]:grid-rows-[1fr]"
-		>
-			<div class="flex flex-col justify-end overflow-hidden">
-				<p
-					lang="en"
-					class="h-dvh shrink-0 bg-white px-3 pt-8 text-center text-[12.5vw] leading-[0.9] font-bold tracking-tighter text-balance text-purple"
-				>
-					{data.resident.question.EN}
-				</p>
+	<div bind:this={listStart} class="scroll-mt-16 sm:hidden"></div>
+	<div class="sticky top-16 z-4 bg-white sm:hidden">
+		<MobileResidentBanner></MobileResidentBanner>
+		{#if data.resident?.question?.EN}
+			<p
+				lang="en"
+				style:opacity={questionOpacity}
+				class="absolute inset-x-0 top-10 z-1 hidden h-dvh bg-white px-3 pt-8 text-center text-[12.5vw] leading-[0.9] font-bold tracking-tighter text-balance text-purple in-[.question]:block {questionOpacity
+					? ''
+					: 'invisible'}"
+			>
+				{data.resident.question.EN}
+			</p>
+		{/if}
+		<MobileCountryButtons {countries} onclick={(country) => filterPanel.toggleCountry(country)}
+		></MobileCountryButtons>
+		<MobileFilterButton
+			isOpen={showMobileFilterPanel}
+			onclick={() => (showMobileFilterPanel = !showMobileFilterPanel)}
+		></MobileFilterButton>
+	</div>
+
+	<div class="sm:hidden">
+		<FilteredResults></FilteredResults>
+	</div>
+
+	<div
+		style:top="{headerHeight}px"
+		class="fixed z-5 grid w-full bg-white {showMobileFilterPanel
+			? 'grid-rows-[1fr]'
+			: 'grid-rows-[0fr]'} transition-[grid-template-rows] sm:hidden"
+	>
+		<div class="overflow-hidden">
+			<div style:max-height="calc(100dvh - {headerHeight}px)" class="w-full overflow-auto">
+				<MobileFilterPanel
+					bind:this={filterPanel}
+					bind:showFilterPanel={showMobileFilterPanel}
+					bind:countries
+					onfilter={backToListStart}
+				></MobileFilterPanel>
 			</div>
 		</div>
-	{/if}
-	<MobileCountryButtons {countries} onclick={(country) => filterPanel.toggleCountry(country)}
-	></MobileCountryButtons>
-	<MobileFilterButton
-		isOpen={showMobileFilterPanel}
-		onclick={() => (showMobileFilterPanel = !showMobileFilterPanel)}
-	></MobileFilterButton>
-</div>
+	</div>
 
-<div class="sm:hidden">
-	<FilteredResults></FilteredResults>
-</div>
+	<div class="relative w-full sm:flex sm:flex-row">
+		<div class="z-10 hidden bg-white sm:block">
+			<IndexSidebar indexPage={data.indexPage} {numRowsPerCountry}></IndexSidebar>
+		</div>
 
-<div
-	style:top="{headerHeight}px"
-	class="fixed z-5 grid w-full bg-white {showMobileFilterPanel
-		? 'grid-rows-[1fr]'
-		: 'grid-rows-[0fr]'} transition-[grid-template-rows] sm:hidden"
->
-	<div class="overflow-hidden">
-		<div style:max-height="calc(100dvh - {headerHeight}px)" class="w-full overflow-auto">
-			<MobileFilterPanel
-				bind:this={filterPanel}
-				bind:showFilterPanel={showMobileFilterPanel}
-				bind:countries
-				onfilter={backToListStart}
-			></MobileFilterPanel>
+		<div class="relative grow">
+			<div class="sticky top-0 z-1 hidden bg-white sm:block">
+				<IndexHeader {rows}></IndexHeader>
+			</div>
+			<div bind:clientWidth={rowContainerW} class="flex flex-col">
+				{#each rows as row}
+					<div class="hidden sm:block">
+						<Row
+							{row}
+							isSelected={selectedRows.find((r) => r.id === row.id)}
+							onclick={() => addRow(row)}
+						></Row>
+					</div>
+					<div class="sm:hidden">
+						<MobileRow
+							{row}
+							isSelected={selectedRows.find((r) => r.id === row.id)}
+							onclick={() => addRow(row)}
+						></MobileRow>
+					</div>
+				{/each}
+			</div>
+		</div>
+		<div class="hidden sm:block">
+			<SelectedRow bind:rows={selectedRows} bind:collapsed={entriesCollapsed}></SelectedRow>
+		</div>
+		<div class="hidden sm:block">
+			<CurrentResidentBanner></CurrentResidentBanner>
 		</div>
 	</div>
-</div>
 
-<div class="relative w-full sm:flex sm:flex-row">
-	<div class="z-10 hidden bg-white sm:block">
-		<IndexSidebar indexPage={data.indexPage} {numRowsPerCountry}></IndexSidebar>
-	</div>
+	<SubmitEntryButton
+		class="fixed bottom-3 left-1/2 z-4 w-max max-w-[calc(100%-1.5rem)] -translate-x-1/2 px-3 py-2 sm:hidden {siteState.language ===
+		Language.EN
+			? 'text-xl'
+			: 'text-base'}"
+	></SubmitEntryButton>
 
-	<div class="relative grow">
-		<div class="sticky top-0 z-1 hidden bg-white sm:block">
-			<IndexHeader {rows}></IndexHeader>
-		</div>
-		<div bind:clientWidth={rowContainerW} class="flex flex-col">
-			{#each rows as row}
-				<div class="hidden sm:block">
-					<Row
-						{row}
-						isSelected={selectedRows.find((r) => r.id === row.id)}
-						onclick={() => addRow(row)}
-					></Row>
-				</div>
-				<div class="sm:hidden">
-					<MobileRow
-						{row}
-						isSelected={selectedRows.find((r) => r.id === row.id)}
-						onclick={() => addRow(row)}
-					></MobileRow>
-				</div>
-			{/each}
-		</div>
-	</div>
-	<div class="hidden sm:block">
-		<SelectedRow bind:rows={selectedRows} bind:collapsed={entriesCollapsed}></SelectedRow>
-	</div>
-	<div class="hidden sm:block">
-		<CurrentResidentBanner></CurrentResidentBanner>
+	<div class="sm:hidden">
+		<MobileSelectedRow bind:row={selectedRowMobile}></MobileSelectedRow>
 	</div>
 </div>
 
-<SubmitEntryButton
-	class="fixed bottom-3 left-1/2 z-4 w-max max-w-[calc(100%-1.5rem)] -translate-x-1/2 px-3 py-2 sm:hidden {siteState.language ===
-	Language.EN
-		? 'text-xl'
-		: 'text-base'}"
-></SubmitEntryButton>
-
-<div class="sm:hidden">
-	<MobileSelectedRow bind:row={selectedRowMobile}></MobileSelectedRow>
-</div>
+{#if data.resident?.question?.EN}
+	<div
+		bind:clientHeight={questionLength}
+		class="hidden h-[50svh] max-sm:in-[.question]:block"
+	></div>
+{/if}

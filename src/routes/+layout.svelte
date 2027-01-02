@@ -22,7 +22,10 @@
 	);
 
 	const leaveQuestion = () => {
-		if (questionShown && siteState.theme === 'question') showTheme('pink');
+		if (!questionShown || siteState.theme !== 'question') return;
+		if (page.url.pathname === '/' && window.matchMedia('(width < 40rem)').matches)
+			siteState.questionPicked = false;
+		else showTheme('pink');
 	};
 
 	onMount(() => {
