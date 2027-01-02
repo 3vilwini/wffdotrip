@@ -125,7 +125,7 @@
 	<p
 		lang="en"
 		style:translate="0 {bannerDrop * 100}lvh"
-		class="fixed inset-x-0 top-0 z-20 hidden h-lvh items-center overflow-x-clip bg-black px-3 pb-[calc(100lvh-100svh)] text-center text-[9.6vw] leading-[0.9] font-bold tracking-tighter text-balance text-lightgrey max-sm:in-[.question]:flex {bannerDrop ===
+		class="question-banner fixed inset-x-0 top-0 z-20 hidden h-lvh will-change-transform items-center overflow-x-clip bg-black px-3 pb-[calc(100lvh-100svh)] text-center text-[9.6vw] leading-[0.9] font-bold tracking-tighter text-balance text-lightgrey max-sm:in-[.question]:flex {bannerDrop ===
 		1
 			? 'invisible'
 			: ''}"
@@ -244,3 +244,22 @@
 		class="hidden h-svh max-sm:in-[.question]:block"
 	></div>
 {/if}
+
+<style>
+	@supports (animation-timeline: scroll()) {
+		.question-banner {
+			animation: banner-drop linear both;
+			animation-timeline: scroll(root);
+			animation-range: 0 100svh;
+		}
+	}
+
+	@keyframes banner-drop {
+		from {
+			translate: 0 0;
+		}
+		to {
+			translate: 0 100lvh;
+		}
+	}
+</style>
