@@ -119,7 +119,7 @@
 		<MobileIndexHeader></MobileIndexHeader>
 	</div>
 	<p class="border-b px-3 py-6 font-sans text-lg leading-tight sm:px-6">
-		{#each costSummary[siteState.language](fees, yearly).split(/(\d+€)/) as part, idx}
+		{#each costSummary[siteState.language](fees, yearly).split(/(\d+€|WORKFORFREE\.RIP)/) as part, idx}
 			{#if idx % 2}<span class="font-serif text-[20.5px] leading-none tracking-[-0.01em]">{part}</span
 				>{:else}{part}{/if}
 		{/each}
