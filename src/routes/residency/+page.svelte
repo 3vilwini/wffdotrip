@@ -70,10 +70,10 @@
 </div>
 
 <div
-	class="relative isolate flex flex-col gap-8 overflow-x-clip p-3 pt-12 sm:p-6 sm:pt-12 sm:pl-20 lg:pr-20 xl:pt-6 xl:pb-0"
+	class="relative isolate flex flex-col gap-8 overflow-x-clip p-3 pt-12 sm:p-6 sm:pt-12 sm:pl-20 lg:pr-20 xl:pb-0"
 >
 	<div
-		class="relative flex flex-col gap-8 xl:min-h-[calc(100dvh-5rem)] xl:gap-4"
+		class="relative flex flex-col gap-8 xl:min-h-[calc(100dvh-6.5rem)] xl:gap-4"
 		data-bounds
 	>
 		<div class="xl:grow">
