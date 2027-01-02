@@ -44,7 +44,7 @@
 	class="relative isolate flex flex-col gap-8 overflow-x-clip p-3 pt-12 sm:p-6 sm:pt-12 sm:pl-20 lg:pr-20 xl:pb-0"
 >
 	<div class="relative flex flex-col gap-8 xl:min-h-[calc(100dvh-6.5rem)] xl:gap-4 xl:pb-3">
-		<div class="relative pb-24 xl:static xl:grow xl:pb-0">
+		<div class="relative sm:pb-24 xl:static xl:grow xl:pb-0">
 			<div class="pointer-events-none relative z-1 text-center">
 				<h1 class="sr-only">{resident.name}</h1>
 				<p class="mb-3 font-serif text-xl">{translated(resident.intro)}</p>
@@ -52,11 +52,12 @@
 					{resident.question?.EN}
 				</h2>
 			</div>
-			<div class="absolute inset-x-0 top-10 bottom-0">
+			<div class="relative mt-6 h-[85vw] sm:absolute sm:inset-x-0 sm:top-10 sm:bottom-0 sm:mt-0 sm:h-auto">
 				{#each images as image, index (image._key)}
 					<DraggableImage
 						{image}
 						position={data.positions[index]}
+						phonePosition={data.phonePositions[index]}
 						zIndex={lifted.indexOf(index) + 2}
 						onlift={() => (lifted = [...lifted.filter((i) => i !== index), index])}
 					></DraggableImage>
@@ -67,13 +68,13 @@
 			class="pointer-events-none grid gap-8 font-mono text-xs leading-[1.4] xl:min-h-80 xl:grid-cols-3 xl:gap-6"
 		>
 			<div
-				class="pointer-events-auto max-w-md xl:col-start-3 xl:mb-8 xl:self-end [&_a]:font-sans [&_a]:text-sm [&_a]:no-underline"
+				class="pointer-events-auto max-w-md xl:col-start-3 xl:mb-8 xl:self-end [&_a]:font-sans [&_a]:text-lg [&_a]:no-underline sm:[&_a]:text-sm"
 			>
 				<BlockContent value={translated(resident.text)}></BlockContent>
 			</div>
 			{#if resident.formQuestions?.length}
 				<div
-					class="grid max-w-md gap-3 xl:col-span-2 xl:col-start-1 xl:row-start-1 xl:max-w-none xl:grid-cols-3 xl:gap-10"
+					class="grid max-w-md gap-3 max-sm:order-first xl:col-span-2 xl:col-start-1 xl:row-start-1 xl:max-w-none xl:grid-cols-3 xl:gap-10"
 				>
 					{#each resident.formQuestions as { _key, question, options } (_key)}
 						<DraggableBox

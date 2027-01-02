@@ -13,7 +13,19 @@ const spots = [
 	[28, 22]
 ];
 
-const scatter = (count = 0) =>
+const phoneSpots = [
+	[2, 4],
+	[50, 2],
+	[98, 6],
+	[16, 52],
+	[84, 48],
+	[34, 98],
+	[72, 98],
+	[2, 98],
+	[50, 50]
+];
+
+const scatter = (spots: number[][], count = 0) =>
 	spots
 		.slice(0, count)
 		.map(([x, y]) => ({
@@ -26,5 +38,9 @@ const scatter = (count = 0) =>
 export const load = (async ({ parent }) => {
 	const { resident } = await parent();
 	if (!resident) redirect(307, '/');
-	return { resident, positions: scatter(resident.images?.length) };
+	return {
+		resident,
+		positions: scatter(spots, resident.images?.length),
+		phonePositions: scatter(phoneSpots, resident.images?.length)
+	};
 }) satisfies PageServerLoad;
