@@ -22,12 +22,16 @@
 	let text = $derived(translated(resident.text) ?? []);
 	let bio = $derived(text.filter((block) => !block.markDefs?.length));
 	let links = $derived(
-		text.flatMap(({ children, markDefs }) =>
-			children.flatMap(({ text: label, marks }, idx) => {
-				const link = markDefs?.find(({ _key }) => marks?.includes(_key));
-				return link ? [{ label, href: link.href, icon: children[idx - 1]?.text.trim() }] : [];
+		text
+			.filter((block) => block.markDefs?.length)
+			.map(({ _key, children, markDefs }) => {
+				const spans = children.map(({ text: label, marks }) => ({
+					label: label.trim(),
+					href: markDefs.find((mark) => marks?.includes(mark._key))?.href
+				}));
+				const first = spans.findIndex((span) => span.href);
+				return { _key, icon: spans[first - 1]?.label, ...spans[first], by: spans[first + 1] };
 			})
-		)
 	);
 </script>
 
@@ -106,20 +110,32 @@
 			<div
 				class="pointer-events-auto max-w-md max-xl:border-t xl:col-start-3 xl:row-start-1 xl:max-w-none xl:border-l"
 			>
-				{#each links as { label, href, icon }, idx (href)}
-					<a
-						{href}
-						target="_blank"
-						rel="noopener noreferrer"
-						class="flex gap-2 border-b py-2.5 leading-tight hover:bg-purple/50 xl:px-4 {!icon
-							? 'underline'
-							: idx % 2 === 0
-								? 'font-sans text-lg tracking-[-0.01em]'
-								: 'font-serif text-[20.5px] tracking-[-0.01em]'}"
-					>
-						{#if icon}<span>{icon}</span>{/if}
-						{label}
-					</a>
+				{#each links as { _key, icon, label, href, by }, idx (_key)}
+					<div class="relative flex gap-2 border-b py-2.5 leading-tight hover:bg-purple/50 xl:px-4">
+						{#if icon}<span class="font-sans text-lg leading-tight">{icon}</span>{/if}
+						<div>
+							<a
+								{href}
+								target="_blank"
+								rel="noopener noreferrer"
+								class="mr-1 after:absolute after:inset-0 {!icon
+									? 'underline'
+									: idx % 2 === 0
+										? 'font-sans text-lg leading-tight tracking-[-0.01em]'
+										: 'font-serif text-[20.5px] leading-tight tracking-[-0.01em]'}">{label}</a
+							>
+							{#if by?.href}
+								<a
+									href={by.href}
+									target="_blank"
+									rel="noopener noreferrer"
+									class="relative z-1 underline hover:no-underline">{by.label}</a
+								>
+							{:else if by}
+								{by.label}
+							{/if}
+						</div>
+					</div>
 				{/each}
 			</div>
 			{#if resident.formQuestions?.length}
