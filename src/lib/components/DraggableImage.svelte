@@ -2,7 +2,7 @@
 	import { createDrag } from '$lib/drag.svelte';
 	import { getImgUrl, getThumbnailImg } from '$lib/sanity';
 
-	let { image, position, phonePosition = position, zIndex, onlift } = $props();
+	let { image, position = { x: 50, y: 50 }, zIndex, onlift, class: className = '' } = $props();
 	const { drag, start, move, stop } = createDrag();
 	let large = $state(null);
 	let isFullLoaded = $state(false);
@@ -18,18 +18,18 @@
 
 	const enlarge = (event) => {
 		const area = event.currentTarget.parentElement.getBoundingClientRect();
-		const { x, y } = matchMedia('(width < 40rem)').matches ? phonePosition : position;
+		const bounds = event.currentTarget.closest('[data-bounds]').getBoundingClientRect();
 		const width = Math.min(
 			uploadedW,
-			area.width,
+			bounds.width,
 			((window.innerHeight - 2 * edge) * uploadedW) / uploadedH
 		);
 		const height = (width * uploadedH) / uploadedW;
-		const left = area.left + drag.x + (x / 100) * (area.width - width);
-		const top = area.top + drag.y + (y / 100) * (area.height - height);
+		const left = area.left + drag.x + (position.x / 100) * (area.width - width);
+		const top = area.top + drag.y + (position.y / 100) * (area.height - height);
 		large = {
 			width,
-			x: fit(left, width, area.left, area.right, event.clientX) - left,
+			x: fit(left, width, bounds.left, bounds.right, event.clientX) - left,
 			y: fit(top, height, edge, window.innerHeight - edge, event.clientY) - top
 		};
 
@@ -58,15 +58,14 @@
 	src={isFullLoaded ? getImgUrl(image) : getThumbnailImg(image)}
 	alt={image.alt ?? ''}
 	draggable="false"
-	style:--desktop-x="{position.x}%"
-	style:--desktop-y="{position.y}%"
-	style:--phone-x="{phonePosition.x}%"
-	style:--phone-y="{phonePosition.y}%"
+	style:left="{position.x}%"
+	style:top="{position.y}%"
+	style:transform="translate(-{position.x}%, -{position.y}%)"
 	style:translate="{drag.x + (large?.x ?? 0)}px {drag.y + (large?.y ?? 0)}px"
 	style:z-index={large ? 20 : zIndex}
 	style:width={large && `${large.width}px`}
 	style:aspect-ratio="{uploadedW} / {uploadedH}"
-	class="absolute top-(--y) left-(--x) w-40 max-w-none [transform:translate(calc(-1*var(--x)),calc(-1*var(--y)))] border [--x:var(--phone-x)] [--y:var(--phone-y)] sm:[--x:var(--desktop-x)] sm:[--y:var(--desktop-y)] select-none sm:w-28 {drag.isDragging
+	class="absolute max-w-none border select-none {className} {drag.isDragging
 		? 'cursor-grabbing'
 		: 'cursor-grab transition-[width,translate]'}"
 	{onpointerdown}

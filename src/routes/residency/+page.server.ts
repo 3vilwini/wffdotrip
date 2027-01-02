@@ -1,16 +1,7 @@
 import { redirect } from '@sveltejs/kit';
 import type { PageServerLoad } from './$types';
 
-const spots = [
-	[8, 8],
-	[92, 8],
-	[30, 62],
-	[56, 97],
-	[50, 26],
-	[8, 26]
-];
-
-const phoneSpots = [
+const spotGroups = [
 	[
 		[6, 6],
 		[94, 3],
@@ -23,9 +14,8 @@ const phoneSpots = [
 	]
 ];
 
-const scatter = (spots: number[][], count = 0) =>
+const scatter = (spots: number[][]) =>
 	spots
-		.slice(0, count)
 		.map(([x, y]) => ({
 			order: Math.random(),
 			x: x + Math.random() * 12 - 6,
@@ -38,7 +28,6 @@ export const load = (async ({ parent }) => {
 	if (!resident) redirect(307, '/');
 	return {
 		resident,
-		positions: scatter(spots, resident.images?.length),
-		phonePositions: phoneSpots.flatMap((group) => scatter(group, group.length))
+		positions: spotGroups.flatMap(scatter)
 	};
 }) satisfies PageServerLoad;

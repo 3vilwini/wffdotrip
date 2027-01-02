@@ -13,15 +13,17 @@
 	let resident = $derived(data.resident);
 	let images = $derived(resident.images?.filter((image) => image.asset).slice(0, 6) ?? []);
 	let lifted = $state([]);
+	let words = $derived(resident.question?.EN?.split(/\s+/) ?? []);
+	let gap = $derived(words.length / (images.length + 1));
 
 	const translated = (field) => field?.[siteState.language] ?? field?.EN;
 </script>
 
-{#snippet picture(image, index)}
+{#snippet picture(image, index, position, className)}
 	<DraggableImage
 		{image}
-		position={data.positions[index]}
-		phonePosition={data.phonePositions[index]}
+		{position}
+		class={className}
 		zIndex={lifted.indexOf(index) + 2}
 		onlift={() => (lifted = [...lifted.filter((i) => i !== index), index])}
 	></DraggableImage>
@@ -53,18 +55,33 @@
 <div
 	class="relative isolate flex flex-col gap-8 overflow-x-clip p-3 pt-12 sm:p-6 sm:pt-12 sm:pl-20 lg:pr-20 xl:pb-0"
 >
-	<div class="relative flex flex-col gap-8 xl:min-h-[calc(100dvh-6.5rem)] xl:gap-4 xl:pb-3">
-		<div class="relative sm:pb-24 xl:static xl:grow xl:pb-0">
+	<div
+		class="relative flex flex-col gap-8 xl:min-h-[calc(100dvh-6.5rem)] xl:gap-4 xl:pb-3"
+		data-bounds
+	>
+		<div class="xl:grow">
 			<div class="pointer-events-none relative z-1 text-center">
 				<h1 class="sr-only">{resident.name}</h1>
 				<p class="mb-3 font-serif text-xl">{translated(resident.intro)}</p>
 				<h2 lang="en" class="text-[12.5vw] leading-[0.9] font-bold tracking-tighter text-balance sm:text-[9.5vw] lg:text-[6.8vw]">
-					{resident.question?.EN}
+					{#each words as word, idx (idx)}
+						{@const index = images.findIndex((_, i) => Math.round((i + 1) * gap) === idx + 1)}
+						{word}
+						{#if index >= 0}
+							<span
+								class="pointer-events-auto relative hidden h-[0.72em] sm:inline-block"
+								style:aspect-ratio={images[index].asset._ref.split('-')[2].replace('x', '/')}
+							>
+								{@render picture(images[index], index, undefined, 'w-full')}
+							</span>
+							{' '}
+						{/if}
+					{/each}
 				</h2>
 			</div>
-			<div class="relative mt-6 h-[65vw] max-sm:[&>:nth-child(n+4)]:hidden sm:absolute sm:inset-x-0 sm:top-10 sm:bottom-0 sm:mt-0 sm:h-auto">
-				{#each images as image, index (image._key)}
-					{@render picture(image, index)}
+			<div class="relative mt-6 h-[65vw] sm:hidden" data-bounds>
+				{#each images.slice(0, 3) as image, index (image._key)}
+					{@render picture(image, index, data.positions[index], 'w-40')}
 				{/each}
 			</div>
 		</div>
@@ -98,9 +115,9 @@
 				</div>
 			{/if}
 			{#if images.length > 3}
-				<div class="pointer-events-auto relative order-first h-[65vw] sm:hidden">
+				<div class="pointer-events-auto relative order-first h-[65vw] sm:hidden" data-bounds>
 					{#each images.slice(3) as image, index (image._key)}
-						{@render picture(image, index + 3)}
+						{@render picture(image, index + 3, data.positions[index + 3], 'w-40')}
 					{/each}
 				</div>
 			{/if}
