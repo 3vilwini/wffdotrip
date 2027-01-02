@@ -86,6 +86,17 @@
 	let isQuestionLeft = $derived(scrolled > questionLength / 4);
 
 	let questionWords = $derived(data.resident?.question?.EN?.trim().split(/\s+/) ?? []);
+	let descriptionHeight = $state(110);
+	let questionSize = $derived.by(() => {
+		const lines = Math.ceil((data.resident?.question?.EN?.length ?? 0) / 15);
+		return [lines, lines - 1, lines - 2, lines - 3]
+			.filter((count) => count > 0)
+			.map(
+				(count) =>
+					`min(${(12.5 * count) / lines}vw, (100svh - ${descriptionHeight + 317}px) / ${count * 0.9})`
+			)
+			.join(', ');
+	});
 	let activeWord = $state(0);
 	$effect(() => {
 		if (
@@ -120,7 +131,10 @@
 		<MobileIndexHeader {logoCollapse}></MobileIndexHeader>
 	</div>
 
-	<div class="border-b p-4 font-mono text-xs leading-[1.3] sm:hidden">
+	<div
+		bind:offsetHeight={descriptionHeight}
+		class="border-b p-4 font-mono text-xs leading-[1.3] sm:hidden"
+	>
 		<a href="/faq">
 			<BlockContent value={data.indexPage.siteDescription[siteState.language]}></BlockContent>
 		</a>
@@ -132,8 +146,8 @@
 		{#if data.resident?.question?.EN}
 			<p
 				lang="en"
-				style:--question-lines={Math.ceil(data.resident.question.EN.length / 15)}
-				class="absolute inset-x-0 top-22.25 z-1 hidden h-lvh overflow-x-clip bg-black px-3 pt-8 text-center text-[length:min(12.5vw,(100svh-27rem)/(var(--question-lines)*0.9))] leading-[0.9] font-bold tracking-tighter text-balance text-lightgrey transition-[opacity,visibility] duration-500 after:fixed after:inset-x-0 after:-bottom-24 after:-z-1 after:h-43 after:bg-white in-[.question]:block {isQuestionLeft
+				style:--question-size="max({questionSize})"
+				class="absolute inset-x-0 top-22.25 z-1 hidden h-lvh overflow-x-clip bg-black px-3 pt-8 text-center text-(length:--question-size) leading-[0.9] font-bold tracking-tighter text-balance text-lightgrey transition-[opacity,visibility] duration-500 after:fixed after:inset-x-0 after:-bottom-24 after:-z-1 after:h-43 after:bg-white in-[.question]:block {isQuestionLeft
 					? 'invisible opacity-0'
 					: ''}"
 			>
