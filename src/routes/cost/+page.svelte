@@ -98,8 +98,8 @@
 	<div class="sticky top-0 z-10 bg-white">
 		<MobileIndexHeader></MobileIndexHeader>
 	</div>
-	<div class="grid max-lg:border-b lg:min-h-[calc(100dvh-7.5rem)] lg:grid-cols-3">
-		<div bind:this={columns[0]} class="min-w-0">
+	<div class="grid max-lg:border-b lg:min-h-[calc(100dvh-7.5rem)] lg:grid-cols-4">
+		<div bind:this={columns[0]} class="min-w-0 lg:col-span-2">
 			{@render heading(0)}
 			{#each workers as worker}
 				{@render line(worker, 'border-b px-4 py-2.5 lg:px-3')}
