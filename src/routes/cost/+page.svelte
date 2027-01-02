@@ -67,40 +67,37 @@
 			</div>
 		</div>
 	{/each}
-	<div class="mx-auto flex w-full max-w-[1500px] flex-col gap-16 p-3 pt-16 sm:p-16">
-		<div class="mx-auto max-w-3xl text-center font-mono text-xs">
+	<div class="p-4 pb-16 lg:grid lg:grid-cols-[1fr_4fr] lg:px-3">
+		<div class="mb-4 font-mono text-xs lg:mb-0 lg:pr-6">
 			<BlockContent value={data.costPage.sectionTwo[siteState.language]}></BlockContent>
 		</div>
-
-		<div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+		<div class="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
 			{#each data.costPage.sectionThree as item, idx}
-				<div class="flex flex-col items-center border border-dashed p-4">
-					{#if item.title}
-						<div
-							class="{idx % 2 === 0
-								? 'font-sans text-[22px]'
-								: 'font-serif text-2xl'} mb-2 text-center leading-8 tracking-[-0.01em]"
-						>
-							{item.title[siteState.language]}
-						</div>
-					{/if}
-					{#if item.description}
-						<div
-							class="text-center font-mono text-xs leading-[1.4] {item.sponsors?.length
-								? '[&>p:last-of-type]:inline'
-								: ''}"
-						>
-							<BlockContent value={withoutBlankEnd(item.description[siteState.language])}
-							></BlockContent>
-							{#if item.sponsors?.length}
-								<span>
-									{item.sponsors
-										.map((sponsor) => (sponsor[siteState.language] ?? sponsor.EN).trim())
-										.join(', ')}
-								</span>
-							{/if}
-						</div>
-					{/if}
+				<div
+					class="relative border border-dashed p-4 hover:bg-purple/50 [&_a]:no-underline [&_a]:after:absolute [&_a]:after:inset-0 [&_p]:static"
+				>
+					<div
+						class="{idx % 2 === 0
+							? 'font-sans text-[22px]'
+							: 'font-serif text-2xl'} mb-2 leading-8 tracking-[-0.01em]"
+					>
+						{item.title[siteState.language]}
+					</div>
+					<div
+						class="font-mono text-xs leading-[1.4] {item.sponsors?.length
+							? '[&>p:last-of-type]:inline'
+							: ''}"
+					>
+						<BlockContent value={withoutBlankEnd(item.description[siteState.language])}
+						></BlockContent>
+						{#if item.sponsors?.length}
+							<span>
+								{item.sponsors
+									.map((sponsor) => (sponsor[siteState.language] ?? sponsor.EN).trim())
+									.join(', ')}
+							</span>
+						{/if}
+					</div>
 				</div>
 			{/each}
 		</div>
